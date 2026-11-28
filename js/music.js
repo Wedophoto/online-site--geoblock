@@ -34,8 +34,17 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  /* На всякий случай приводим любую ссылку Диска к прямому CDN-варианту:
+   drive.google.com/uc при кросс-сайтовом аудио отдаёт 403 (ESF-шлюз режет
+   медиа с чужим реферером), drive.usercontent.google.com отдаёт файл напрямую. */
+  function cdnify(file) {
+    var m = String(file).match(/id=([A-Za-z0-9_-]+)/);
+    if (!m) return file;
+    return 'https://drive.usercontent.google.com/uc?export=download&confirm=t&id=' + m[1];
+  }
+
   function src(i) {
-    return encodeURI(songs[i].file);
+    return encodeURI(cdnify(songs[i].file));
   }
 
   /* Шаговые варианты ссылки на файл Google Диска:

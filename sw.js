@@ -1,5 +1,5 @@
 // sw.js — service worker новой онлайн-версии каталога WEDO
-const CACHE_NAME = "wedo-cache-v7";
+const CACHE_NAME = "wedo-cache-v8";
 const OFFLINE_URL = "/offline.html";
 
 // Кешируем только статические файлы; HTML всегда берём из сети.
