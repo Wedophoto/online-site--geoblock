@@ -492,15 +492,42 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   .badge-off { display: none; }
   .topbar-cat { display: none; }
   .quick-links {
-    display: flex; flex-direction: column; align-items: stretch;
-    gap: 7px; margin-top: 15px; overflow: visible;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 15px;
+    overflow: visible;
     padding: 0 2px 2px;
   }
   .quick-links::-webkit-scrollbar { display: none; }
-  .quick-links .ql { flex: none; width: 100%; justify-content: center; }
+  .quick-links .ql { width: 100%; justify-content: center; order: 0; }
+  .quick-links .ql-apk { grid-column: 1 / -1; order: 1; }
+  .quick-links .ql-music { order: 2; }
+  .quick-links .ql-shorts { order: 3; }
+  .quick-links .ql-blog { order: 4; }
+  .quick-links .ql-tests { order: 5; }
   .quick-links .ql { padding: 9px 12px; font-size: 0.8rem; gap: 8px; border-radius: 12px; }
   .quick-links .ql-ico { width: 24px; height: 24px; font-size: 0.74rem; border-radius: 8px; }
   .quick-links .ql-text { white-space: normal; }
+
+  .model-card { position: relative; }
+
+  .model-card .card-foot { position: static; }
+  .model-card .video-square,
+  .model-card .video-btn {
+    position: absolute;
+    top: 7px; right: 7px;
+    z-index: 3;
+    width: 24px; height: 24px;
+    margin: 0; padding: 0;
+    border-radius: 7px;
+    font-size: 0;            /* прячем подпись «Видео», остаётся иконка */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .model-card .video-square svg { width: 11px; height: 11px; }
+  .model-card .video-btn i { font-size: 0.66rem; margin: 0; }
   .hero { padding-top: 26px; }
   .search-box { padding: 12px 14px; border-radius: 15px; }
   .search-kbd { display: none; }

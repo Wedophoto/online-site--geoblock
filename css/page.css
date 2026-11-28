@@ -324,10 +324,27 @@ h1 {
 }
 
 /* Адаптив для мобильных */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .top-home-link {
     font-size: 0.95rem;
     padding: 8px 16px;
     margin: 10px auto 0;
   }
+  .model-card { position: relative; }
+  .model-card .card-foot { position: static; }
+  .model-card .video-square,
+  .model-card .video-btn {
+    position: absolute;
+    top: 7px; right: 7px;
+    z-index: 3;
+    width: 24px; height: 24px;
+    margin: 0; padding: 0;
+    border-radius: 7px;
+    font-size: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .model-card .video-square svg { width: 11px; height: 11px; }
+  .model-card .video-btn i { font-size: 0.66rem; margin: 0; }
 }
