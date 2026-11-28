@@ -38,16 +38,19 @@
     return encodeURI(songs[i].file);
   }
 
-  /* Шаговые варианты ссылки на файл Google Диска: confirm=t → обычный download → view. */
+  /* Шаговые варианты ссылки на файл Google Диска:
+   0 — прямой CDN drive.usercontent.google.com (drive.google.com/uc для кросс-сайтового
+       аудио отдаёт 403 по политике ESF, CDN — отдаёт аудио как есть),
+   1 — шлюз drive.google.com/uc с confirm=t,
+   2 — тот же шлюз с export=view (inline-disposition). */
   function driveSteps(file) {
     var m = String(file).match(/id=([A-Za-z0-9_-]+)/);
     if (!m) return [file];
     var id = m[1];
-    var base = 'https://drive.google.com/uc?export=';
     return [
-      base + 'download&confirm=t&id=' + id,
-      base + 'download&id=' + id,
-      base + 'view&id=' + id
+      'https://drive.usercontent.google.com/uc?export=download&confirm=t&id=' + id,
+      'https://drive.google.com/uc?export=download&confirm=t&id=' + id,
+      'https://drive.google.com/uc?export=view&id=' + id
     ];
   }
 
