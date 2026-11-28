@@ -492,14 +492,15 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   .badge-off { display: none; }
   .topbar-cat { display: none; }
   .quick-links {
-    display: flex; flex-wrap: nowrap; justify-content: flex-start;
-    gap: 6px; margin-top: 15px; overflow-x: auto; scrollbar-width: none;
-    padding: 0 2px 2px; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column; align-items: stretch;
+    gap: 7px; margin-top: 15px; overflow: visible;
+    padding: 0 2px 2px;
   }
   .quick-links::-webkit-scrollbar { display: none; }
-  .quick-links .ql { flex: none; }
-  .quick-links .ql { padding: 4px 10px 4px 5px; font-size: 0.72rem; gap: 6px; border-radius: 999px; }
-  .quick-links .ql-ico { width: 21px; height: 21px; font-size: 0.66rem; border-radius: 7px; }
+  .quick-links .ql { flex: none; width: 100%; justify-content: center; }
+  .quick-links .ql { padding: 9px 12px; font-size: 0.8rem; gap: 8px; border-radius: 12px; }
+  .quick-links .ql-ico { width: 24px; height: 24px; font-size: 0.74rem; border-radius: 8px; }
+  .quick-links .ql-text { white-space: normal; }
   .hero { padding-top: 26px; }
   .search-box { padding: 12px 14px; border-radius: 15px; }
   .search-kbd { display: none; }
@@ -507,7 +508,7 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   .cat-card { padding: 16px 13px 14px; }
   .cat-icon { width: 44px; height: 44px; font-size: 1.35rem; margin-bottom: 10px; }
   .cat-arrow { display: none; }
-  .models-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; padding: 12px 0 6px; }
+  .models-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 12px 0 6px; }
   .letter-chip { width: 24px; height: 24px; font-size: 0.66rem; border-radius: 8px; }
   .letter-row { gap: 8px; margin-top: 6px; }
   .model-photo img { padding: 3px; }
@@ -631,10 +632,10 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
 .diff-seg.on.d8 { background: #e879f9; box-shadow: 0 4px 14px -4px rgba(232, 121, 249, 0.7); }
 
 @media (max-width: 640px) {
-  .card-foot { gap: 4px; padding-top: 5px; }
-  .video-square { width: 24px; height: 24px; border-radius: 6px; }
-  .video-square svg { width: 11px; height: 11px; }
-  .card-comment { height: 24px; padding: 0 6px; font-size: 0.54rem; border-radius: 6px; }
+  .card-foot { gap: 5px; padding-top: 5px; }
+  .video-square { width: 28px; height: 28px; border-radius: 7px; }
+  .video-square svg { width: 13px; height: 13px; }
+  .card-comment { height: 28px; padding: 0 7px; font-size: 0.56rem; border-radius: 7px; }
   .footer-links { gap: 6px 12px; margin-top: 12px; }
   .footer-link { font-size: 0.72rem; }
 }
