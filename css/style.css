@@ -694,6 +694,41 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   40% { transform: scale(1.22); color: #fff; border-color: rgba(139, 92, 246, 0.8); background: rgba(139, 92, 246, 0.25); }
   100% { transform: scale(1); }
 }
+
+/* Иконка «Видео» на карточках — маленькая и в правом верхнем углу (все экраны) */
+.model-card,
+.cat-card,
+.app-card,
+.post-card { position: relative; }
+.model-card .card-foot { position: static; }
+.model-card .video-square,
+.model-card .video-btn,
+.cat-card .video-square,
+.cat-card .video-btn,
+.app-card .video-square,
+.app-card .video-btn,
+.post-card .video-square,
+.post-card .video-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 10;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.model-card .video-square svg,
+.app-card .video-square svg,
+.cat-card .video-square svg { width: 10px; height: 10px; }
+.model-card .video-btn i,
+.app-card .video-btn i,
+.cat-card .video-btn i { font-size: 0.62rem; margin: 0; }
 /* счётчик в строке названия у результатов поиска */
 .result-info { flex: 1 1 auto; }
 .result-titlerow { display: flex; align-items: center; gap: 8px; min-width: 0; }
