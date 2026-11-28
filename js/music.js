@@ -1,4 +1,4 @@
-/* Плеер «Робомузыка»: треки из js/media.js (папка music). */
+/* Плеер «Робомузыка»: треки из js/media.js (облако Google Диск, папка audio). */
 (function () {
   'use strict';
 
@@ -24,6 +24,7 @@
 
   var index = -1;
   var rows = [];
+  var retryAlternate = false;
 
   function fmt(sec) {
     if (!isFinite(sec) || sec < 0) return '0:00';
@@ -80,6 +81,7 @@
 
   function select(i, autoplay) {
     index = (i + songs.length) % songs.length;
+    retryAlternate = false;
     audio.src = src(index);
     mark(index);
     setPlaying(false);
@@ -131,9 +133,18 @@
 
   audio.addEventListener('error', function () {
     if (index < 0) return;
+    var f = songs[index].file;
+    if (!retryAlternate && /uc\?export=download&id=/.test(f)) {
+      retryAlternate = true;
+      var alt = f.replace('uc?export=download&id=', 'uc?export=view&id=');
+      audio.src = alt;
+      audio.load();
+      audio.play().catch(function () {});
+      return;
+    }
     if (note) {
       note.textContent = 'Не удалось открыть файл ' + songs[index].file +
-        ' — проверьте, что он лежит в папке music.';
+        ' — проверьте, что файл доступен по ссылке на Google Диске.';
       note.classList.add('error');
     }
     setPlaying(false);

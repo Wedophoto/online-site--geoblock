@@ -1,5 +1,6 @@
-/* Данные о вложениях сайта: установщики приложения и плейлист «Робомузыки».
-   Пересобрать: python tools/scan_media.py */
+/* Данные о вложениях сайта: установщики приложения.
+   Плейлист «Робомузыки» — файлы лежат в папке «audio» на Google Диске
+   (https://drive.google.com/drive/folders/1LHbP33VszSHqq0tYAfwMcDB_D_nEOSdz). */
 
 window.WEDO_SOFT = {
     "android": {
@@ -16,55 +17,56 @@ window.WEDO_SOFT = {
     }
   };
 
+/* Ссылки треков — прямые play-ссылки на файлы из папки «audio» на Google Диске. */
 window.WEDO_SONGS = [
     {
       "title": "Робототехника круче, чем потеха",
       "artist": "Mai",
-      "file": "music/Робототехника круче, чем потеха.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=18pr_fsVYGgMGWgxzPDqgrqvkrJXYSvvu"
     },
     {
       "title": "Робо-сборка",
       "artist": "Mai",
-      "file": "music/Робо-сборка.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=12d1weNBKUDgT3X8oCGTqbVW9a-v1dDF2"
     },
     {
       "title": "Робоклуб",
       "artist": "Mai",
-      "file": "music/Робоклуб.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=17HjUxLBJOb1uQBPEaLHMdFFTVvLmOwSc"
     },
     {
       "title": "Кринж",
       "artist": "Mai",
-      "file": "music/Кринж.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1T8KlXE0xLJQ0oeGMrZLmFP9RbaHyY6lF"
     },
     {
       "title": "Командный успех",
       "artist": "Mai",
-      "file": "music/Командный успех.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1g7k-fin6UbIMV7m4ODxMZMQFXcuJSech"
     },
     {
       "title": "Дети будущего",
       "artist": "Mai",
-      "file": "music/Дети будущего.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1EHuHoYHiDuqJJ9Qm2Xp5oDhxr2oCTLwJ"
     },
     {
       "title": "Девочка",
       "artist": "Mai",
-      "file": "music/Девочка.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1FkAbhtcQ316EvQnQdykW2X-_18CSDmo1"
     },
     {
       "title": "Движ",
       "artist": "Mai",
-      "file": "music/Движ.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1rXOlrvtWAA7GnTcT7qQ0URmik_cxYH44"
     },
     {
       "title": "В коробке яркой детали лежат",
       "artist": "Mai",
-      "file": "music/В коробке яркой детали лежат.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1P6bk_jZnvgBA4QlF3Eh_SVbayj9LVA02"
     },
     {
       "title": "Хулиганы",
       "artist": "Mai",
-      "file": "music/Хулиганы.mp3"
+      "file": "https://drive.google.com/uc?export=download&id=1GYQ0F9Vgh2PJ825JQl4gbBR24dTCZjvM"
     }
   ];

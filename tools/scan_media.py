@@ -1,11 +1,14 @@
-"""Пересобрать js/media.js по реальному содержимому папок soft/ и music/.
+"""Пересобрать js/media.js по реальному содержимому папки soft/.
 
     python tools/scan_media.py
 
 - soft:  первый *.apk → Android, первый *.exe/*.msi → Windows;
-- music: все *.mp3/*.m4a/*.ogg по алфавиту, название = имя файла без номера.
+- music: НЕ сканируется — плейлист «Робомузыки» живёт в облаке
+  (Google Диск, папка audio, ссылки уже прописаны в js/media.js) и
+  перезаписывается из локальной папки music/ только если в текущем
+  файле нет облачных ссылок (обратная совместимость).
 
-Если папки нет — соответствующая часть остаётся прежней (скрипт сообщает об этом).
+Если папки soft/ нет — часть soft остаётся прежней (скрипт сообщает об этом).
 """
 import os
 import re
@@ -16,6 +19,7 @@ MUSIC = os.path.join(ROOT, "music")
 OUT = os.path.join(ROOT, "js", "media.js")
 
 SOUND_EXT = (".mp3", ".m4a", ".ogg", ".wav")
+CLOUD_MARKER = "drive.google.com/uc?export=download&id="
 
 
 def read_existing():
@@ -85,10 +89,12 @@ def js_value(obj, indent=2):
 def main():
     old = read_existing()
     soft = scene_soft()
-    songs = scan_music(existing_song_order(old))
+    # Облачный плейлист (Google Диск) не перезаписываем локальной папкой music/.
+    use_cloud_playlist = bool(old) and CLOUD_MARKER in old
+    songs = None if use_cloud_playlist else scan_music(existing_song_order(old))
 
     if soft is None:
-        m = re.search(r"window\.WEDO_SOFT = \{.*?\n\s*\};", old, re.S)
+        m = re.search(r"window\.WEDO_SOFT = \{.*?\n\s*};", old, re.S)
         soft_js = m.group(0) if m else "window.WEDO_SOFT = {};"
         print("soft/: папка пуста или не найдена — оставляю прежние пути")
     else:
@@ -96,16 +102,19 @@ def main():
         print("soft/: android =", soft.get("android", {}).get("file"), "| windows =", soft.get("windows", {}).get("file"))
 
     if songs is None:
-        m = re.search(r"window\.WEDO_SONGS = \[.*?\n\s*\];", old, re.S)
+        m = re.search(r"window\.WEDO_SONGS = \[.*?\n\s*];", old, re.S)
         songs_js = m.group(0) if m else "window.WEDO_SONGS = [];"
-        print("music/: папка пуста или не найдена — оставляю прежний плейлист")
+        if use_cloud_playlist:
+            print("music/: облачный плейлист (Google Диск) — оставляю без изменений")
+        else:
+            print("music/: папка пуста или не найдена — оставляю прежний плейлист")
     else:
         songs_js = "window.WEDO_SONGS = " + js_value(songs) + ";"
         print("music/: треков", len(songs))
 
     text = (
         "/* Данные о вложениях сайта: установщики приложения и плейлист «Робомузыки».\n"
-        "   Пересобрать: python tools/scan_media.py */\n\n"
+        "   Плейлист — облачный (Google Диск, папка audio); не перезаписывать из music/. */\n\n"
         + soft_js + "\n\n" + songs_js + "\n"
     )
     open(OUT, "w", encoding="utf-8", newline="\n").write(text)
