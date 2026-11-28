@@ -1633,30 +1633,41 @@ body:has(.assistant-container.hidden) .dev-banner {
   flex-shrink: 0;
 }
 
-/* Каждый блок рекламы — фиксированная высота 4 * 3 = 12rem (192px) */
+/* Каждый блок рекламы — высота под размер картинки, без обрезки */
 .floating-blocks > * {
   width: 100%;
-  height: 192px; /* 4 * 3rem = 12rem = 192px */
+  height: auto; /* было 192px — теперь рамка подстраивается под изображение */
   background: transparent;
   overflow: hidden;
   position: relative;
 }
 
-/* Картинка внутри блока — подстраивается под размер */
+/* Картинка внутри блока — показывается целиком, в своих пропорциях */
 .floating-blocks img {
   width: 100%;
-  height: 100%;
-  object-fit: cover; /* Картинка заполняет блок, обрезая лишнее */
+  height: auto; /* было 100% — высота по пропорциям изображения */
+  max-height: 440px; /* рамка не выше картинки, но и не раздувает страницу */
+  object-fit: contain; /* было cover — картинка больше не обрезается */
   border-radius: 16px;
   display: block;
 }
 
-/* Ссылка-обёртка — тоже фиксированной высоты */
+/* Ссылка-обёртка — тоже под размер картинки */
 .floating-blocks a {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   text-decoration: none;
+}
+
+/* Видео в рекламном блоке — в своих пропорциях, без обрезки */
+.floating-blocks video {
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
 }
 
 /* Адаптив: на мобильных (ширина меньше 768px) — 2 колонки */
@@ -1666,8 +1677,9 @@ body:has(.assistant-container.hidden) .dev-banner {
     gap: 15px;
   }
 
-  .floating-blocks > * {
-    height: 180px; /* Чуть меньше на мобильных */
+  .floating-blocks img,
+  .floating-blocks video {
+    max-height: 360px; /* было 180px */
   }
 }
 
@@ -1678,8 +1690,9 @@ body:has(.assistant-container.hidden) .dev-banner {
     gap: 10px;
   }
 
-  .floating-blocks > * {
-    height: 160px; /* Ещё чуть меньше */
+  .floating-blocks img,
+  .floating-blocks video {
+    max-height: 300px; /* было 160px */
   }
 }
 
@@ -1715,8 +1728,8 @@ body:has(.assistant-container.hidden) .dev-banner {
 /* Стили для видео в рекламных блоках */
 .floating-blocks video {
   width: 100%;
-  height: 100%;
-  object-fit: cover; /* Видео заполняет весь блок */
+  height: auto; /* Видео в своих пропорциях, без обрезки */
+  object-fit: contain;
   border-radius: 16px;
   display: block;
 }

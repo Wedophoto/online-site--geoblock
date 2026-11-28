@@ -292,8 +292,8 @@
             transition: transform 0.2s, box-shadow 0.2s; position: relative;
         }
         .ads-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
-        .ads-card-img { width: 100%; height: 180px; object-fit: cover; background: #f3f4f6; }
-        .ads-card-video { width: 100%; height: 180px; object-fit: cover; background: #1a1a2e; }
+        .ads-card-img { width: 100%; height: auto; object-fit: contain; background: #f3f4f6; }
+        .ads-card-video { width: 100%; height: auto; object-fit: contain; background: #1a1a2e; }
         .ads-card-body { padding: 16px; }
         .ads-card-title { font-weight: 600; margin-bottom: 8px; color: #111827; }
         .ads-card-link { color: var(--primary); text-decoration: none; word-break: break-all; font-size: 0.85rem; display: block; margin-top: 8px; }
@@ -1438,7 +1438,7 @@ const AdsManager = {
                     <button class="action-btn" style="color: #ef4444;" onclick="AdsManager.deleteAd('${ad.id}')">🗑️</button>
                 </div>
                 ${ad.mediaType === 'video' && ad.videoUrl ? 
-                    `<video src="${ad.videoUrl}" class="ads-card-video" muted autoplay loop playsinline style="width:100%; height:180px; object-fit:cover;"></video>` : 
+                    `<video src="${ad.videoUrl}" class="ads-card-video" muted autoplay loop playsinline style="width:100%; height:auto; object-fit:contain;"></video>` : 
                     (ad.imageUrl ? `<img src="${ad.imageUrl}" class="ads-card-img" alt="${ad.title}">` : '<div class="ads-card-img"></div>')
                 }
                 <div class="ads-card-body">

@@ -631,14 +631,14 @@ const AdsDisplay = {
       ((s = o
         ? `
           <video muted autoplay loop playsinline 
-                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                 style="width: 100%; height: auto; object-fit: contain; border-radius: 8px;">
             <source src="${i}" type="video/mp4">
             Ваш браузер не поддерживает видео.
           </video>
         `
         : `
           <img src="${i}" alt="Реклама" 
-               style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block;">
+               style="width: 100%; height: auto; object-fit: contain; border-radius: 8px; display: block;">
         `),
         a.linkUrl
           ? (l.innerHTML = `
