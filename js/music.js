@@ -38,6 +38,19 @@
     return encodeURI(songs[i].file);
   }
 
+  /* Шаговые варианты ссылки на файл Google Диска: confirm=t → обычный download → view. */
+  function driveSteps(file) {
+    var m = String(file).match(/id=([A-Za-z0-9_-]+)/);
+    if (!m) return [file];
+    var id = m[1];
+    var base = 'https://drive.google.com/uc?export=';
+    return [
+      base + 'download&confirm=t&id=' + id,
+      base + 'download&id=' + id,
+      base + 'view&id=' + id
+    ];
+  }
+
   function buildList() {
     songs.forEach(function (song, i) {
       var li = document.createElement('li');
@@ -82,6 +95,8 @@
   function select(i, autoplay) {
     index = (i + songs.length) % songs.length;
     retryAlternate = false;
+    audio._driveSteps = driveSteps(songs[i].file);
+    audio._driveIdx = 0;
     audio.src = src(index);
     mark(index);
     setPlaying(false);
@@ -99,8 +114,7 @@
       p.catch(function () {
         setPlaying(false);
         if (note) {
-          note.textContent = 'Не удалось открыть файл ' + songs[index].file +
-            ' — проверьте, что он лежит в папке music.';
+          note.textContent = 'Не удалось начать трек — проверьте, что файлы доступны по ссылке на Google Диске (папка «audio»).';
           note.classList.add('error');
         }
       });
@@ -133,18 +147,18 @@
 
   audio.addEventListener('error', function () {
     if (index < 0) return;
-    var f = songs[index].file;
-    if (!retryAlternate && /uc\?export=download&id=/.test(f)) {
-      retryAlternate = true;
-      var alt = f.replace('uc?export=download&id=', 'uc?export=view&id=');
-      audio.src = alt;
+    var steps = audio._driveSteps || [];
+    var stepIdx = audio._driveIdx || 0;
+    if (stepIdx < steps.length) {
+      audio._driveIdx = stepIdx + 1;
+      audio.src = encodeURI(steps[stepIdx]);
       audio.load();
       audio.play().catch(function () {});
       return;
     }
     if (note) {
-      note.textContent = 'Не удалось открыть файл ' + songs[index].file +
-        ' — проверьте, что файл доступен по ссылке на Google Диске.';
+      note.textContent = 'Не удалось открыть трек из Google Диска: ' + songs[index].file +
+        ' — проверьте, что файл доступен по ссылке (папка «audio» расшарена «Всем, у кого есть ссылка»).';
       note.classList.add('error');
     }
     setPlaying(false);

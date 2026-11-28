@@ -19,7 +19,7 @@ MUSIC = os.path.join(ROOT, "music")
 OUT = os.path.join(ROOT, "js", "media.js")
 
 SOUND_EXT = (".mp3", ".m4a", ".ogg", ".wav")
-CLOUD_MARKER = "drive.google.com/uc?export=download&id="
+CLOUD_MARKER = "drive.google.com/uc?export=download"
 
 
 def read_existing():
