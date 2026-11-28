@@ -1,0 +1,7 @@
+[11-Mar-2026 11:51:14 Europe/Moscow] PHP Fatal error:  Uncaught TypeError: explode(): Argument #2 ($string) must be of type string, array given in /var/www/vedo_rf_usr/data/www/xn--b1aec1b.xn--p1ai/api/api.php:191
+Stack trace:
+#0 /var/www/vedo_rf_usr/data/www/xn--b1aec1b.xn--p1ai/api/api.php(191): explode()
+#1 {main}
+  thrown in /var/www/vedo_rf_usr/data/www/xn--b1aec1b.xn--p1ai/api/api.php on line 191
+[26-Nov-2026 09:03:32 UTC] PHP Warning:  Cannot modify header information - headers already sent by (output started at /home/z/my-project/scripts/online-extract/api/api.php:196) in /home/z/my-project/scripts/online-extract/api/api.php on line 27
+[26-Nov-2026 09:03:32 UTC] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/z/my-project/scripts/online-extract/api/api.php:196) in /home/z/my-project/scripts/online-extract/api/api.php on line 479

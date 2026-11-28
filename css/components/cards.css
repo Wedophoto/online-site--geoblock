@@ -1,0 +1,1135 @@
+/* ============================================
+   КАРТОЧКИ КАТЕГОРИЙ
+   ============================================ */
+.category-card {
+  border-radius: 14px;
+  padding: 20px;
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-dark);
+  backdrop-filter: blur(5px);
+
+  /* Фиксированная высота — все карточки одинаковые */
+  min-height: 180px;
+
+  /* Строгая структура: иконка — своя зона, текст — своя */
+  display: grid;
+  grid-template-rows: 80px 1fr; /* верх — иконка (фикс), низ — текст */
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.category-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-default);
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--gradient-color-1, #ff6b6b),
+    var(--gradient-color-2, #4ecdc4)
+  );
+  opacity: 0.6;
+}
+
+/* Обёртка текста — своя зона, фиксированная высота */
+.category-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.category-name {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-dark);
+  position: relative;
+  z-index: 5;
+  line-height: 1.3;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.category-count {
+  font-size: 0.85rem;
+  color: rgba(44, 62, 80, 0.7);
+  font-weight: 400;
+  position: relative;
+  z-index: 5;
+  margin: 4px 0 0 0;
+  line-height: 1.3;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Скрываем счетчик на телефонах */
+@media (max-width: 768px) {
+  .category-count {
+    display: none;
+  }
+}
+
+/* ============================================
+   ИКОНКИ (PHOSPHOR) - ОСНОВНЫЕ СТИЛИ
+   ============================================ */
+.category-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.category-icon i {
+  font-size: 2.2rem;
+  transition: all 0.3s ease;
+}
+
+.category-card:hover .category-icon i {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.category-card .category-icon i {
+  color: var(--text-dark);
+}
+
+/* ============================================
+   АНИМАЦИИ КАРТОЧЕК
+   ============================================ */
+.car-wheel,
+.military-tank-container,
+.dino-ornaments,
+.animals-container,
+.starwars-spaceship-container,
+.sea-waves,
+.space-background,
+.people-container,
+.mechanisms-container,
+.panda-container,
+.competition-animation,
+.insects-container,
+.christmas-ornaments,
+.lego-word,
+.owl-container,
+.flower-container,
+.wally-container,
+.airplane-container,
+.tractor-container,
+.sport-container,
+.train-container,
+.walk-bot-container {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Карточка "На удачу" */
+.category-card.lucky-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 107, 0.25) 0%,
+    rgba(255, 214, 102, 0.2) 25%,
+    rgba(78, 205, 196, 0.2) 50%,
+    rgba(69, 183, 209, 0.2) 75%,
+    rgba(150, 111, 214, 0.25) 100%
+  );
+  border-color: rgba(255, 107, 107, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.category-card.lucky-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 107, 107, 0.1),
+    rgba(255, 214, 102, 0.1),
+    rgba(78, 205, 196, 0.1),
+    rgba(69, 183, 209, 0.1),
+    rgba(150, 111, 214, 0.1),
+    rgba(255, 107, 107, 0.1)
+  );
+  animation: luckyRotate 8s linear infinite;
+}
+
+@keyframes luckyRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.category-card.lucky-card .category-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+/* Цветовые схемы для карточек */
+.category-card:nth-child(2) {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.15) 0%,
+    rgba(185, 28, 28, 0.08) 100%
+  );
+  border-color: rgba(239, 68, 68, 0.25);
+  --gradient-color-1: #ef4444;
+  --gradient-color-2: #b91c1c;
+}
+.category-card:nth-child(3) {
+  background: linear-gradient(
+    135deg,
+    rgba(100, 116, 139, 0.15) 0%,
+    rgba(71, 85, 105, 0.08) 100%
+  );
+  border-color: rgba(100, 116, 139, 0.25);
+  --gradient-color-1: #64748b;
+  --gradient-color-2: #475569;
+}
+.category-card:nth-child(4) {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.15) 0%,
+    rgba(21, 128, 61, 0.08) 100%
+  );
+  border-color: rgba(34, 197, 94, 0.25);
+  --gradient-color-1: #22c55e;
+  --gradient-color-2: #15803d;
+}
+.category-card:nth-child(5) {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 115, 22, 0.15) 0%,
+    rgba(194, 65, 12, 0.08) 100%
+  );
+  border-color: rgba(249, 115, 22, 0.25);
+  --gradient-color-1: #f97316;
+  --gradient-color-2: #c2410c;
+}
+.category-card:nth-child(6) {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.15) 0%,
+    rgba(109, 40, 217, 0.08) 100%
+  );
+  border-color: rgba(139, 92, 246, 0.25);
+  --gradient-color-1: #8b5cf6;
+  --gradient-color-2: #6d28d9;
+}
+.category-card:nth-child(7) {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.15) 0%,
+    rgba(29, 78, 216, 0.08) 100%
+  );
+  border-color: rgba(59, 130, 246, 0.25);
+  --gradient-color-1: #3b82f6;
+  --gradient-color-2: #1d4ed8;
+}
+.category-card:nth-child(8) {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 64, 175, 0.15) 0%,
+    rgba(30, 58, 138, 0.08) 100%
+  );
+  border-color: rgba(30, 64, 175, 0.25);
+  --gradient-color-1: #1e40af;
+  --gradient-color-2: #1e3a8a;
+}
+.category-card:nth-child(9) {
+  background: linear-gradient(
+    135deg,
+    rgba(236, 72, 153, 0.15) 0%,
+    rgba(190, 24, 93, 0.08) 100%
+  );
+  border-color: rgba(236, 72, 153, 0.25);
+  --gradient-color-1: #ec4899;
+  --gradient-color-2: #be185d;
+}
+.category-card:nth-child(10) {
+  background: linear-gradient(
+    135deg,
+    rgba(148, 163, 184, 0.15) 0%,
+    rgba(100, 116, 139, 0.08) 100%
+  );
+  border-color: rgba(148, 163, 184, 0.25);
+  --gradient-color-1: #94a3b8;
+  --gradient-color-2: #64748b;
+}
+.category-card:nth-child(11) {
+  background: linear-gradient(
+    135deg,
+    rgba(250, 204, 21, 0.15) 0%,
+    rgba(161, 98, 7, 0.08) 100%
+  );
+  border-color: rgba(250, 204, 21, 0.25);
+  --gradient-color-1: #facc15;
+  --gradient-color-2: #a16207;
+}
+.category-card:nth-child(12) {
+  background: linear-gradient(
+    135deg,
+    rgba(6, 182, 212, 0.15) 0%,
+    rgba(8, 145, 178, 0.08) 100%
+  );
+  border-color: rgba(6, 182, 212, 0.25);
+  --gradient-color-1: #06b6d4;
+  --gradient-color-2: #0891b2;
+}
+.category-card:nth-child(13) {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.15) 0%,
+    rgba(5, 150, 105, 0.08) 100%
+  );
+  border-color: rgba(16, 185, 129, 0.25);
+  --gradient-color-1: #10b981;
+  --gradient-color-2: #059669;
+}
+.category-card:nth-child(14) {
+  background: linear-gradient(
+    135deg,
+    rgba(192, 132, 252, 0.15) 0%,
+    rgba(147, 51, 234, 0.08) 100%
+  );
+  border-color: rgba(192, 132, 252, 0.25);
+  --gradient-color-1: #c084fc;
+  --gradient-color-2: #9333ea;
+}
+.category-card:nth-child(15) {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.15) 0%,
+    rgba(6, 182, 212, 0.08) 100%
+  );
+  border-color: rgba(34, 211, 238, 0.25);
+  --gradient-color-1: #22d3ee;
+  --gradient-color-2: #06b6d4;
+}
+.category-card:nth-child(16) {
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.15) 0%,
+    rgba(234, 88, 12, 0.08) 100%
+  );
+  border-color: rgba(251, 146, 60, 0.25);
+  --gradient-color-1: #fb923c;
+  --gradient-color-2: #ea580c;
+}
+.category-card:nth-child(17) {
+  background: linear-gradient(
+    135deg,
+    rgba(244, 114, 182, 0.15) 0%,
+    rgba(219, 39, 119, 0.08) 100%
+  );
+  border-color: rgba(244, 114, 182, 0.25);
+  --gradient-color-1: #f472b6;
+  --gradient-color-2: #db2777;
+}
+.category-card:nth-child(18) {
+  background: linear-gradient(
+    135deg,
+    rgba(74, 222, 128, 0.15) 0%,
+    rgba(34, 197, 94, 0.08) 100%
+  );
+  border-color: rgba(74, 222, 128, 0.25);
+  --gradient-color-1: #4ade80;
+  --gradient-color-2: #22c55e;
+}
+.category-card:nth-child(19) {
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.15) 0%,
+    rgba(59, 130, 246, 0.08) 100%
+  );
+  border-color: rgba(96, 165, 250, 0.25);
+  --gradient-color-1: #60a5fa;
+  --gradient-color-2: #3b82f6;
+}
+.category-card:nth-child(20) {
+  background: linear-gradient(
+    135deg,
+    rgba(167, 243, 208, 0.15) 0%,
+    rgba(110, 231, 183, 0.08) 100%
+  );
+  border-color: rgba(167, 243, 208, 0.25);
+  --gradient-color-1: #a7f3d0;
+  --gradient-color-2: #6ee7b7;
+}
+.category-card:nth-child(21) {
+  background: linear-gradient(
+    135deg,
+    rgba(253, 186, 116, 0.15) 0%,
+    rgba(251, 146, 60, 0.08) 100%
+  );
+  border-color: rgba(253, 186, 116, 0.25);
+  --gradient-color-1: #fdba74;
+  --gradient-color-2: #fb923c;
+}
+.category-card:nth-child(22) {
+  background: linear-gradient(
+    135deg,
+    rgba(252, 211, 77, 0.15) 0%,
+    rgba(245, 158, 11, 0.08) 100%
+  );
+  border-color: rgba(252, 211, 77, 0.25);
+  --gradient-color-1: #fcd34d;
+  --gradient-color-2: #f59e0b;
+}
+.category-card:nth-child(23) {
+  background: linear-gradient(
+    135deg,
+    rgba(209, 213, 219, 0.15) 0%,
+    rgba(156, 163, 175, 0.08) 100%
+  );
+  border-color: rgba(209, 213, 219, 0.25);
+  --gradient-color-1: #d1d5db;
+  --gradient-color-2: #9ca3af;
+}
+.category-card:nth-child(24) {
+  background: linear-gradient(
+    135deg,
+    rgba(165, 180, 252, 0.15) 0%,
+    rgba(129, 140, 248, 0.08) 100%
+  );
+  border-color: rgba(165, 180, 252, 0.25);
+  --gradient-color-1: #a5b4fc;
+  --gradient-color-2: #818cf8;
+}
+.category-card:nth-child(25) {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(226, 232, 240, 0.08) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.3);
+  border-width: 2px;
+  border-style: dashed;
+  --gradient-color-1: #ffffff;
+  --gradient-color-2: #e2e8f0;
+}
+
+/* Скрываем анимационные элементы по умолчанию */
+.car-wheel,
+.military-tank-container,
+.starwars-spaceship-container,
+.panda-container,
+.owl-container,
+.flower-container,
+.wally-container,
+.airplane-container,
+.tractor-container,
+.train-container,
+.walk-bot-wrapper,
+.sea-waves,
+.space-background,
+.competition-animation,
+.lego-word,
+.animals-container,
+.insects-container,
+.people-container,
+.mechanisms-container,
+.dino-footprint {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Показываем при наведении */
+#cars-card:hover .car-wheel {
+  opacity: 1;
+}
+#military-card:hover .military-tank-container {
+  opacity: 1;
+}
+#starwars-card:hover .starwars-spaceship-container {
+  opacity: 1;
+}
+#ships-card:hover .sea-waves {
+  opacity: 1;
+}
+#space-card:hover .space-background {
+  opacity: 1;
+}
+#competition-card:hover .competition-animation {
+  opacity: 1;
+}
+#lego-instructions-card:hover .lego-word {
+  opacity: 1;
+}
+#birds-card:hover .owl-container {
+  opacity: 1;
+}
+#plants-card:hover .flower-container {
+  opacity: 1;
+}
+#robots-card:hover .wally-container {
+  opacity: 1;
+}
+#airplanes-card:hover .airplane-container {
+  opacity: 1;
+}
+#special-equipment-card:hover .tractor-container {
+  opacity: 1;
+}
+#sport-card:hover .sport-container {
+  opacity: 1;
+}
+#transport-card:hover .train-container {
+  opacity: 1;
+}
+#walking-card:hover .walk-bot-container {
+  opacity: 1;
+}
+#animals-card:hover .animals-container {
+  opacity: 1;
+}
+#insects-card:hover .insects-container {
+  opacity: 1;
+}
+#people-card:hover .people-container {
+  opacity: 1;
+}
+#mechanisms-card:hover .mechanisms-container {
+  opacity: 1;
+}
+#dino-card:hover .dino-footprint {
+  opacity: 1;
+}
+#newyear-card:hover .christmas-garland {
+  opacity: 1;
+}
+
+/* ============================================
+   NEUMORPHISM СТИЛЬ
+   ============================================ */
+.categories-grid.neumorph {
+  gap: 40px !important;
+  padding: 20px !important;
+}
+
+.categories-grid.neumorph .category-card,
+.category-card.neumorph {
+  border-radius: 40px !important;
+  padding: 25px 20px !important;
+  text-align: center !important;
+  border: none !important;
+  box-shadow:
+    -12px -12px 24px rgba(255, 255, 255, 0.8),
+    12px 12px 24px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+  transform: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 180px !important;
+}
+
+.categories-grid.neumorph .category-card::before,
+.category-card.neumorph::before {
+  display: none !important;
+}
+
+.categories-grid.neumorph .category-card:hover,
+.category-card.neumorph:hover {
+  transform: translateY(-8px) !important;
+  box-shadow:
+    -16px -16px 32px rgba(255, 255, 255, 0.9),
+    16px 16px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+.categories-grid.neumorph .category-card:active,
+.category-card.neumorph:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    inset -8px -8px 16px rgba(255, 255, 255, 0.8),
+    inset 8px 8px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+.categories-grid.neumorph .category-card .category-name,
+.category-card.neumorph .category-name {
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  color: #2c3e50 !important;
+  margin: 0 !important;
+  background: none !important;
+  width: 100% !important;
+}
+
+.categories-grid.neumorph .category-card .category-count,
+.category-card.neumorph .category-count {
+  display: block !important;
+  color: #7f8c8d !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  margin: 4px 0 0 0 !important;
+  width: 100% !important;
+}
+
+.categories-grid.neumorph .category-icon {
+  background: #e0e5ec !important;
+  border-radius: 30px !important;
+  width: 75px !important;
+  height: 75px !important;
+  box-shadow:
+    -8px -8px 16px rgba(255, 255, 255, 0.8),
+    8px 8px 16px rgba(0, 0, 0, 0.1) !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.categories-grid.neumorph .category-icon i {
+  font-size: 2.2rem !important;
+  color: #2c3e50 !important;
+}
+
+.categories-grid.neumorph .category-card:hover .category-icon {
+  transform: scale(1.05) !important;
+  box-shadow:
+    -10px -10px 20px rgba(255, 255, 255, 0.9),
+    10px 10px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.categories-grid.neumorph .category-card:hover .category-icon i {
+  transform: scale(1.1) !important;
+}
+
+.categories-grid.neumorph .car-wheel,
+.categories-grid.neumorph .military-tank-container,
+.categories-grid.neumorph .dino-ornaments,
+.categories-grid.neumorph .animals-container,
+.categories-grid.neumorph .starwars-spaceship-container,
+.categories-grid.neumorph .sea-waves,
+.categories-grid.neumorph .space-background,
+.categories-grid.neumorph .people-container,
+.categories-grid.neumorph .mechanisms-container,
+.categories-grid.neumorph .panda-container,
+.categories-grid.neumorph .competition-animation,
+.categories-grid.neumorph .insects-container,
+.categories-grid.neumorph .christmas-ornaments,
+.categories-grid.neumorph .lego-word,
+.categories-grid.neumorph .owl-container,
+.categories-grid.neumorph .flower-container,
+.categories-grid.neumorph .wally-container,
+.categories-grid.neumorph .airplane-container,
+.categories-grid.neumorph .tractor-container,
+.categories-grid.neumorph .sport-container,
+.categories-grid.neumorph .train-container,
+.categories-grid.neumorph .walk-bot-container {
+  display: block !important;
+}
+
+/* ============================================
+   GLASSMORPHISM СТИЛЬ
+   ============================================ */
+body.glass-theme {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.categories-grid.glass {
+  gap: 30px !important;
+  padding: 20px !important;
+}
+
+.categories-grid.glass .category-card,
+.category-card.glass {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 28px !important;
+  padding: 25px 20px !important;
+  text-align: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 180px !important;
+}
+
+.categories-grid.glass .category-card::before,
+.category-card.glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s ease;
+  z-index: 1;
+  display: block !important;
+}
+
+.categories-grid.glass .category-card:hover::before,
+.category-card.glass:hover::before {
+  left: 100%;
+}
+
+.categories-grid.glass .category-card:hover,
+.category-card.glass:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.categories-grid.glass .category-card:active,
+.category-card.glass:active {
+  transform: translateY(2px) scale(0.98) !important;
+}
+
+.categories-grid.glass .category-card .category-name,
+.category-card.glass .category-name {
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  color: white !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+}
+
+.categories-grid.glass .category-card .category-count,
+.category-card.glass .category-count {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-size: 0.85rem !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin: 4px 0 0 0 !important;
+  width: 100% !important;
+}
+
+.categories-grid.glass .category-icon,
+.category-card.glass .category-icon {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: 25px !important;
+  width: 75px !important;
+  height: 75px !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.categories-grid.glass .category-icon i,
+.category-card.glass .category-icon i {
+  font-size: 2.2rem !important;
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+.categories-grid.glass .category-card:hover .category-icon,
+.category-card.glass:hover .category-icon {
+  transform: scale(1.08) rotate(5deg) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.categories-grid.glass .category-card:hover .category-icon i,
+.category-card.glass:hover .category-icon i {
+  transform: scale(1.05) !important;
+}
+
+.categories-grid.glass .category-card.lucky-card,
+.category-card.glass.lucky-card {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 215, 0, 0.5) !important;
+}
+
+.categories-grid.glass .category-card.lucky-card::before,
+.category-card.glass.lucky-card::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 0, 0.3),
+    transparent
+  );
+}
+
+.categories-grid.glass .car-wheel,
+.categories-grid.glass .military-tank-container,
+.categories-grid.glass .dino-ornaments,
+.categories-grid.glass .animals-container,
+.categories-grid.glass .starwars-spaceship-container,
+.categories-grid.glass .sea-waves,
+.categories-grid.glass .space-background,
+.categories-grid.glass .people-container,
+.categories-grid.glass .mechanisms-container,
+.categories-grid.glass .panda-container,
+.categories-grid.glass .competition-animation,
+.categories-grid.glass .insects-container,
+.categories-grid.glass .christmas-ornaments,
+.categories-grid.glass .lego-word,
+.categories-grid.glass .owl-container,
+.categories-grid.glass .flower-container,
+.categories-grid.glass .wally-container,
+.categories-grid.glass .airplane-container,
+.categories-grid.glass .tractor-container,
+.categories-grid.glass .sport-container,
+.categories-grid.glass .train-container,
+.categories-grid.glass .walk-bot-container {
+  display: block !important;
+}
+
+/* ============================================
+   КАРТОЧКИ МОДЕЛЕЙ (ПОИСК)
+   ============================================ */
+.model-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+}
+
+.model-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.model-card:hover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4ecdc4, #ff6b6b);
+}
+
+.model-image {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: rgba(240, 240, 240, 0.5);
+  transition: transform var(--transition-base);
+}
+
+.model-card:hover .model-image {
+  transform: scale(1.05);
+}
+
+.model-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+}
+
+.model-description {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  line-height: 1.3;
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.model-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: #7f8c8d;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: all var(--transition-fast);
+  font-weight: 500;
+}
+
+.model-category:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   КНОПКИ ДЕЙСТВИЙ В КАРТОЧКАХ
+   ============================================ */
+.action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: all var(--transition-base);
+  font-family: "Roboto", sans-serif;
+}
+
+.btn-video {
+  background: linear-gradient(135deg, #ff6b6b, #ee5253);
+  color: white;
+  box-shadow: 0 3px 8px rgba(255, 107, 107, 0.3);
+}
+
+.btn-video:hover {
+  background: linear-gradient(135deg, #ee5253, #ff6b6b);
+  transform: translateY(-2px);
+}
+
+.btn-pdf {
+  background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+  color: white;
+  box-shadow: 0 3px 8px rgba(78, 205, 196, 0.3);
+}
+
+.btn-pdf:hover {
+  background: linear-gradient(135deg, #45b7d1, #4ecdc4);
+  transform: translateY(-2px);
+}
+
+.instruction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  background: #4ecdc4;
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  margin-top: auto;
+  font-weight: 500;
+  transition: all var(--transition-base);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+.instruction-btn:hover {
+  background: #3db9b0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(78, 205, 196, 0.4);
+}
+
+/* ============================================
+   ПОИСК
+   ============================================ */
+.search-wrapper {
+  max-width: 700px;
+  margin: 0 auto 30px auto;
+  position: relative;
+  z-index: var(--z-default);
+}
+
+.search-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(59, 130, 246, 0.15);
+  display: flex;
+  align-items: center;
+  padding: 5px 15px;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(5px);
+}
+
+.search-box:focus-within {
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.25);
+  transform: translateY(-2px);
+}
+
+.search-icon {
+  color: #3b82f6;
+  font-size: 1.2rem;
+  padding-right: 12px;
+  opacity: 0.7;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: "Roboto", sans-serif;
+  font-size: 1rem;
+  color: var(--text-dark);
+  padding: 12px 0;
+  outline: none;
+  width: 100%;
+}
+
+.search-box input::placeholder {
+  color: rgba(44, 62, 80, 0.5);
+  font-style: italic;
+}
+
+.search-clear {
+  background: transparent;
+  border: none;
+  color: #95a5a6;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+  display: none;
+  margin-left: 5px;
+}
+
+.search-clear:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #e74c3c;
+}
+
+.search-clear.active {
+  display: block;
+}
+
+.search-stats {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: rgba(44, 62, 80, 0.6);
+  font-family: "Roboto", sans-serif;
+  min-height: 20px;
+}
+
+/* ============================================
+   МОБИЛЬНЫЕ ПРАВКИ ДЛЯ NEUMORPH
+   ============================================ */
+@media (max-width: 768px) {
+  .categories-grid.neumorph {
+    gap: 15px !important;
+    padding: 0 !important;
+  }
+
+  .categories-grid.neumorph .category-card,
+  .category-card.neumorph {
+    padding: 18px 12px !important;
+    border-radius: 28px !important;
+    min-height: 150px !important;
+    grid-template-rows: 60px 1fr !important;
+    box-shadow:
+      -6px -6px 12px rgba(255, 255, 255, 0.8),
+      6px 6px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .categories-grid.neumorph .category-icon {
+    width: 55px !important;
+    height: 55px !important;
+    margin: 0 !important;
+  }
+
+  .categories-grid.neumorph .category-icon i {
+    font-size: 1.6rem !important;
+  }
+
+  .categories-grid.neumorph .category-card .category-name {
+    font-size: 0.95rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-grid.neumorph {
+    gap: 7px !important;
+    padding: 0 !important;
+  }
+
+  .categories-grid.neumorph .category-card,
+  .category-card.neumorph {
+    padding: 14px 10px !important;
+    border-radius: 22px !important;
+    min-height: 130px !important;
+    grid-template-rows: 50px 1fr !important;
+    box-shadow:
+      -4px -4px 8px rgba(255, 255, 255, 0.8),
+      4px 4px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .categories-grid.neumorph .category-card .category-name {
+    font-size: 0.85rem !important;
+  }
+}

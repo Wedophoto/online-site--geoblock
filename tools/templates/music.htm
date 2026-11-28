@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Робомузыка — Каталог WEDO</title>
+  <meta name="description" content="10 треков Mai для занятий робототехникой. Плеер работает офлайн — музыка лежит в папке music.">
+  <link rel="icon" type="image/svg+xml" href="css/favicon.svg">
+  <link rel="shortcut icon" href="css/favicon.ico">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/music.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="back-link" href="WeDo.htm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg> На главную</a>
+      <a class="brand" href="WeDo.htm"><img class="brand-img" src="images/logo-red.png" alt="Каталог WEDO"><span>Каталог&nbsp;WEDO</span></a>
+      <span class="badge-off">офлайн-версия</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero music-hero">
+      <h1 class="hero-title">Робо<span class="grad">музыка</span></h1>
+      <p class="music-sub">Десять треков Mai — про роботов, детали и командную работу.
+        Играет прямо с этого сайта, интернет не нужен.</p>
+    </section>
+
+    <section class="player" id="player">
+      <div class="cover">
+        <div class="cover-disc" aria-hidden="true"></div>
+        <span class="cover-note">Mai · Robo Music</span>
+      </div>
+
+      <div class="player-main">
+        <p class="now-label">Сейчас играет</p>
+        <h2 class="now-title" id="nowTitle">Выберите трек</h2>
+        <p class="now-artist" id="nowArtist">Mai</p>
+
+        <div class="seek">
+          <span class="seek-time" id="curTime">0:00</span>
+          <input class="range" id="seek" type="range" min="0" max="1000" value="0" step="1"
+                 aria-label="Перемотка трека">
+          <span class="seek-time right" id="durTime">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl" id="prevBtn" type="button" aria-label="Предыдущий трек">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg>
+          </button>
+          <button class="ctrl play" id="playBtn" type="button" aria-label="Играть">
+            <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <button class="ctrl" id="nextBtn" type="button" aria-label="Следующий трек">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg>
+          </button>
+
+          <div class="volume">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <input class="range" id="volume" type="range" min="0" max="1" step="0.01" value="0.8"
+                   aria-label="Громкость">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="playlist-card">
+      <div class="playlist-head">
+        <h2>Плейлист</h2>
+        <span id="listCount"></span>
+      </div>
+      <ol class="playlist" id="playlist"></ol>
+    </section>
+
+    <p class="player-note" id="note">Треки загружаются из папки <b>music</b> рядом с сайтом.</p>
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-brick"><img class="brand-img" src="images/logo-red.png" alt="Каталог WEDO"></div>
+      <p class="footer-text">Каталог WEDO — библиотека инструкций LEGO WeDo 2.0. Все материалы предназначены
+        для ознакомительных целей.</p>
+      <p class="footer-heart">Собрано с ❤ для юных робототехников</p>
+    </div>
+  </footer>
+
+  <script src="js/media.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/watermark.js"></script>
+<script src="geo-block.js"></script>
+</body>
+</html>
