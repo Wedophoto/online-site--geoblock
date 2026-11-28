@@ -24,7 +24,7 @@
   /* === Кнопка видео + комментарий: оверлей внизу каждого фото === */
   .model-card .model-photo{position:relative}
   .model-card .photo-foot{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:12px;z-index:3}
-  .model-card .video-chip{flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2b3252 0%,#1c2138 52%,#151a2b 100%);border:1px solid rgba(226,234,248,.30);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(4,8,17,.34),inset 0 1px 0 rgba(255,255,255,.14);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+  .model-card .video-chip{position:absolute;left:10px;bottom:8px;z-index:3;flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2b3252 0%,#1c2138 52%,#151a2b 100%);border:1px solid rgba(226,234,248,.30);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(4,8,17,.34),inset 0 1px 0 rgba(255,255,255,.14);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
   .model-card .video-chip svg{width:60%;height:60%;display:block}
   .model-card .video-chip:hover{transform:translateY(-2px);background:linear-gradient(160deg,#333b61 0%,#232946 52%,#1a2036 100%);border-color:rgba(226,234,248,.40);box-shadow:0 9px 20px rgba(4,8,17,.42),inset 0 1px 0 rgba(255,255,255,.16)}
   .model-card .video-chip:active{transform:translateY(0) scale(.95)}
@@ -36,7 +36,7 @@
   .model-card .comment-pop::after{content:'';position:absolute;right:19px;top:calc(100% - 5px);width:10px;height:10px;background:#fafafb;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);transform:rotate(45deg);border-radius:0 0 2px 0}
   .model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
   @media (max-width:520px){
-    .model-card .video-chip{width:40px;height:40px;border-radius:12px}
+    .model-card .video-chip{width:28px;height:28px;border-radius:9px;left:auto;right:8px;top:8px;bottom:auto}
     .model-card .video-chip svg{width:60%;height:60%}
     .model-card .comment-badge{width:40px;height:40px;border-radius:12px}
     .model-card .comment-pop{font-size:11.5px;padding:5px 11px;max-width:76vw}
