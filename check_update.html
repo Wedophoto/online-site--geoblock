@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка обновления — каталог WEDO</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; background: #0a0f1a; color: #e9edf8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 16px; display: flex; justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 640px; }
+  h1 { font-size: clamp(1.3rem, 5vw, 1.7rem); margin: 12px 0 4px; }
+  .sub { color: #98a4bd; font-size: 14px; margin-bottom: 18px; }
+  .card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .dot {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
+    background: rgba(255,255,255,.08); color: #98a4bd;
+  }
+  .ok  .dot { background: rgba(34,197,94,.18); color: #22c55e; }
+  .bad .dot { background: rgba(239,68,68,.18);  color: #ef4444; }
+  .t1 { font-weight: 700; font-size: 15px; }
+  .t2 { color: #98a4bd; font-size: 12.5px; margin-top: 2px; }
+  .state { margin-left: auto; font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .ok  .state { color: #22c55e; }
+  .bad .state { color: #ef4444; }
+  .wait .state { color: #98a4bd; }
+  #verdict {
+    border-radius: 14px; padding: 14px 16px; font-size: 14.5px; line-height: 1.55;
+    margin-top: 16px; display: none;
+  }
+  #verdict.ok  { display: block; background: rgba(34,197,94,.1);  border: 1px solid rgba(34,197,94,.35); }
+  #verdict.bad { display: block; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.35); }
+  #verdict b { display: block; margin-bottom: 4px; }
+  .step { margin: 10px 0 2px; padding-left: 18px; }
+  .step li { margin: 6px 0; }
+  code {
+    background: rgba(255,255,255,.08); border-radius: 6px; padding: 1px 6px;
+    font-size: 13px; word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Проверка обновления сайта</h1>
+  <p class="sub">Откройте эту страницу по адресу <b>ведо.рф/check_update.html</b> — она проверит, лежат ли на сервере новые файлы.</p>
+
+  <div class="card wait" id="rowTeams">
+    <div class="row">
+      <div class="dot">?</div>
+      <div><div class="t1">Страницы каталога</div><div class="t2">teams/*.htm — иконка видео в правом верхнем углу</div></div>
+      <div class="state">проверяю…</div>
+    </div>
+  </div>
+
+  <div class="card wait" id="rowCss">
+    <div class="row">
+      <div class="dot">?</div>
+      <div><div class="t1">Читалка инструкций</div><div class="t2">css/reader.css — стрелки листания под слайдом</div></div>
+      <div class="state">проверяю…</div>
+    </div>
+  </div>
+
+  <div id="verdict"></div>
+</div>
+
+<script>
+const MARKER_TEAMS = 'min-width:521px';               // есть только в новых teams/*.htm
+const MARKER_CSS   = '(pointer: coarse), (max-width: 760px)'; // есть только в новом css/reader.css
+
+function setRow(id, cls, stateText, t2) {
+  const row = document.getElementById(id);
+  row.className = 'card ' + cls;
+  row.querySelector('.dot').textContent = cls === 'ok' ? '✓' : (cls === 'bad' ? '✗' : '?');
+  row.querySelector('.state').textContent = stateText;
+  if (t2) row.querySelector('.t2').textContent = t2;
+}
+
+async function check(url, marker) {
+  try {
+    const sep = url.includes('?') ? '&' : '?';
+    const r = await fetch(url + sep + 'check=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return { bad: true, msg: 'файл не найден (HTTP ' + r.status + ')' };
+    const text = await r.text();
+    return { bad: !text.includes(marker), msg: text.includes(marker) ? null : 'на сервере старая версия файла' };
+  } catch (e) {
+    return { bad: true, msg: 'нет связи с сервером — откройте страницу по адресу сайта (ведо.рф/check_update.html), а не как локальный файл' };
+  }
+}
+
+(async () => {
+  const [teams, css] = await Promise.all([
+    check('teams/avtomobili-mototsikly-2.htm', MARKER_TEAMS),
+    check('css/reader.css', MARKER_CSS),
+  ]);
+
+  setRow('rowTeams', teams.bad ? 'bad' : 'ok',
+    teams.bad ? 'старые' : 'новые ✓',
+    teams.msg ? teams.msg : 'иконка видео в правом верхнем углу фото');
+  setRow('rowCss', css.bad ? 'bad' : 'ok',
+    css.bad ? 'старая' : 'новая ✓',
+    css.msg ? css.msg : 'стрелки листания под слайдом');
+
+  const v = document.getElementById('verdict');
+  if (!teams.bad && !css.bad) {
+    v.className = 'ok';
+    v.innerHTML = '<b>Новые файлы на сервере ✓</b> Если на телефоне сайт всё ещё выглядит по-старому — браузер показывает сохранённую копию. Откройте сайт в новой вкладке <b>инкогнито</b> или очистите кэш браузера (Chrome: меню ⋮ → История → Очистить историю → «Изображения и другие файлы»).';
+  } else {
+    v.className = 'bad';
+    v.innerHTML = '<b>Обновления ещё не загружены на сервер</b>' +
+      '<ol class="step">' +
+      '<li>Распакуйте архив <code>changed_files_only.zip</code> на компьютере.</li>' +
+      '<li>Загрузите папку <code>teams</code> (23 файла .htm) и папку <code>css</code> (файл <code>reader.css</code>) на хостинг в корень сайта, <b>с заменой</b> существующих файлов, сохраняя структуру папок.</li>' +
+      '<li>Файл <code>check_update.html</code> тоже загрузите в корень сайта.</li>' +
+      '<li>Снова откройте эту страницу.</li>' +
+      '</ol>';
+  }
+})();
+</script>
+</body>
+</html>

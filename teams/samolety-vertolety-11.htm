@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Самолёты, вертолёты — Каталог WEDO</title>
+  <link rel="icon" type="image/svg+xml" href="../css/favicon.svg">
+  <link rel="shortcut icon" href="../css/favicon.ico">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=108280737', 'ym');
+    ym(108280737, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108280737" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+  <style>
+  /* === Кнопка видео + комментарий: оверлей внизу каждого фото === */
+  .model-card .model-photo{position:relative}
+  .model-card .photo-foot{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:12px;z-index:3}
+  .model-card .video-chip{position:absolute;left:10px;bottom:8px;z-index:3;flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2b3252 0%,#1c2138 52%,#151a2b 100%);border:1px solid rgba(226,234,248,.30);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(4,8,17,.34),inset 0 1px 0 rgba(255,255,255,.14);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+  .model-card .video-chip svg{width:60%;height:60%;display:block}
+  .model-card .video-chip:hover{transform:translateY(-2px);background:linear-gradient(160deg,#333b61 0%,#232946 52%,#1a2036 100%);border-color:rgba(226,234,248,.40);box-shadow:0 9px 20px rgba(4,8,17,.42),inset 0 1px 0 rgba(255,255,255,.16)}
+  .model-card .video-chip:active{transform:translateY(0) scale(.95)}
+  .model-card .video-chip:focus-visible{outline:2px solid rgba(226,234,248,.75);outline-offset:2px}
+  .model-card .comment-badge{flex:0 0 auto;margin-left:auto;position:relative;width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,#ff7668,#ea3b2f);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:help;transition:transform .15s ease,box-shadow .15s ease;outline:none}
+  .model-card .comment-badge svg{width:44%;height:44%;display:block}
+  .model-card .comment-badge:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.45)}
+  .model-card .comment-pop{position:absolute;bottom:calc(100% + 12px);right:-2px;z-index:6;box-sizing:border-box;width:max-content;max-width:min(240px,70vw);background:#fafafb;color:#2a2f38;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:left;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;pointer-events:none}
+  .model-card .comment-pop::after{content:'';position:absolute;right:19px;top:calc(100% - 5px);width:10px;height:10px;background:#fafafb;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);transform:rotate(45deg);border-radius:0 0 2px 0}
+  .model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
+  /* иконка видео: смартфоны (28px) и планшеты — в правом верхнем углу фото */
+  @media (pointer: coarse), (max-width:520px){
+    .model-card .video-chip{width:28px;height:28px;border-radius:9px;left:auto;right:8px;top:8px;bottom:auto}
+    .model-card .video-chip svg{width:60%;height:60%}
+  }
+  @media (pointer: coarse) and (min-width:521px){
+    .model-card .video-chip{width:44px;height:44px;border-radius:13px;left:auto;right:10px;top:10px;bottom:auto}
+  }
+  @media (max-width:520px){
+    .model-card .comment-badge{width:40px;height:40px;border-radius:12px}
+    .model-card .comment-pop{font-size:11.5px;padding:5px 11px;max-width:76vw}
+  }
+  /* === /Кнопка видео + комментарий === */
+  </style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="back-link" href="../index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg> На главную</a>
+      <a class="brand" href="../index.html" title="На главную страницу"><img class="brand-img" src="../images/logo-red.png" alt="Каталог WEDO"><span>Каталог&nbsp;WEDO</span></a>
+      <span class="badge-off">онлайн</span>
+      <span class="topbar-cat"><span class="cat-emoji">✈️</span><span>Самолёты, вертолёты</span></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head" style="--g1:#60a5fa;--g2:#22d3ee">
+      <h1 class="page-title"><span class="cat-emoji">✈️</span>Самолёты, вертолёты</h1>
+    </div>
+
+    <section class="models-grid">
+      <article class="model-card" id="m309" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">А</span><img src="../instructions/images/309.webp" alt="Аэроплан 1" loading="lazy" data-fb="../instructions/images/309.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/ee8f30aaf7e640c2910b69887529d7af/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Аэроплан 1">Аэроплан 1</h3>
+          <div class="diff" role="img" aria-label="Сложность: Начальный"><div class="diff-seg on d1" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=aeroplan-309" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m310" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">А</span><img src="../instructions/images/310.webp" alt="Аэроплан 2" loading="lazy" data-fb="../instructions/images/310.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/be9433f34ac53037933adfbdfe60ab3f/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Аэроплан 2">Аэроплан 2</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=aeroplan-310" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m311" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">Б</span><img src="../instructions/images/311.webp" alt="Биплан" loading="lazy" data-fb="../instructions/images/311.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/ec4299a74f911a41f6f8e50a8c4743da/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Биплан">Биплан</h3>
+          <div class="diff" role="img" aria-label="Сложность: Начальный"><div class="diff-seg on d1" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=biplan-311" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m284" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/284.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/284.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/b6dd7f2099c868aec718aa25397fb238/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-284" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m312" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/312.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/312.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/6625a77f47e21abe18643ad96afd213c/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Сложный"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg on d3" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-312" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m313" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/313.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/313.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/f625912ee0c9ee914a943093cc0fef63/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-313" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m314" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/314.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/314.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/41ac15bc3ac50e9e52723db859cc164f/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-314" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m315" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/315.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/315.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/3d888028180d46c537aa3a013ac09f1f/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-315" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m316" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/316.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/316.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-316" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m317" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/317.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/317.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-317" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m319" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/319.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/319.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-319" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m322" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/322.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/322.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-322" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m434" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/434.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/434.png" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-434" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m496" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/496.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/496.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Начальный"><div class="diff-seg on d1" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-496" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m537" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/537.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/537.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-537" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m553" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/553.webp" alt="Вертолёт" loading="lazy" data-fb="../instructions/images/553.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт">Вертолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-553" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m321" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/321.webp" alt="Вертолёт 2" loading="lazy" data-fb="../instructions/images/321.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/b016cab05406ae1a78ebe0df3923fd0f/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт 2">Вертолёт 2</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=vertolet-321" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m572" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">В</span><img src="../instructions/images/572.webp" alt="Вертолёт КА-32" loading="lazy" data-fb="../instructions/images/572.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Вертолёт КА-32">Вертолёт КА-32</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=vertolet-ka-32-572" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m214" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">Г</span><img src="../instructions/images/214.webp" alt="Гидроплан" loading="lazy" data-fb="../instructions/images/214.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Гидроплан">Гидроплан</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=gidroplan-214" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m215" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">Г</span><img src="../instructions/images/215.webp" alt="Гидроплан" loading="lazy" data-fb="../instructions/images/215.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Гидроплан">Гидроплан</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=gidroplan-215" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m318" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">Д</span><img src="../instructions/images/318.webp" alt="Двухвинтовой вертолёт" loading="lazy" data-fb="../instructions/images/318.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Двухвинтовой вертолёт">Двухвинтовой вертолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Сложный"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg on d3" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=dvuhvintovoi-vertolet-318" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m323" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">И</span><img src="../instructions/images/323.webp" alt="Истребитель" loading="lazy" data-fb="../instructions/images/323.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/a28688b5238ea919d4cc0e1597d59d18/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Истребитель">Истребитель</h3>
+          <div class="diff" role="img" aria-label="Сложность: Сложный"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg on d3" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=istrebitel-323" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m325" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">К</span><img src="../instructions/images/325.webp" alt="Квадрокоптер" loading="lazy" data-fb="../instructions/images/325.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Квадрокоптер">Квадрокоптер</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=kvadrokopter-325" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m330" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">К</span><img src="../instructions/images/330.webp" alt="Конвертоплан" loading="lazy" data-fb="../instructions/images/330.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Конвертоплан">Конвертоплан</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=konvertoplan-330" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m531" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">К</span><img src="../instructions/images/531.webp" alt="Конвертоплан" loading="lazy" data-fb="../instructions/images/531.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Конвертоплан">Конвертоплан</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=konvertoplan-531" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m31" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/31.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/31.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-31" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m326" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/326.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/326.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-326" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m327" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/327.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/327.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-327" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m328" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/328.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/328.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-328" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m329" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/329.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/329.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-329" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m331" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/331.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/331.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/bef7ca94ef12552739aab57a4824915d/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          
+          <a href="../instructions/open.html?slug=samolet-331" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m332" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/332.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/332.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-332" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m333" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/333.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/333.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-333" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m551" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/551.webp" alt="Самолёт" loading="lazy" data-fb="../instructions/images/551.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт">Самолёт</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-551" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+      <article class="model-card" id="m529" style="--g1:#60a5fa;--g2:#22d3ee">
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/529.webp" alt="Самолёт на виражах" loading="lazy" data-fb="../instructions/images/529.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-body">
+          <h3 class="model-title" title="Самолёт на виражах">Самолёт на виражах</h3>
+          <div class="diff-none">уровень не указан</div>
+          
+          <a href="../instructions/open.html?slug=samolet-na-virazhah-529" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
+        </div>
+      </article>
+    </section>
+    
+  </main>
+  
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-brick"><img class="brand-img" src="../images/logo-red.png" alt="Каталог WEDO"></div>
+      <p class="footer-text">Каталог WEDO — библиотека инструкций LEGO WeDo 2.0. Все материалы предназначены
+        для ознакомительных целей.</p>
+      <p class="contact-email">✉&nbsp; Контакт: <a href="mailto:admwedo@mail.ru">admwedo@mail.ru</a></p>
+      <div class="footer-links">
+        <a class="footer-link" href="../privacy/">Политика конфиденциальности</a>
+        <a class="footer-link" href="../disclaimer/">Отказ от ответственности</a>
+      </div>
+
+      <p class="footer-heart">Собрано с ❤ для юных робототехников</p>
+    </div>
+  </footer>
+  <script src="../js/watermark.js"></script>
+  <script src="../js/instr-views.js"></script>
+<script src="../geo-block.js"></script>
+</body>
+</html>

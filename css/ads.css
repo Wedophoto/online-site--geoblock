@@ -1,0 +1,91 @@
+/* ============================================================
+   Рекламный блок на главной — в стиле тёмной неоновой темы
+   ============================================================ */
+
+.ads-section {
+  max-width: 1280px;
+  margin: 34px auto 0;
+  padding: 0 22px;
+}
+.ads-section.is-empty { display: none; }
+
+.ads-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 2px 10px;
+}
+.ads-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.ads-hide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font: 600 0.72rem "Onest", "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: var(--tr);
+}
+.ads-hide:hover {
+  color: #fff;
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.floating-blocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.floating-blocks > div {
+  position: relative;
+  height: auto; /* высота подстраивается под картинку, без обрезки */
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+}
+.floating-blocks > div:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-2);
+  box-shadow: var(--shadow);
+}
+.floating-blocks > div.is-empty { display: none; }
+.floating-blocks > div.fade-out { opacity: 0; }
+
+.floating-blocks a,
+.floating-blocks img,
+.floating-blocks video {
+  display: block;
+  width: 100%;
+  height: auto; /* высота по пропорциям самого изображения */
+  max-height: 440px; /* рамка не выше картинки, но и не раздувает страницу */
+  object-fit: contain;
+  border-radius: 16px;
+}
+.floating-blocks video::-webkit-media-controls,
+.floating-blocks video::-webkit-media-controls-enclosure { display: none; }
+
+.ads-section.ads-hidden { display: none; }
+
+@media (max-width: 900px) {
+  .floating-blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .floating-blocks img,
+  .floating-blocks video { max-height: 360px; }
+}
+@media (max-width: 640px) {
+  .ads-section { padding: 0 15px; margin-top: 24px; }
+  .floating-blocks > div { border-radius: 13px; }
+  .floating-blocks a, .floating-blocks img, .floating-blocks video { border-radius: 13px; max-height: 300px; }
+}

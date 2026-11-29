@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нет соединения — Каталог WEDO</title>
+  <link rel="icon" type="image/svg+xml" href="css/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Onest", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(900px 460px at 15% -10%, rgba(139, 92, 246, 0.18), transparent 62%),
+        radial-gradient(800px 420px at 85% 5%, rgba(34, 211, 238, 0.12), transparent 60%),
+        #070b14;
+      color: #e9edf8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .offline-card {
+      text-align: center;
+      max-width: 460px;
+      padding: 38px 32px 32px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.035);
+      box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+    .offline-icon { font-size: 3.4rem; margin-bottom: 14px; }
+    h1 {
+      font-family: "Unbounded", "Segoe UI", sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    p { color: #98a4bd; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; }
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      padding: 11px 26px;
+      border-radius: 999px;
+      font: 700 0.9rem "Onest", "Segoe UI", sans-serif;
+      color: #08101f;
+      background: linear-gradient(135deg, #a855f7, #22d3ee);
+      cursor: pointer;
+      box-shadow: 0 10px 26px -12px rgba(139, 92, 246, 0.95);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .retry-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(34, 211, 238, 0.9); }
+    .home-link {
+      display: block; margin-top: 16px; color: #98a4bd; font-size: 0.82rem;
+      text-decoration: none; border-bottom: 1px dashed rgba(139, 92, 246, 0.5);
+      width: fit-content; margin-left: auto; margin-right: auto;
+    }
+    .home-link:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="offline-card">
+    <div class="offline-icon">📡</div>
+    <h1>Нет соединения</h1>
+    <p>Проверьте подключение к интернету и попробуйте снова.</p>
+    <button class="retry-btn" type="button" onclick="location.reload()">⟳ Повторить</button>
+    <a class="home-link" href="index.html">← На главную</a>
+  </div>
+<script src="geo-block.js"></script>
+</body>
+</html>
