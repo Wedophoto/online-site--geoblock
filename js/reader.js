@@ -304,12 +304,12 @@
 
   /* ---------- счётчик реального открытия инструкции ----------
      Отправляет +1 в серверный накопитель data/views.json
-     (api/api.php?action=view). Работает на любых читалках
-     instructions/<slug>/index.html независимо от их версии:
-     slug берётся из ?slug= или из пути (папка инструкции).
-     Один раз на сессию браузера на каждую инструкцию; от частых
-     перезагрузок дополнительно защищает серверный кулдаун
-     (один IP + slug не чаще раза в 5 минут). */
+     (api/api.php?action=view) двумя каналами: POST-beacon и GET.
+     Работает на любых читалках instructions/<slug>/index.html
+     независимо от их версии: slug берётся из ?slug= или из пути
+     (папка инструкции). Один раз на сессию браузера и не чаще
+     раза в 5 минут на устройство; серверный кулдаун (один IP +
+     slug) дополнительно отсекает повторы и дубликаты каналов. */
   function viewSlug() {
     var m = /[?&]slug=([^&#]+)/.exec(location.search);
     if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
@@ -343,6 +343,9 @@
        сервер — источник правды, карточки подтянут его число сами */
     var depth = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length;
     var api = '../'.repeat(depth) + 'api/api.php?action=view&slug=' + encodeURIComponent(slug);
+    /* Отправляем ДВУМЯ каналами — POST-beacon и GET. Серверный кулдаун
+       (IP + slug, 5 минут) отсекает дубликат, поэтому счёт не задваивается,
+       но доходит, даже если на хостинге один из способов запроса не проходит. */
     try {
       var payload = JSON.stringify({ action: 'view', slug: slug });
       if (navigator.sendBeacon) {
@@ -351,9 +354,15 @@
         fetch(api, {
           method: 'POST', keepalive: true, body: payload, credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' }, cache: 'no-store'
-        }).catch(function () { /* офлайн — на карточках останется локальное число */ });
+        }).catch(function () { });
+      }
+    } catch (e) { }
+    try {
+      if (window.fetch) {
+        fetch(api + '&t=' + Date.now(), { keepalive: true, credentials: 'same-origin', cache: 'no-store' })
+          .catch(function () { /* офлайн — счёт уйдёт при следующем открытии */ });
       } else {
-        new Image().src = api; /* последний фолбэк: чистый GET */
+        new Image().src = api + '&t=' + Date.now(); /* фолбэк: GET-пиксель */
       }
     } catch (e) { }
   }

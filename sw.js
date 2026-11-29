@@ -1,5 +1,5 @@
 // sw.js — service worker новой онлайн-версии каталога WEDO
-const CACHE_NAME = "wedo-cache-v8";
+const CACHE_NAME = "wedo-cache-v9";
 const OFFLINE_URL = "/offline.html";
 
 // Кешируем только статические файлы; HTML всегда берём из сети.
@@ -43,6 +43,13 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+
+  // API (api/api.php) НИКОГДА не перехватываем и не кешируем:
+  // счётчики просмотров и комментарии должны ходить в сеть напрямую.
+  if (url.pathname.startsWith("/api/")) return;
+
+  // Не-GET запросы (beacon, POST-формы) тоже пропускаем без изменений.
+  if (event.request.method !== "GET") return;
 
   // HTML — только сеть, при обрыве показываем offline.html
   if (

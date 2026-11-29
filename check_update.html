@@ -104,23 +104,80 @@ const MARKER_JS    = 'wedoViewsDone:';                // есть только �
 const MARKER_SYNC  = 'getViews';                      // есть только в новом js/instr-views.js (серверная синхронизация)
 
 async function checkApi() {
-  /* Живая проверка серверного счётчика: +1 через action=view,
-     затем читаем обратно через getViews. Слаг диагностический,
-     на карточках он не показывается. */
+  /* Живая проверка серверного счётчика: +1 двумя каналами (как в
+     js/reader.js), затем читаем обратно через getViews. Слаг
+     диагностический, на карточках он не показывается.
+     При ошибке показываем максимум улик: HTTP-статус, тип ответа,
+     итоговый адрес (редиректы), <title> страницы-вмешательства и
+     её начало. Плюс две пробы: несуществующий файл в /api/ и в
+     корне — по ним видно, перехватывается вся папка api/ или
+     только PHP-запросы. */
+  const describe = (r, t) => {
+    const m = /<title[^>]*>([^<]{0,120})<\/title>/i.exec(t);
+    return 'HTTP ' + r.status + ' (' + (r.headers.get('content-type') || 'без типа') + ')' +
+      ' → ' + r.url.replace(/^https?:\/\/[^/]+/, '') +
+      (m ? ' | заголовок страницы: «' + m[1].trim() + '»' : '') +
+      ' | начало: «' + t.replace(/\s+/g, ' ').trim().slice(0, 160) + '…»';
+  };
+  const probe = async (url) => {
+    try {
+      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'probe=' + Date.now(), { cache: 'no-store' });
+      const t = await r.text();
+      const html = (r.headers.get('content-type') || '').includes('text/html');
+      return 'HTTP ' + r.status + (html ? (t.trim().startsWith('<!DOCTYPE') || t.includes('<html') ? ' + HTML-страница' : ' + html-фрагмент') : (r.ok ? ' + файл есть' : ' + честная ошибка'));
+    } catch (e) { return 'сбой сети'; }
+  };
   try {
     const body = JSON.stringify({ action: 'view', slug: 'wedo-diag' });
     await fetch('api/api.php?action=view&slug=wedo-diag&t=' + Date.now(), {
       method: 'POST', body, credentials: 'same-origin', cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
     });
-    const r = await fetch('api/api.php?action=getViews&slugs=wedo-diag&t=' + Date.now(), { cache: 'no-store' });
-    const j = await r.json();
+    let g = await fetch('api/api.php?action=view&slug=wedo-diag&t=' + (Date.now() + 1), { credentials: 'same-origin', cache: 'no-store' });
+    let gt = await g.text();
+    if (!g.ok || !gt.trim().startsWith('{')) {
+      /* одна повторная попытка: защите хостинга иногда нужен второй запрос */
+      await new Promise(res => setTimeout(res, 800));
+      g = await fetch('api/api.php?action=view&slug=wedo-diag&t=' + (Date.now() + 5), { credentials: 'same-origin', cache: 'no-store' });
+      gt = await g.text();
+    }
+    if (!g.ok || !gt.trim().startsWith('{')) {
+      const swNote = (navigator.serviceWorker && navigator.serviceWorker.controller)
+        ? ' — страница под управлением service worker; перезагрузите эту страницу ещё раз и проверьте повторно. ' : '';
+      /* страница «Сайт недоступен в вашем регионе» = на сервере старый
+         geo-block.php v1.2 (новый не залит, не заменил старый или PHP
+         держит его в кеше) — счётчик для НН по-прежнему закрыт */
+      const geoOld = /недоступен в вашем регионе/i.test(gt)
+        ? 'НА СЕРВЕРЕ РАБОТАЕТ СТАРЫЙ geo-block.php: файл geo-block.php из архива не залит в КОРЕНЬ сайта (рядом с index.html), не заменил старый, либо PHP кеширует старую версию — подождите пару минут и обновите эту страницу. '
+        : '';
+      const pApi = await probe('api/missing-probe.txt');
+      const pRoot = await probe('missing-root-probe.txt');
+      return { bad: true, msg: 'счёт не записался: ' + geoOld + swNote + describe(g, gt) + ' | пробы: файл-призрак в /api/ → ' + pApi + ', в корне → ' + pRoot, n: 0 };
+    }
+    const r = await fetch('api/api.php?action=getViews&slugs=wedo-diag&t=' + (Date.now() + 2), { cache: 'no-store' });
+    const rt = await r.text();
+    if (!r.ok || !rt.trim().startsWith('{')) {
+      return { bad: true, msg: 'getViews вернул не JSON: ' + describe(r, rt), n: 0 };
+    }
+    const j = JSON.parse(rt);
     if (j && j.success && j.views && (j.views['wedo-diag'] || 0) >= 1) {
-      return { bad: false, msg: null, n: j.views['wedo-diag'] };
+      /* маркер версии geo-block.php на сервере: новый файл ставит
+         заголовок X-GeoBlock-Version в ответе счётчика */
+      const gv = g.headers.get('x-geoblock-version');
+      const geoNote = gv
+        ? 'geo-block на сервере: v' + gv + ' ✓ (счёт работает и у посетителей из НН)'
+        : 'на сервере СТАРЫЙ geo-block.php — счёт у вас работает только потому, что этот регион не заблокирован; у посетителей из Нижнего Новгорода счёт заработает, только когда новый geo-block.php будет залит в корень сайта';
+      return { bad: false, msg: geoNote, n: j.views['wedo-diag'] };
     }
     return { bad: true, msg: 'API отвечает, но счёт не записывается — вероятно, папка data на хостинге закрыта на запись', n: 0 };
   } catch (e) {
-    return { bad: true, msg: 'API недоступен: ' + (e && e.message ? e.message : 'ошибка сети'), n: 0 };
+    /* ошибка сети или редирект на чужой домен: различаем отдельной пробой */
+    let redir = '';
+    try {
+      const m = await fetch('api/api.php?action=getViews&slugs=wedo-diag&t=' + Date.now(), { redirect: 'manual', cache: 'no-store' });
+      if (m.type === 'opaqueredirect') redir = ' (обнаружен РЕДИРЕКТ: запрос уводится на другой адрес — защита хостинга или оператор связи)';
+    } catch (e2) { }
+    return { bad: true, msg: 'API недоступен: ' + (e && e.message ? e.message : 'ошибка сети') + redir, n: 0 };
   }
 }
 
@@ -170,17 +227,28 @@ async function check(url, marker) {
     api.msg ? api.msg : 'проверка записала и прочитала счёт (сейчас: ' + api.n + ')');
 
   const v = document.getElementById('verdict');
-  if (!teams.bad && !css.bad && !js.bad && !sync.bad && !api.bad) {
+  const filesBad = teams.bad || css.bad || js.bad || sync.bad;
+  if (!filesBad && !api.bad) {
     v.className = 'ok';
     v.innerHTML = '<b>Всё работает ✓</b> Счётчик просмотров общий для всех посетителей. Числа на карточках могут «подтянуться» не сразу: откройте каталог в новой вкладке <b>инкогнито</b> — там будет серверное число, одинаковое для всех устройств. Обновление счёта на конкретном устройстве происходит при открытии каталога.';
+  } else if (!filesBad && api.bad) {
+    v.className = 'bad';
+    v.innerHTML = '<b>Файлы на месте, но серверный счётчик не отвечает</b>' +
+      '<ol class="step">' +
+      '<li>Если в описании ошибки выше виден заголовок страницы «Сайт недоступен в вашем регионе» — это <b>гео-блокировка</b> (geo-block.php). Загрузите на хостинг, <b>с заменой</b>, обновлённый файл <code>geo-block.php</code> из архива: в нём счётчик просмотров выведен из-под блокировки, а ограничение региона остаётся. После заливки просто откройте эту страницу снова.</li>' +
+      '<li>Загрузите на хостинг, <b>с заменой</b>, новый файл <code>sw.js</code> в корень сайта (из архива). Он запрещает service worker вмешиваться в запросы к счётчику.</li>' +
+      '<li>Перезагрузите эту страницу дважды: первый раз браузер скачает новый sw.js, второй — начнёт им пользоваться.</li>' +
+      '<li>Если строка «Серверный счётчик (API)» снова красная и в описании упоминается HTML/ошибка хостинга — напишите в поддержку хостинга: «запросы POST/GET к /api/api.php возвращают HTML-страницу ошибки вместо ответа PHP» (обычно это защита от DDoS или отдельный IPv6-адрес сайта). Текст ошибки выше поможет им найти причину.</li>' +
+      '<li>Снова откройте эту страницу.</li>' +
+      '</ol>';
   } else {
     v.className = 'bad';
     v.innerHTML = '<b>Обновления ещё не загружены на сервер</b>' +
       '<ol class="step">' +
       '<li>Распакуйте архив <code>changed_files_only.zip</code> на компьютере.</li>' +
       '<li>Загрузите на хостинг в папку <code>js</code>, <b>с заменой</b>: файлы <code>reader.js</code> и <code>instr-views.js</code>.</li>' +
-      '<li>Файл <code>check_update.html</code> загрузите в корень сайта.</li>' +
-      '<li>Снова откройте эту страницу.</li>' +
+      '<li>Файл <code>sw.js</code> загрузите в корень сайта, файл <code>check_update.html</code> — тоже в корень.</li>' +
+      '<li>Перезагрузите эту страницу дважды (первый раз браузер скачает новый sw.js).</li>' +
       '</ol>';
   }
 })();
