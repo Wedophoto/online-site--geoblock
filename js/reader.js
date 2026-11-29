@@ -325,15 +325,22 @@
     if (!slug || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(slug)) return;
     var doneKey = 'wedoViewsDone:' + slug;
     try {
+      /* Дедупликация: раз на сессию браузера (sessionStorage) и не
+         чаще раза в 5 минут (localStorage). Ключ и TTL совпадают с
+         встроенным счётчиком свежих читалок, поэтому страницы,
+         где есть оба счётчика, не задваивают отправку. */
       if (sessionStorage.getItem(doneKey)) return;
+      var now = Date.now();
+      var t = parseInt(localStorage.getItem(doneKey), 10);
+      if (!isNaN(t) && now - t < 300000) {
+        try { sessionStorage.setItem(doneKey, '1'); } catch (e) { }
+        return;
+      }
+      localStorage.setItem(doneKey, String(now));
       sessionStorage.setItem(doneKey, '1');
-    } catch (e) { /* нет sessionStorage — останется серверный кулдаун */ }
-    try {
-      /* локальный кэш бейджей: на карточках число сразу вырастет */
-      var k = 'wedoViews:' + slug;
-      var n = parseInt(localStorage.getItem(k), 10);
-      localStorage.setItem(k, String(isNaN(n) ? 1 : n + 1));
-    } catch (e) { }
+    } catch (e) { /* нет хранилищ — останется серверный кулдаун */ }
+    /* локальный кэш бейджей (wedoViews:<slug>) НЕ трогаем:
+       сервер — источник правды, карточки подтянут его число сами */
     var depth = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length;
     var api = '../'.repeat(depth) + 'api/api.php?action=view&slug=' + encodeURIComponent(slug);
     try {

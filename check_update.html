@@ -78,6 +78,22 @@
     </div>
   </div>
 
+  <div class="card wait" id="rowSync">
+    <div class="row">
+      <div class="dot">?</div>
+      <div><div class="t1">Синхронизация карточек</div><div class="t2">js/instr-views.js — бейджи показывают серверное число</div></div>
+      <div class="state">проверяю…</div>
+    </div>
+  </div>
+
+  <div class="card wait" id="rowApi">
+    <div class="row">
+      <div class="dot">?</div>
+      <div><div class="t1">Серверный счётчик (API)</div><div class="t2">api/api.php — реальная проверка записи счёта</div></div>
+      <div class="state">проверяю…</div>
+    </div>
+  </div>
+
   <div id="verdict"></div>
 </div>
 
@@ -85,6 +101,28 @@
 const MARKER_TEAMS = 'min-width:521px';               // есть только в новых teams/*.htm
 const MARKER_CSS   = '(pointer: coarse), (max-width: 760px)'; // есть только в новом css/reader.css
 const MARKER_JS    = 'wedoViewsDone:';                // есть только в новом js/reader.js (счётчик)
+const MARKER_SYNC  = 'getViews';                      // есть только в новом js/instr-views.js (серверная синхронизация)
+
+async function checkApi() {
+  /* Живая проверка серверного счётчика: +1 через action=view,
+     затем читаем обратно через getViews. Слаг диагностический,
+     на карточках он не показывается. */
+  try {
+    const body = JSON.stringify({ action: 'view', slug: 'wedo-diag' });
+    await fetch('api/api.php?action=view&slug=wedo-diag&t=' + Date.now(), {
+      method: 'POST', body, credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const r = await fetch('api/api.php?action=getViews&slugs=wedo-diag&t=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    if (j && j.success && j.views && (j.views['wedo-diag'] || 0) >= 1) {
+      return { bad: false, msg: null, n: j.views['wedo-diag'] };
+    }
+    return { bad: true, msg: 'API отвечает, но счёт не записывается — вероятно, папка data на хостинге закрыта на запись', n: 0 };
+  } catch (e) {
+    return { bad: true, msg: 'API недоступен: ' + (e && e.message ? e.message : 'ошибка сети'), n: 0 };
+  }
+}
 
 function setRow(id, cls, stateText, t2) {
   const row = document.getElementById(id);
@@ -107,11 +145,13 @@ async function check(url, marker) {
 }
 
 (async () => {
-  const [teams, css, js] = await Promise.all([
+  const [teams, css, js, sync] = await Promise.all([
     check('teams/avtomobili-mototsikly-2.htm', MARKER_TEAMS),
     check('css/reader.css', MARKER_CSS),
     check('js/reader.js', MARKER_JS),
+    check('js/instr-views.js', MARKER_SYNC),
   ]);
+  const api = await checkApi();
 
   setRow('rowTeams', teams.bad ? 'bad' : 'ok',
     teams.bad ? 'старые' : 'новые ✓',
@@ -122,18 +162,24 @@ async function check(url, marker) {
   setRow('rowJs', js.bad ? 'bad' : 'ok',
     js.bad ? 'старый' : 'новый ✓',
     js.msg ? js.msg : 'общий счёт открытий на сервере');
+  setRow('rowSync', sync.bad ? 'bad' : 'ok',
+    sync.bad ? 'старый' : 'новый ✓',
+    sync.msg ? sync.msg : 'бейджи показывают серверное число');
+  setRow('rowApi', api.bad ? 'bad' : 'ok',
+    api.bad ? 'ошибка' : 'работает ✓',
+    api.msg ? api.msg : 'проверка записала и прочитала счёт (сейчас: ' + api.n + ')');
 
   const v = document.getElementById('verdict');
-  if (!teams.bad && !css.bad && !js.bad) {
+  if (!teams.bad && !css.bad && !js.bad && !sync.bad && !api.bad) {
     v.className = 'ok';
-    v.innerHTML = '<b>Новые файлы на сервере ✓</b> Если на телефоне сайт всё ещё выглядит по-старому — браузер показывает сохранённую копию. Откройте сайт в новой вкладке <b>инкогнито</b> или очистите кэш браузера (Chrome: меню ⋮ → История → Очистить историю → «Изображения и другие файлы»).';
+    v.innerHTML = '<b>Всё работает ✓</b> Счётчик просмотров общий для всех посетителей. Числа на карточках могут «подтянуться» не сразу: откройте каталог в новой вкладке <b>инкогнито</b> — там будет серверное число, одинаковое для всех устройств. Обновление счёта на конкретном устройстве происходит при открытии каталога.';
   } else {
     v.className = 'bad';
     v.innerHTML = '<b>Обновления ещё не загружены на сервер</b>' +
       '<ol class="step">' +
       '<li>Распакуйте архив <code>changed_files_only.zip</code> на компьютере.</li>' +
-      '<li>Загрузите на хостинг в корень сайта, <b>с заменой</b>, сохраняя структуру папок: папку <code>teams</code> (23 файла .htm), файл <code>css/reader.css</code> и файл <code>js/reader.js</code>.</li>' +
-      '<li>Файл <code>check_update.html</code> тоже загрузите в корень сайта.</li>' +
+      '<li>Загрузите на хостинг в папку <code>js</code>, <b>с заменой</b>: файлы <code>reader.js</code> и <code>instr-views.js</code>.</li>' +
+      '<li>Файл <code>check_update.html</code> загрузите в корень сайта.</li>' +
       '<li>Снова откройте эту страницу.</li>' +
       '</ol>';
   }

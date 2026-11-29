@@ -10,8 +10,11 @@
      Учёт уходит в серверный накопитель data/views.json через
      /api/api.php?action=view (+ локальный фолбэк для file:// и офлайна).
    - Каталог при загрузке синхронизирует бейджи с сервером
-     (/api/api.php?action=getViews&slugs=...) — числа общие для всех
-     устройств и браузеров; localStorage остаётся кэшем и офлайн-фолбэком.
+     (/api/api.php?action=getViews&slugs=...): сервер — источник
+     правды, число на карточке всегда серверное и одинаковое на
+     всех устройствах. localStorage остаётся только офлайн-фолбэком
+     (на время, пока API недоступен); старые локальные «хвосты»
+     счётчика при первой же синхронизации затираются серверным числом.
    ============================================================ */
 (function () {
   'use strict';
@@ -152,12 +155,15 @@
   }
 
   function mergeViews(map) {
+    /* Сервер — источник правды: бейдж всегда показывает серверное
+       число. Раньше здесь было «if (srv > loc)» — из-за этого
+       устройства со старым локальным счётом никогда не видели
+       общий серверный счёт, и он выглядел «локальным». */
     var changed = false;
     for (var slug in map) {
       if (!Object.prototype.hasOwnProperty.call(map, slug)) continue;
       var srv = parseInt(map[slug], 10) || 0;
-      var loc = get(slug);
-      if (srv > loc) { set(slug, srv); changed = true; }
+      if (get(slug) !== srv) { set(slug, srv); changed = true; }
     }
     if (changed) refreshAll();
   }
