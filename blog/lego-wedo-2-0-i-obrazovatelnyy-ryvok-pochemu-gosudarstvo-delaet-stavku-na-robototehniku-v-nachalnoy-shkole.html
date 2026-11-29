@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lego WeDo 2.0 и «Образовательный рывок»: почему государство делает ставку на робототехнику в начальной школе | Мой Блог</title>
+    <meta name="description" content="Вы могли слышать, что в школах меняются стандарты, а учителей массово переучивают на «инженеров смыслов». Это не просто бюрократическая шумиха. С 2026...">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Lego WeDo 2.0 и «Образовательный рывок»: почему государство делает ставку на робототехнику в начальной школе">
+    <meta property="og:description" content="Вы могли слышать, что в школах меняются стандарты, а учителей массово переучивают на «инженеров смыслов». Это не просто бюрократическая шумиха. С 2026...">
+    <meta property="og:image" content="../uploads/6a23386ea3dd7.png">
+
+    <style>
+        /* CSS переменные для светлой и темной темы */
+        :root {
+            --bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --text-dark: #111111;
+            --border: #eeeeee;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --code-bg: #f3f4f6;
+            --code-color: #d63384;
+            --pre-bg: #1f2937;
+            --pre-color: #e5e7eb;
+            --blockquote-bg: #f9fafb;
+            --blockquote-border: #4f46e5;
+            --tag-bg: #e0e7ff;
+            --tag-color: #4338ca;
+            --table-header-bg: #f9fafb;
+            --table-border: #e5e7eb;
+            --table-stripe: #f9fafb;
+            --icon-color: #666666;
+            --shadow: rgba(0,0,0,0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg: #1a1a1a;
+            --text: #e5e5e5;
+            --text-light: #a0a0a0;
+            --text-dark: #ffffff;
+            --border: #333333;
+            --accent: #818cf8;
+            --accent-hover: #6366f1;
+            --code-bg: #2d2d2d;
+            --code-color: #f472b6;
+            --pre-bg: #0d1117;
+            --pre-color: #e5e7eb;
+            --blockquote-bg: #2d2d2d;
+            --blockquote-border: #818cf8;
+            --tag-bg: #374151;
+            --tag-color: #818cf8;
+            --table-header-bg: #2d2d2d;
+            --table-border: #404040;
+            --table-stripe: #262626;
+            --icon-color: #a0a0a0;
+            --shadow: rgba(0,0,0,0.2);
+        }
+
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            position: relative;
+        }
+
+        /* Переключатель темы */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 2px 10px var(--shadow);
+            display: flex;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: none;
+            padding: 8px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: all 0.2s ease;
+            width: 36px;
+            height: 36px;
+        }
+
+        .theme-btn:hover {
+            background: var(--border);
+            color: var(--text-dark);
+            transform: scale(1.05);
+        }
+
+        .theme-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .theme-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Навигация (Хлебные крошки) */
+        .breadcrumbs {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .breadcrumbs a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 5px;
+        }
+        .breadcrumbs a:hover { text-decoration: underline; }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Современные иконки для мета-информации */
+        .meta-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cover-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .content {
+            font-size: 1.1rem;
+        }
+        
+        /* --- СТИЛИ ДЛЯ MARKDOWN ЭЛЕМЕНТОВ --- */
+        .content h2 { 
+            font-size: 1.8rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1rem; 
+            color: var(--text-dark); 
+            border-bottom: 1px solid var(--border); 
+            padding-bottom: 10px; 
+        }
+        .content h3 { 
+            font-size: 1.4rem; 
+            margin-top: 2rem; 
+            margin-bottom: 1rem; 
+            color: var(--text-dark); 
+        }
+        .content h4 { 
+            font-size: 1.2rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 0.8rem; 
+        }
+        .content p { margin-bottom: 1.5rem; }
+        .content ul, .content ol { 
+            margin-bottom: 1.5rem; 
+            padding-left: 2rem; 
+        }
+        .content li { margin-bottom: 0.5rem; }
+        .content blockquote {
+            border-left: 4px solid var(--blockquote-border);
+            padding-left: 20px;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--text-light);
+            background: var(--blockquote-bg);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 2rem 0;
+            display: block;
+        }
+        .content pre {
+            background: var(--pre-bg);
+            color: var(--pre-color);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        .content code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: var(--code-color);
+        }
+        .content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Стили для таблиц с горизонтальной прокруткой */
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--border);
+        }
+
+        /* Кастомный скроллбар для WebKit */
+        .content table::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .content table::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .content table::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .content table::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+
+        .content th,
+        .content td {
+            padding: 12px 16px;
+            border: 1px solid var(--table-border);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .content th {
+            background-color: var(--table-header-bg);
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .content td {
+            background-color: var(--bg);
+        }
+
+        /* Полосатая таблица для лучшей читаемости */
+        .content tr:nth-child(even) td {
+            background-color: var(--table-stripe);
+        }
+
+        /* Адаптивность для маленьких экранов */
+        @media (max-width: 600px) {
+            .content th,
+            .content td {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 4px;
+            }
+            
+            .theme-btn {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .theme-btn svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        /* Теги */
+        .tags-container {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        .tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--tag-color);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+        .tag:hover { 
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+    
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108280737', 'ym');
+
+    ym(108280737, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/108280737" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+</head>
+<body data-theme="light">
+
+    <!-- Переключатель темы -->
+    <div class="theme-toggle">
+        <button class="theme-btn active" id="light-theme-btn" title="Светлая тема">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+        <button class="theme-btn" id="dark-theme-btn" title="Темная тема">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Навигация -->
+    <div class="breadcrumbs">
+        <a href="/">Главная</a>
+        <span style="color:var(--border);">/</span>
+        <a href="/blog/">Все статьи</a>
+    </div>
+
+    <article>
+        <h1>Lego WeDo 2.0 и «Образовательный рывок»: почему государство делает ставку на робототехнику в начальной школе</h1>
+        
+        <div class="meta">
+            <span class="meta-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                    <path d="M8 14h.01"/>
+                    <path d="M12 14h.01"/>
+                    <path d="M16 14h.01"/>
+                    <path d="M8 18h.01"/>
+                    <path d="M12 18h.01"/>
+                    <path d="M16 18h.01"/>
+                </svg>
+                05.06.2026
+            </span>
+            <span class="meta-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                    <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+                
+            </span>
+        </div>
+
+        <img src="../uploads/6a23386ea3dd7.png" alt="Lego WeDo 2.0 и «Образовательный рывок»: почему государство делает ставку на робототехнику в начальной школе" class="cover-image">
+
+        <div class="content">
+            <p>Вы могли слышать, что в школах меняются стандарты, а учителей массово переучивают на «инженеров смыслов». Это не просто бюрократическая шумиха. С 2026 года Россия взяла курс на технологический суверенитет в образовании. Что это значит для вашего ребёнка 6–12 лет? Прямо сейчас Lego WeDo 2.0 становится не просто развивающей игрушкой, а <strong>инструментом для выполнения государственной задачи</strong>: вырастить поколение с алгоритмическим мышлением. Разбираемся, как детская робототехника помогает школе и семье идти в ногу с новой реальностью.</p>
+<hr>
+<h2>Введение: что изменилось в образовании и при чём здесь Lego</h2>
+<p>Вы наверняка замечали, что требования к детям и учителям стали другими. Уходит эпоха, где нужно было просто запоминать факты и пересказывать параграфы. Согласно документу «Образовательный рывок: обеспечение технологического лидерства в образовательном процессе», старая модель школы («фабрика исполнителей») признана тормозом для страны.</p>
+<p><strong>Ключевая цитата из документа:</strong>  </p>
+<blockquote>
+<p>«Технологическое лидерство нации строится в первую очередь на когнитивном суверенитете — способности общества самостоятельно генерировать новые смыслы, оценивать последствия внедрения технологий».</p>
+</blockquote>
+<p>То есть ребёнка нужно учить не «правильным ответам», а <strong>мышлению</strong>. Именно здесь Lego WeDo 2.0 оказывается идеальным инструментом для начальной школы. Он закрывает ровно те задачи, которые государство поставило перед педагогами:</p>
+<ol>
+<li>Формирование алгоритмического мышления с 6 лет.</li>
+<li>Развитие инженерного подхода (пробовать, ошибаться, чинить).</li>
+<li>Подготовка к цифровой гигиене и работе с данными.</li>
+</ol>
+<hr>
+<h2>Навык №1. Алгоритмическое мышление — новая грамотность XXI века</h2>
+<p>В обозначенном документе один из разделов посвящён тому, что <strong>алгоритмическое мышление больше не навык для программистов</strong>. Это базовая грамотность, как чтение или письмо.</p>
+<h3>Что это значит для ребёнка с Lego WeDo 2.0?</h3>
+<p>Когда ваш сын или дочь собирают модель «Майло с датчиком движения» и пишут программу из 4–5 блоков, они не играют — они осваивают <strong>4 столпа алгоритмики</strong>:</p>
+<ol>
+<li><strong>Декомпозицию</strong>: разбивают задачу «робот должен доехать до препятствия и остановиться» на шаги (включить мотор → ехать → увидеть датчиком → остановиться).</li>
+<li><strong>Распознавание паттернов</strong>: понимают, что одна и та же команда «ждать 2 секунды» работает и для вентилятора, и для аллигатора.</li>
+<li><strong>Абстрагирование</strong>: отбрасывают лишнее (цвет деталей не важен, важна передача вращения).</li>
+<li><strong>Алгоритмический дизайн</strong>: строят чёткую последовательность команд.</li>
+</ol>
+<blockquote>
+<p><strong>«Ошибка в программе WeDo — это не двойка. Это просто команда &quot;попробуй еще раз&quot;»</strong> — принцип, который переворачивает отношение ребёнка к неудачам.</p>
+</blockquote>
+<p>В отличие от обычного Lego, где результат статичен, WeDo 2.0 показывает <strong>причинно-следственную связь в действии</strong>: нажал не тот блок — робот поехал назад. Ребёнок не заучивает абстракцию, а проживает её.</p>
+<hr>
+<h2>Навык №2. От робототехники к инженеру смыслов: как WeDo 2.0 готовит к «гибридным профессиям»</h2>
+<p>Учителей сегодня переучивают из «трансляторов знаний» в «инженеров смыслов». А детей готовят к миру, где <strong>чистых гуманитариев и чистых технарей не останется</strong>.</p>
+<h3>Связь с Lego WeDo 2.0, о которой вы не думали</h3>
+<p>В новой стратегии подчёркивается: технологический прорыв — зона ответственности <strong>всех</strong> предметов, а не только информатики. Но в начальной школе, где нет сложной физики и кода, робототехника Lego WeDo 2.0 становится <strong>моделью конвергенции наук</strong>:</p>
+<ul>
+<li><strong>Механика (зубчатые и ременные передачи)</strong> — прикладная физика, которую ребёнок трогает руками.</li>
+<li><strong>Программирование в визуальной среде</strong> — чистая логика и математика.</li>
+<li><strong>Создание проектов («Танцующий робот», «Умная сигнализация»)</strong> — творчество и латеральное мышление (то, что пока не может скопировать ИИ).</li>
+</ul>
+<p>Ребёнок, который в 7 лет понял, почему маленькая шестерёнка крутит большую медленнее, но сильнее, <strong>в 15 лет без страха зайдёт в инженерную физику</strong>. А тот, кто придумал сюжет для робота-шпиона, научится соединять технологии и гуманитарные смыслы.</p>
+<h3>Живой пример из рекомендаций учителям</h3>
+<p>В документе «Образовательный рывок» сказано: на уроке технологии с помощью цифровых сред дети должны моделировать объекты. <strong>Lego WeDo 2.0 — это и есть та самая осязаемая цифровая среда.</strong> Ребёнок не смотрит на картинку в планшете, а создаёт работающий прототип.</p>
+<hr>
+<h2>Навык №3. Предиктивная аналитика и работа с ошибками: вместо «двоек» — инженерный подход</h2>
+<p>Взрослые часто боятся, что робототехника — это сложно и дорого. Но главное, что даёт WeDo 2.0 — это <strong>новая философия ошибки</strong>.</p>
+<h3>Что говорят авторы стратегии</h3>
+<p>В разделе про предиктивную аналитику указано: традиционная школа наказывает за результат (двойка за контрольную). А современная требует анализировать <strong>процесс</strong> — как ребёнок шёл к решению, где споткнулся.</p>
+<p>В Lego WeDo 2.0 это реализовано технически:</p>
+<ul>
+<li>Ребёнок пишет программу → запускает → модель едет не туда.</li>
+<li>Он не получает «2». Он получает <strong>обратную связь от реальности</strong>.</li>
+<li>И у него есть выбор: бросить или <strong>изменить алгоритм</strong>.</li>
+</ul>
+<p>Именно так формируется <strong>вычислительное мышление</strong>, о котором пишут авторы стратегии: способность разбивать проблему на части и находить сбой. Это навык, который останется с ребёнком на всю жизнь, даже если он бросит робототехнику в 10 лет.</p>
+<hr>
+<h2>Навык №4. Кибергигиена с пелёнок: почему WeDo 2.0 безопаснее планшета</h2>
+<p>В «Образовательном рывке» есть жёсткий раздел про кибергигиену. Учителям прямо говорят: хранение данных детей на иностранных серверах — угроза национальной безопасности. А родителей пугают фишингом и утечкой персональных данных.</p>
+<p>Но как это связано с Lego WeDo 2.0?</p>
+<ol>
+<li><strong>Офлайн-среда</strong>: программа WeDo 2.0 работает без постоянного выхода в интернет. Ребёнок не натыкается на рекламу, фейки и мошенников.</li>
+<li><strong>Отсутствие «телеметрии»</strong>: в отличие от иностранных игр, приложение Lego Education не собирает данные о вашем ребёнке (голос, геолокацию, клики).</li>
+<li><strong>Контролируемый контент</strong>: вы сами решаете, какие проекты собирать, в отличие от YouTube, где алгоритмы подсовывают деструктив.</li>
+</ol>
+<p><strong>Вывод для родителей и учителей:</strong> занимаясь робототехникой с WeDo 2.0, вы не только развиваете мышление ребёнка, но и <strong>соблюдаете те самые принципы цифрового суверенитета</strong>, о которых говорят на самом высоком уровне.</p>
+<hr>
+<h2>Навык №5. Проектная работа: как WeDo 2.0 учит доводить дело до конца</h2>
+<p>Современные дети страдают от «клипового мышления» и неумения удерживать внимание. Государственные стратеги это видят и предлагают лечить проектными методами.</p>
+<h3>Цикл проектной работы на одном занятии с Wedo 2.0</h3>
+<p>Авторы документа настаивают: школа должна превратиться из изолированного «острова» в ступень реальной экономики. Для 6–12 лет это невозможно на бухгалтерских отчётах, но легко на робототехнике.</p>
+<p>Один проект с Lego WeDo 2.0 (например, «Подъёмный кран» или «Гоночная машина») укладывается в классический цикл:</p>
+<table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Что делает ребёнок</th>
+<th>Как это связано с «Образовательным рывком»</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Замысел</td>
+<td>Хочу, чтобы кран поднимал груз</td>
+<td>Постановка цели</td>
+</tr>
+<tr>
+<td>2. Сборка</td>
+<td>Собирает механизм с зубчатыми передачами</td>
+<td>Инженерное конструирование</td>
+</tr>
+<tr>
+<td>3. Программирование</td>
+<td>Пишет алгоритм в приложении</td>
+<td>Алгоритмический дизайн</td>
+</tr>
+<tr>
+<td>4. Тест</td>
+<td>Запускает — кран не работает</td>
+<td>Получение обратной связи</td>
+</tr>
+<tr>
+<td>5. Итерация</td>
+<td>Меняет шестерни или блоки в коде</td>
+<td>Работа над ошибкой</td>
+</tr>
+<tr>
+<td>6. Результат</td>
+<td>Груз поднят!</td>
+<td>Готовый продукт</td>
+</tr>
+</tbody></table>
+<p>Весь цикл — 45–60 минут. Ребёнок видит, что его усилия приводят к живому результату. Это <strong>лекарство от «ничего не довожу до конца»</strong>, которое современные дети выносят из тик-тока.</p>
+<hr>
+<h2>Бонус: что говорят методисты и учителя (внутренняя кухня)</h2>
+<p>В документе «Образовательный рывок» для учителей прописано: даже на уроке физкультуры или ИЗО нужно формировать алгоритмическое мышление. Что уж говорить о Lego WeDo, где это заложено в конструктор?</p>
+<p><strong>Прямая цитата из раздела для начальной школы документа «Образовательный рывок: Обеспечение 
+технологического лидерства в образовательном 
+процессе»:</strong>  </p>
+<blockquote>
+<p>«Начальная школа является самым важным этапом. Именно здесь закладываются фундаментальные нейробиологические основы алгоритмического мышления, паттерны концентрации внимания и основы цифровой гигиены в период максимальной нейропластичности мозга ребенка».</p>
+</blockquote>
+<p>Lego WeDo 2.0 — единственный массовый конструктор, который:</p>
+<ul>
+<li>Работает <strong>без экрана</strong> (сборка) и <strong>с экраном</strong> (программирование), соблюдая СанПиН.</li>
+<li>Учит <strong>работать с датчиками</strong> — первыми шагами в мир Big Data.</li>
+<li>Позволяет <strong>делить проект на части</strong> (один собирает мотор, второй пишет код) — готовит к командной работе.</li>
+</ul>
+<hr>
+<h2>Частые вопросы родителей в контексте новой стратегии</h2>
+<p><strong>❓ Говорят, школа сама научит. Зачем мне дома Lego WeDo 2.0?</strong></p>
+<p>Документ «Образовательный рывок» рассчитан на учителей, но массовая школа меняется медленно. Дома вы даёте ребёнку <strong>индивидуальную траекторию</strong>, которую школа физически не может обеспечить в классе из 30 человек. Мы уже писали, <a href="https://xn--b1aec1b.xn--p1ai/blog/s-chego-nachat-zanyatiya-po-robototehnike-s-lego-wedo-doma-instrukciya-dlya-roditeley.html">с чего начать занятия WeDo дома</a>.</p>
+<p><strong>❓ А если планшет старый или нет денег на новый набор?</strong></p>
+<p>В стратегии прямо сказано: технологический суверенитет начинается на рабочем столе учителя и родителя. Но дело не в деньгах. Б/у набор Lego WeDo 2.0 или даже первая версия (WeDo 1.0) — это лучше, чем бесконечный планшет с играми. Вот <a href="https://xn--b1aec1b.xn--p1ai/blog/osnovnye-otlichiya-lego-wedo-1-0-i-lego-wedo-2-0.html">сравнение WeDo 1.0 и 2.0</a>, чтобы выбрать.</p>
+<p><strong>❓ Мой ребёнок хочет быть врачом/артистом/блогером, зачем ему роботы?</strong></p>
+<p>Алгоритмическое мышление, по данным авторов стратегии, нужно <strong>в любой профессии</strong>: хирург действует по протоколу (алгоритму), артист ищет паттерны в ролях, блогер анализирует статистику. Lego WeDo 2.0 не готовит инженеров — он готовит <strong>думающих людей</strong>.</p>
+<hr>
+<h2>Итог: почему Lego WeDo 2.0 — это инвестиция в будущее, а не игрушка</h2>
+<p>Вы можете купить Lego WeDo 2.0 и думать, что это просто конструктор. А можете посмотреть на него глазами авторов государственной стратегии:</p>
+<ul>
+<li>Это <strong>тренажёр алгоритмического мышления</strong> (новая грамотность).</li>
+<li>Это <strong>безопасная среда для проб и ошибок</strong> (без двоек и травм).</li>
+<li>Это <strong>первый шаг к цифровой гигиене</strong> (без слежки и фишинга).</li>
+<li>Это <strong>модель проектной работы</strong> (от идеи до прототипа).</li>
+</ul>
+<p>Пока кто-то спорит, нужна ли робототехника в началке, ваши дети уже могут собирать «Умную сигнализацию» и понимать, почему «если — то» работает именно так.</p>
+<p><strong>Хотите, чтобы ребёнок оказался в числе первых?</strong><br><a href="https://xn--b1aec1b.xn--p1ai/blog/gde-skachat-programmu-dlya-lego-wedo-2-0-na-russkom-yazyke-oficialnye-ssylki-i-alternativy.html">Скачайте официальное приложение Lego WeDo 2.0 на русском</a> и соберите «Майло» уже сегодня. 20 минут — и вы увидите глаза ребёнка, который <strong>управляет технологией, а не она им</strong>.</p>
+<hr>
+<p><em>Статья подготовлена экспертами центра <a href="https://ведо.рф/" target="_blank" rel="noopener noreferrer">www.ведо.рф</a> на основе анализа стратегических документов РФ и многолетней практики работы с Lego WeDo 2.0.</em></p>
+
+        </div>
+
+        <!-- Блок тегов -->
+        <div class="tags-container" id="tags-block">
+            <span id="raw-tags" style="display:none;"></span>
+            <div id="formatted-tags"></div>
+        </div>
+    </article>
+
+    <script>
+        // Переключение темы
+        const lightBtn = document.getElementById('light-theme-btn');
+        const darkBtn = document.getElementById('dark-theme-btn');
+        const html = document.body;
+
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateActiveButton(savedTheme);
+
+        lightBtn.addEventListener('click', () => {
+            html.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            updateActiveButton('light');
+        });
+
+        darkBtn.addEventListener('click', () => {
+            html.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            updateActiveButton('dark');
+        });
+
+        function updateActiveButton(theme) {
+            if (theme === 'light') {
+                lightBtn.classList.add('active');
+                darkBtn.classList.remove('active');
+            } else {
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+            }
+        }
+
+        // Скрипт для красивого вывода тегов
+        const rawTags = document.getElementById('raw-tags').innerText.trim();
+        const tagsContainer = document.getElementById('tags-block');
+        const formattedContainer = document.getElementById('formatted-tags');
+
+        if (rawTags && rawTags !== '') {
+            const tags = rawTags.split(',').map(t => t.trim()).filter(t => t);
+            if (tags.length > 0) {
+                tags.forEach(tag => {
+                    const a = document.createElement('a');
+                    a.href = '/blog/';
+                    a.className = 'tag';
+                    a.innerText = '#' + tag;
+                    formattedContainer.appendChild(a);
+                });
+            } else {
+                tagsContainer.style.display = 'none';
+            }
+        } else {
+            tagsContainer.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

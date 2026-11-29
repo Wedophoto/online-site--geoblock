@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С чего начать занятия по робототехнике с Lego WeDo дома: инструкция для родителей | Мой Блог</title>
+    <meta name="description" content="Робототехника — это один из самых эффективных способов развивать у ребёнка логику, инженерное мышление и интерес к технологиям. Если у вас уже есть на...">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="С чего начать занятия по робототехнике с Lego WeDo дома: инструкция для родителей">
+    <meta property="og:description" content="Робототехника — это один из самых эффективных способов развивать у ребёнка логику, инженерное мышление и интерес к технологиям. Если у вас уже есть на...">
+    <meta property="og:image" content="../uploads/69b1d21fdcb7a.png">
+
+    <style>
+        /* CSS переменные для светлой и темной темы */
+        :root {
+            --bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --text-dark: #111111;
+            --border: #eeeeee;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --code-bg: #f3f4f6;
+            --code-color: #d63384;
+            --pre-bg: #1f2937;
+            --pre-color: #e5e7eb;
+            --blockquote-bg: #f9fafb;
+            --blockquote-border: #4f46e5;
+            --tag-bg: #e0e7ff;
+            --tag-color: #4338ca;
+            --table-header-bg: #f9fafb;
+            --table-border: #e5e7eb;
+            --table-stripe: #f9fafb;
+            --icon-color: #666666;
+            --shadow: rgba(0,0,0,0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg: #1a1a1a;
+            --text: #e5e5e5;
+            --text-light: #a0a0a0;
+            --text-dark: #ffffff;
+            --border: #333333;
+            --accent: #818cf8;
+            --accent-hover: #6366f1;
+            --code-bg: #2d2d2d;
+            --code-color: #f472b6;
+            --pre-bg: #0d1117;
+            --pre-color: #e5e7eb;
+            --blockquote-bg: #2d2d2d;
+            --blockquote-border: #818cf8;
+            --tag-bg: #374151;
+            --tag-color: #818cf8;
+            --table-header-bg: #2d2d2d;
+            --table-border: #404040;
+            --table-stripe: #262626;
+            --icon-color: #a0a0a0;
+            --shadow: rgba(0,0,0,0.2);
+        }
+
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            position: relative;
+        }
+
+        /* Переключатель темы */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px;
+            box-shadow: 0 2px 10px var(--shadow);
+            display: flex;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+        }
+
+        .theme-btn {
+            background: transparent;
+            border: none;
+            padding: 8px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: all 0.2s ease;
+            width: 36px;
+            height: 36px;
+        }
+
+        .theme-btn:hover {
+            background: var(--border);
+            color: var(--text-dark);
+            transform: scale(1.05);
+        }
+
+        .theme-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .theme-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Навигация (Хлебные крошки) */
+        .breadcrumbs {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .breadcrumbs a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-right: 5px;
+        }
+        .breadcrumbs a:hover { text-decoration: underline; }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Современные иконки для мета-информации */
+        .meta-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .cover-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .content {
+            font-size: 1.1rem;
+        }
+        
+        /* --- СТИЛИ ДЛЯ MARKDOWN ЭЛЕМЕНТОВ --- */
+        .content h2 { 
+            font-size: 1.8rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1rem; 
+            color: var(--text-dark); 
+            border-bottom: 1px solid var(--border); 
+            padding-bottom: 10px; 
+        }
+        .content h3 { 
+            font-size: 1.4rem; 
+            margin-top: 2rem; 
+            margin-bottom: 1rem; 
+            color: var(--text-dark); 
+        }
+        .content h4 { 
+            font-size: 1.2rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 0.8rem; 
+        }
+        .content p { margin-bottom: 1.5rem; }
+        .content ul, .content ol { 
+            margin-bottom: 1.5rem; 
+            padding-left: 2rem; 
+        }
+        .content li { margin-bottom: 0.5rem; }
+        .content blockquote {
+            border-left: 4px solid var(--blockquote-border);
+            padding-left: 20px;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--text-light);
+            background: var(--blockquote-bg);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 2rem 0;
+            display: block;
+        }
+        .content pre {
+            background: var(--pre-bg);
+            color: var(--pre-color);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        .content code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: var(--code-color);
+        }
+        .content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Стили для таблиц с горизонтальной прокруткой */
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--border);
+        }
+
+        /* Кастомный скроллбар для WebKit */
+        .content table::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .content table::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .content table::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .content table::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+
+        .content th,
+        .content td {
+            padding: 12px 16px;
+            border: 1px solid var(--table-border);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .content th {
+            background-color: var(--table-header-bg);
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .content td {
+            background-color: var(--bg);
+        }
+
+        /* Полосатая таблица для лучшей читаемости */
+        .content tr:nth-child(even) td {
+            background-color: var(--table-stripe);
+        }
+
+        /* Адаптивность для маленьких экранов */
+        @media (max-width: 600px) {
+            .content th,
+            .content td {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 4px;
+            }
+            
+            .theme-btn {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .theme-btn svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        /* Теги */
+        .tags-container {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        .tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--tag-color);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+        .tag:hover { 
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Переключатель темы -->
+    <div class="theme-toggle">
+        <button class="theme-btn active" id="light-theme-btn" title="Светлая тема">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/>
+                <line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+        <button class="theme-btn" id="dark-theme-btn" title="Темная тема">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Навигация -->
+    <div class="breadcrumbs">
+        <a href="/">Главная</a>
+        <span style="color:var(--border);">/</span>
+        <a href="/blog/">Все статьи</a>
+    </div>
+
+    <article>
+        <h1>С чего начать занятия по робототехнике с Lego WeDo дома: инструкция для родителей</h1>
+        
+        <div class="meta">
+            <span class="meta-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                    <path d="M8 14h.01"/>
+                    <path d="M12 14h.01"/>
+                    <path d="M16 14h.01"/>
+                    <path d="M8 18h.01"/>
+                    <path d="M12 18h.01"/>
+                    <path d="M16 18h.01"/>
+                </svg>
+                11.03.2026
+            </span>
+            <span class="meta-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                    <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+                
+            </span>
+        </div>
+
+        <img src="../uploads/69b1d21fdcb7a.png" alt="С чего начать занятия по робототехнике с Lego WeDo дома: инструкция для родителей" class="cover-image">
+
+        <div class="content">
+            <p>Робототехника — это один из самых эффективных способов развивать у ребёнка логику, инженерное мышление и интерес к технологиям. Если у вас уже есть набор <strong>Lego WeDo 2.0</strong>, самое время разобраться, как правильно организовать занятия WeDo дома и с чего начать программирование Lego WeDo для детей.</p>
+<p>В этой инструкции вы найдёте пошаговое руководство для родителей: от установки программы до создания первого работающего робота.</p>
+<hr>
+<h2>Шаг 1. Подготовьте набор Lego WeDo 2.0</h2>
+<p>Для домашних занятий вам понадобится набор <strong>LEGO WeDo 2.0</strong>, в который входят:</p>
+<ul>
+<li>СмартХаб (блок управления с Bluetooth)</li>
+<li>Средний мотор</li>
+<li>Датчик движения</li>
+<li>Датчик наклона</li>
+<li>Детали LEGO для сборки моделей</li>
+</ul>
+<p>Убедитесь, что в СмартХаб вставлены батарейки или он заряжен.</p>
+<hr>
+<h2>Шаг 2. Где скачать приложение Lego WeDo 2.0</h2>
+<p>Чтобы начать программирование Lego WeDo для детей, необходимо установить официальное приложение.</p>
+<p>Приложение LEGO WeDo 2.0 доступно для:</p>
+<ul>
+<li>планшетов на iOS</li>
+<li>планшетов и ноутбуков на Android</li>
+<li>компьютеров с Windows</li>
+<li>устройств на macOS</li>
+</ul>
+<p>Скачать приложение можно на <a href="https://ведо.рф" target="_blank" rel="noopener">сайте ведо.рф</a>, в разделе <strong>Приложения для WeDo 2.0</strong>, а также через официальные магазины приложений (App Store, Google Play) или через сайт LEGO Education. Установка занимает всего несколько минут.</p>
+<p>После установки запустите программу и выберите новый проект.</p>
+<hr>
+<h2>Шаг 3. Как подключить Lego WeDo к планшету или компьютеру</h2>
+<p>Подключение осуществляется через Bluetooth.</p>
+<p>Пошаговая инструкция:</p>
+<ol>
+<li>Включите СмартХаб (нажмите зелёную кнопку).</li>
+<li>Откройте приложение Lego WeDo 2.0.</li>
+<li>В разделе подключения выберите свой СмартХаб из списка устройств.</li>
+<li>Дождитесь подтверждения соединения.</li>
+</ol>
+<p>Если индикатор на хабе загорелся постоянным светом — соединение установлено успешно.</p>
+<p>Теперь ребёнок может управлять мотором и датчиками прямо из программы.</p>
+<hr>
+<h2>Шаг 4. Первые шаги в среде программирования</h2>
+<p>Среда программирования в <strong>LEGO WeDo 2.0</strong> построена на блочном принципе (drag-and-drop). Это значит, что ребёнку не нужно писать код — он просто соединяет цветные блоки-команды.</p>
+<p>Основные блоки:</p>
+<ul>
+<li>запуск программы</li>
+<li>включение мотора</li>
+<li>установка скорости</li>
+<li>ожидание сигнала датчика</li>
+<li>остановка</li>
+</ul>
+<p>Пример простейшей программы:</p>
+<ol>
+<li>Блок «Старт»</li>
+<li>Блок «Включить мотор»</li>
+<li>Блок «Ждать 3 секунды»</li>
+<li>Блок «Остановить мотор»</li>
+</ol>
+<p>После нажатия кнопки запуска модель начнёт двигаться.</p>
+<p>Так ребёнок осваивает базовые алгоритмы: последовательность, время, условия.</p>
+<hr>
+<h2>Шаг 5. Соберите первую модель</h2>
+<p>Для начала лучше выбрать простую модель:</p>
+<ul>
+<li>вентилятор</li>
+<li>робот-шпион</li>
+<li>Майло - научный вездеход</li>
+</ul>
+<p>Сначала собирается механическая часть по инструкции, затем подключается мотор и датчики, после чего создаётся программа управления.</p>
+<p>Так ребёнок видит прямую связь между кодом и физическим результатом — это главный принцип обучения робототехнике.</p>
+<hr>
+<h2>Как научить ребёнка робототехнике дома: советы родителям</h2>
+<p>Если вы хотите понять, как научить ребёнка робототехнике без специальной подготовки, следуйте этим рекомендациям:</p>
+<ul>
+<li>Не делайте всё за ребёнка — задавайте наводящие вопросы</li>
+<li>Предлагайте изменить программу и посмотреть, что произойдёт</li>
+<li>Хвалите за эксперименты</li>
+<li>Усложняйте задания постепенно</li>
+</ul>
+<p>Например:</p>
+<ul>
+<li>Что будет, если увеличить скорость мотора?</li>
+<li>Как заставить модель реагировать на движение?</li>
+<li>Можно ли изменить направление вращения?</li>
+</ul>
+<p>Такие вопросы развивают инженерное мышление.</p>
+<hr>
+<h2>Почему занятия WeDo дома — это полезно?</h2>
+<p>Регулярные занятия WeDo дома помогают:</p>
+<ul>
+<li>развивать логическое мышление</li>
+<li>формировать основы программирования</li>
+<li>улучшать концентрацию</li>
+<li>развивать креативность</li>
+<li>готовить ребёнка к более сложным наборам робототехники</li>
+</ul>
+<p>Программирование Lego WeDo для детей — это простой и понятный старт в мире технологий без перегрузки сложными терминами.</p>
+<hr>
+<h2>Итог</h2>
+<p>Если вы ищете способ, как научить ребёнка робототехнике, начните с Lego WeDo 2.0.</p>
+<p>Установите приложение, подключите СмартХаб через Bluetooth и попробуйте собрать и запрограммировать первую модель. Уже через несколько занятий ребёнок будет самостоятельно создавать свои проекты и понимать основы алгоритмов.</p>
+<p>Занятия робототехникой дома — это инвестиция в будущее ребёнка и его интерес к современным технологиям.</p>
+
+        </div>
+
+        <!-- Блок тегов -->
+        <div class="tags-container" id="tags-block">
+            <span id="raw-tags" style="display:none;"></span>
+            <div id="formatted-tags"></div>
+        </div>
+    </article>
+
+    <script>
+        // Переключение темы
+        const lightBtn = document.getElementById('light-theme-btn');
+        const darkBtn = document.getElementById('dark-theme-btn');
+        const html = document.body;
+
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateActiveButton(savedTheme);
+
+        lightBtn.addEventListener('click', () => {
+            html.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            updateActiveButton('light');
+        });
+
+        darkBtn.addEventListener('click', () => {
+            html.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            updateActiveButton('dark');
+        });
+
+        function updateActiveButton(theme) {
+            if (theme === 'light') {
+                lightBtn.classList.add('active');
+                darkBtn.classList.remove('active');
+            } else {
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+            }
+        }
+
+        // Скрипт для красивого вывода тегов
+        const rawTags = document.getElementById('raw-tags').innerText.trim();
+        const tagsContainer = document.getElementById('tags-block');
+        const formattedContainer = document.getElementById('formatted-tags');
+
+        if (rawTags && rawTags !== '') {
+            const tags = rawTags.split(',').map(t => t.trim()).filter(t => t);
+            if (tags.length > 0) {
+                tags.forEach(tag => {
+                    const a = document.createElement('a');
+                    a.href = '/blog/';
+                    a.className = 'tag';
+                    a.innerText = '#' + tag;
+                    formattedContainer.appendChild(a);
+                });
+            } else {
+                tagsContainer.style.display = 'none';
+            }
+        } else {
+            tagsContainer.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
