@@ -58,13 +58,47 @@
       '<a href="../index.html">← В каталог</a>';
   }
 
+  /* Счётчик РЕАЛЬНОГО открытия инструкции.
+     Это точка, куда ведёт каждая карточка каталога, поэтому учёт
+     срабатывает здесь (до мгновенного перехода на читалку/PDF):
+     1) серверный накопитель data/views.json через /api/api.php?action=view
+        (navigator.sendBeacon переживает уход со страницы; fetch+keepalive —
+        запасной путь);
+     2) локальный фолбэк wedoViews:<slug> в localStorage (file://, офлайн) —
+        каталог показывает эти числа, пока не подтянет общие с сервера.
+     Кулдаун 5 минут на slug — чтобы перезагрузки не накручивали счётчик. */
+  (function countOpen() {
+    var doneKey = 'wedoViewsDone:' + slug;
+    var now = Date.now();
+    try {
+      var t = parseInt(localStorage.getItem(doneKey), 10);
+      if (!isNaN(t) && now - t < 300000) return;
+      localStorage.setItem(doneKey, String(now));
+    } catch (e) { /* нет localStorage — считаем без кулдауна */ }
+
+    var up = '../'.repeat(location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length);
+    var api = up + 'api/api.php?action=view&slug=' + enc(slug);
+    try {
+      var body = new Blob([JSON.stringify({ action: 'view', slug: slug })], { type: 'application/json' });
+      if (navigator.sendBeacon) { navigator.sendBeacon(api, body); }
+      else if (window.fetch) { fetch(api, { method: 'POST', keepalive: true, body: body, credentials: 'same-origin' }); }
+    } catch (e) { /* молча: сервер недоступен — есть локальный фолбэк */ }
+
+    try {
+      var k = 'wedoViews:' + slug;
+      var n = parseInt(localStorage.getItem(k), 10);
+      if (isNaN(n)) n = 0;
+      localStorage.setItem(k, String(n + 1));
+    } catch (e) { /* нет доступа — просто не пишем локально */ }
+  })();
+
   /* 1. Папка со страницами: instructions/<slug>/001.webp → читалка сайта.
      2. Иначе PDF: instructions/<slug>.pdf — откроется просмотрщик браузера.
      Порядок один и тот же для всех моделей: что лежит в папке, то и откроется. */
   var probe = new Image();
 
   probe.onload = function () {
-    location.replace(enc(slug) + '/index.html');
+    location.replace(enc(slug) + '/index.html?slug=' + enc(slug));
   };
 
   probe.onerror = function () {

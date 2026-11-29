@@ -29,6 +29,9 @@ header('Content-Type: application/json');
 // Пути
 $rootDir = dirname(__DIR__);
 $dataFile = $rootDir . '/data/database.json';
+$viewsFile = $rootDir . '/data/views.json';          // накопитель просмотров: {"views": {"<slug>": N}}
+$viewsCooldownFile = $rootDir . '/data/views_cooldown.json'; // кулдаун учёта: ip:slug → timestamp
+$viewsCooldownSec = 300;                              // один и тот же slug с одного IP не чаще раза в 5 минут
 $blogDir = $rootDir . '/blog/';
 $templateFile = $rootDir . '/templates/post_template.html';
 $uploadDir = $rootDir . '/uploads/';
@@ -64,6 +67,64 @@ function saveDB($file, $data)
     flock($fp, LOCK_UN);
   }
   fclose($fp);
+}
+
+/* --- ПРОСМОТРЫ ИНСТРУКЦИЙ (серверный накопитель) --- */
+
+function loadViews($file)
+{
+  if (!file_exists($file))
+    return [];
+  $content = file_get_contents($file);
+  $data = json_decode($content, true);
+  return (is_array($data) && isset($data['views']) && is_array($data['views'])) ? $data['views'] : [];
+}
+
+function saveViews($file, $map)
+{
+  $fp = fopen($file, 'c+');
+  if (flock($fp, LOCK_EX)) {
+    ftruncate($fp, 0);
+    fwrite($fp, json_encode(['views' => $map], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    flock($fp, LOCK_UN);
+  }
+  fclose($fp);
+}
+
+function viewsSlugValid($slug)
+{
+  return is_string($slug) && $slug !== '' && preg_match('/^[a-z0-9][a-z0-9-]{0,99}$/', $slug) === 1;
+}
+
+function viewsCooldownKey($slug)
+{
+  $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '0';
+  return md5($ip . '|' . $slug);
+}
+
+function viewsCooldownRemaining($file, $key, $windowSec)
+{
+  if (!file_exists($file))
+    return 0;
+  $raw = file_get_contents($file);
+  $data = json_decode($raw, true);
+  $t = (is_array($data) && isset($data[$key])) ? (int)$data[$key] : 0;
+  if ($t <= 0)
+    return 0;
+  return max(0, $windowSec - (time() - $t));
+}
+
+function viewsCooldownTouch($file, $key)
+{
+  if (file_exists($file)) {
+    $data = json_decode(file_get_contents($file), true);
+    if (!is_array($data))
+      $data = [];
+  } else {
+    $data = [];
+  }
+  $data[$key] = time();
+  file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 
 function slugify($text)
@@ -290,6 +351,47 @@ try {
     // Убираем дубликаты
     $allTags = array_unique($allTags);
     echo json_encode(['tags' => array_values($allTags)]);
+    exit;
+  }
+
+  // --- ПРОСМОТР ИНСТРУКЦИИ: +1 в data/views.json (с кулдауном по IP+slug) ---
+  if ($action === 'view') {
+    $slug = isset($input['slug']) ? (string)$input['slug'] : '';
+    if (!viewsSlugValid($slug)) {
+      http_response_code(400);
+      echo json_encode(['success' => false, 'message' => 'Bad slug']);
+      exit;
+    }
+    $map = loadViews($viewsFile);
+    $n = isset($map[$slug]) ? (int)$map[$slug] : 0;
+    $cdKey = viewsCooldownKey($slug);
+    if (viewsCooldownRemaining($viewsCooldownFile, $cdKey, $viewsCooldownSec) > 0) {
+      echo json_encode(['success' => true, 'slug' => $slug, 'views' => $n, 'cooldown' => true]);
+      exit;
+    }
+    $map[$slug] = $n + 1;
+    saveViews($viewsFile, $map);
+    viewsCooldownTouch($viewsCooldownFile, $cdKey);
+    echo json_encode(['success' => true, 'slug' => $slug, 'views' => $n + 1]);
+    exit;
+  }
+
+  // --- ПРОСМОТРЫ СПИСКОМ (для синхронизации бейджей в каталоге) ---
+  if ($action === 'getViews') {
+    $raw = isset($input['slugs']) ? (string)$input['slugs'] : '';
+    if ($raw === '')
+      $raw = isset($input['slug']) ? (string)$input['slug'] : '';
+    $want = [];
+    foreach (explode(',', $raw) as $s) {
+      $s = trim($s);
+      if ($s !== '' && viewsSlugValid($s))
+        $want[$s] = true;
+    }
+    $map = loadViews($viewsFile);
+    $out = [];
+    foreach (array_keys($want) as $s)
+      $out[$s] = isset($map[$s]) ? (int)$map[$s] : 0;
+    echo json_encode(['success' => true, 'views' => $out]);
     exit;
   }
 

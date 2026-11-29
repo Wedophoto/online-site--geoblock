@@ -4,23 +4,21 @@
    - На карточке модели, на одной линии с её названием (справа),
      показывается бейдж «глаз + число» — сколько раз открывали
      эту инструкцию.
-   - Открытие засчитывается, только если инструкцию не закрыли
-     минимум COUNT_AFTER_MS миллисекунд (по умолчанию 20 секунд).
-   - Хранение: localStorage браузера.
-       * офлайн-версия (файл или localhost) — счётчики живут в
-         браузере данного компьютера, поэтому при переносе сайта
-         на другой компьютер они начинаются с нуля;
-       * онлайн-версия — те же счётчики хранятся постоянно и ни
-         когда не сбрасываются сами.
+   - Открытие засчитывается НА САМОЙ СТРАНИЦЕ ИНСТРУКЦИИ
+     (instructions/open.html и читалки instructions/<slug>/index.html):
+     это реальное открытие, а не эвристика с попапом на карточке.
+     Учёт уходит в серверный накопитель data/views.json через
+     /api/api.php?action=view (+ локальный фолбэк для file:// и офлайна).
+   - Каталог при загрузке синхронизирует бейджи с сервером
+     (/api/api.php?action=getViews&slugs=...) — числа общие для всех
+     устройств и браузеров; localStorage остаётся кэшем и офлайн-фолбэком.
    ============================================================ */
 (function () {
   'use strict';
 
   var PREFIX = 'wedoViews:';   // ключ localStorage: wedoViews:<slug>
-  var PENDING_KEY = 'wedoViewsPending'; // отложенное открытие (переход в той же вкладке)
-  var COUNT_AFTER_MS = 20000;  // инструкцию не закрыли 20 секунд — считаем открытие
 
-  /* ---------- хранилище ---------- */
+  /* ---------- хранилище (кэш / офлайн-фолбэк) ---------- */
 
   var memory = {};
   var storeOK = (function () {
@@ -62,7 +60,7 @@
   }
 
   function tooltip(n) {
-    if (!n) return 'Эту инструкцию ещё не открывали.\nОткрытие засчитывается, если инструкцию не закрывать 20 секунд.';
+    if (!n) return 'Эту инструкцию ещё не открывали. Открытие засчитывается при открытии самой инструкции.';
     return 'Эту инструкцию открывали ' + n + ' ' + plural(n) + '.';
   }
 
@@ -127,92 +125,58 @@
     for (var i = 0; i < cards.length; i++) decorate(cards[i]);
   }
 
-  /* ---------- учёт открытий ---------- */
+  /* ---------- синхронизация бейджей с серверным накопителем ---------- */
 
-  var trackers = [];
-
-  function finish(tr, doCount) {
-    if (tr.done) return;
-    tr.done = true;
-    clearTimeout(tr.timer);
-    clearInterval(tr.poll);
-    if (tr.onVis) document.removeEventListener('visibilitychange', tr.onVis);
-    if (doCount) bump(tr.slug);
-  }
-
-  function bump(slug) {
-    var n = get(slug) + 1;
-    set(slug, n);
-    updateBadges(slug, n, true);
-  }
-
-  /* Инструкцию открыли в отдельной вкладке/окне: считаем, если к
-     моменту порога она всё ещё открыта (win.closed === false). */
-  function trackWindow(slug, win) {
-    var tr = { slug: slug, done: false, win: win };
-    tr.timer = setTimeout(function () { finish(tr, !win.closed); }, COUNT_AFTER_MS);
-    tr.poll = setInterval(function () { if (win.closed) finish(tr, false); }, 400);
-    trackers.push(tr);
-  }
-
-  /* Фоновая вкладка (ctrl/middle/shift-клик): вкладку каталога
-     проверить нельзя, поэтому считаем консервативно — только если
-     каталог к порогу так и не показывался снова. */
-  function trackHidden(slug) {
-    var tr = { slug: slug, done: false };
-    tr.onVis = function () { if (!document.hidden) finish(tr, false); };
-    document.addEventListener('visibilitychange', tr.onVis);
-    tr.timer = setTimeout(function () { finish(tr, document.hidden); }, COUNT_AFTER_MS);
-    trackers.push(tr);
-  }
-
-  /* Переход на инструкцию в той же вкладке (например, если всплывающее
-     окно заблокировано): запоминаем момент, при возвращении считаем,
-     если инструкцию держали открытыми не меньше порога. */
-  function openSameTab(slug, href) {
-    try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ s: slug, t: Date.now() })); } catch (e) { /* нет доступа */ }
-    location.assign(href);
-  }
-
-  function consumePending() {
-    var raw = null;
-    try { raw = sessionStorage.getItem(PENDING_KEY); sessionStorage.removeItem(PENDING_KEY); } catch (e) { return; }
-    if (!raw) return;
+  function apiUrl() {
+    var base = '';
     try {
-      var p = JSON.parse(raw);
-      if (p && p.s && (Date.now() - p.t) >= COUNT_AFTER_MS) bump(p.s);
-    } catch (e) { /* повреждённая запись — игнорируем */ }
+      var cs = document.currentScript;
+      if (cs && cs.src) base = cs.src.substring(0, cs.src.lastIndexOf('/') + 1);
+    } catch (e) { base = ''; }
+    if (base) {
+      try { return new URL('../api/api.php', base).href; } catch (e) { /* ниже фолбэк */ }
+    }
+    var depth = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length;
+    return '../'.repeat(depth) + 'api/api.php';
   }
 
-  /* ---------- клики по кнопке «Инструкция» ---------- */
-
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a.btn-pdf') : null;
-    if (!a) return;
-    var card = a.closest('.model-card');
-    if (!card) return;
-    var slug = getSlug(a.getAttribute('href'));
-    if (!slug) return; /* нестандартная кнопка — работаем как обычно */
-
-    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
-      trackHidden(slug); /* откроют в фоновой вкладке — консервативный учёт */
-      return;            /* стандартное поведение браузера не трогаем */
+  function collectSlugs() {
+    var out = [];
+    var seen = {};
+    var links = document.querySelectorAll('a.btn-pdf');
+    for (var i = 0; i < links.length; i++) {
+      var slug = getSlug(links[i].getAttribute('href'));
+      if (slug && !seen[slug]) { seen[slug] = true; out.push(slug); }
     }
+    return out;
+  }
 
-    e.preventDefault();
-    var win = null;
-    try { win = window.open(a.href, '_blank'); } catch (err) { win = null; }
-    if (win && !win.closed) trackWindow(slug, win);
-    else openSameTab(slug, a.href); /* всплывающие окна заблокированы */
-  });
+  function mergeViews(map) {
+    var changed = false;
+    for (var slug in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, slug)) continue;
+      var srv = parseInt(map[slug], 10) || 0;
+      var loc = get(slug);
+      if (srv > loc) { set(slug, srv); changed = true; }
+    }
+    if (changed) refreshAll();
+  }
 
-  document.addEventListener('auxclick', function (e) {
-    if (e.button !== 1) return; /* средняя кнопка */
-    var a = e.target && e.target.closest ? e.target.closest('a.btn-pdf') : null;
-    if (!a || !a.closest('.model-card')) return;
-    var slug = getSlug(a.getAttribute('href'));
-    if (slug) trackHidden(slug);
-  });
+  var lastSync = 0;
+  function sync() {
+    var slugs = collectSlugs();
+    if (!slugs.length) return;
+    var now = Date.now();
+    if (now - lastSync < 15000) return;
+    lastSync = now;
+    try {
+      var url = apiUrl() + '?action=getViews&slugs=' + encodeURIComponent(slugs.join(','));
+      fetch(url, { credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.success && j.views) mergeViews(j.views); })
+        .catch(function () { /* офлайн — бейджи остаются из localStorage */ });
+    } catch (e) { /* fetch недоступен — молчим */ }
+  }
 
   /* ---------- публичный мини-API (для результатов поиска) ---------- */
 
@@ -222,15 +186,21 @@
       var b = buildBadge(slug);
       setBadge(b, get(slug), false);
       return b.outerHTML;
-    }
+    },
+    updateBadges: updateBadges,
+    sync: sync,
+    merge: mergeViews
   };
 
   /* ---------- запуск ---------- */
 
   refreshAll();
-  consumePending();
+  sync();
   window.addEventListener('pageshow', function () {
-    consumePending();
+    sync();
     refreshAll();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) sync();
   });
 })();
