@@ -301,4 +301,55 @@
     spin.hidden = true;
     img.classList.remove('switching');
   }
+
+  /* ---------- счётчик реального открытия инструкции ----------
+     Отправляет +1 в серверный накопитель data/views.json
+     (api/api.php?action=view). Работает на любых читалках
+     instructions/<slug>/index.html независимо от их версии:
+     slug берётся из ?slug= или из пути (папка инструкции).
+     Один раз на сессию браузера на каждую инструкцию; от частых
+     перезагрузок дополнительно защищает серверный кулдаун
+     (один IP + slug не чаще раза в 5 минут). */
+  function viewSlug() {
+    var m = /[?&]slug=([^&#]+)/.exec(location.search);
+    if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+    var parts = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+    var n = parts.length;
+    if (n >= 2 && parts[n - 2] === 'instructions') return parts[n - 1];                                  /* …/instructions/<slug>[/] */
+    if (n >= 3 && parts[n - 3] === 'instructions' && parts[n - 1] === 'index.html') return parts[n - 2]; /* …/instructions/<slug>/index.html */
+    return '';
+  }
+
+  function countView() {
+    var slug = viewSlug();
+    if (!slug || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(slug)) return;
+    var doneKey = 'wedoViewsDone:' + slug;
+    try {
+      if (sessionStorage.getItem(doneKey)) return;
+      sessionStorage.setItem(doneKey, '1');
+    } catch (e) { /* нет sessionStorage — останется серверный кулдаун */ }
+    try {
+      /* локальный кэш бейджей: на карточках число сразу вырастет */
+      var k = 'wedoViews:' + slug;
+      var n = parseInt(localStorage.getItem(k), 10);
+      localStorage.setItem(k, String(isNaN(n) ? 1 : n + 1));
+    } catch (e) { }
+    var depth = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length;
+    var api = '../'.repeat(depth) + 'api/api.php?action=view&slug=' + encodeURIComponent(slug);
+    try {
+      var payload = JSON.stringify({ action: 'view', slug: slug });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(api, new Blob([payload], { type: 'application/json' }));
+      } else if (window.fetch) {
+        fetch(api, {
+          method: 'POST', keepalive: true, body: payload, credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' }, cache: 'no-store'
+        }).catch(function () { /* офлайн — на карточках останется локальное число */ });
+      } else {
+        new Image().src = api; /* последний фолбэк: чистый GET */
+      }
+    } catch (e) { }
+  }
+
+  try { countView(); } catch (e) { }
 })();

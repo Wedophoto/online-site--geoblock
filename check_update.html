@@ -70,12 +70,21 @@
     </div>
   </div>
 
+  <div class="card wait" id="rowJs">
+    <div class="row">
+      <div class="dot">?</div>
+      <div><div class="t1">Счётчик просмотров</div><div class="t2">js/reader.js — общий счёт открытий на сервере</div></div>
+      <div class="state">проверяю…</div>
+    </div>
+  </div>
+
   <div id="verdict"></div>
 </div>
 
 <script>
 const MARKER_TEAMS = 'min-width:521px';               // есть только в новых teams/*.htm
 const MARKER_CSS   = '(pointer: coarse), (max-width: 760px)'; // есть только в новом css/reader.css
+const MARKER_JS    = 'wedoViewsDone:';                // есть только в новом js/reader.js (счётчик)
 
 function setRow(id, cls, stateText, t2) {
   const row = document.getElementById(id);
@@ -98,9 +107,10 @@ async function check(url, marker) {
 }
 
 (async () => {
-  const [teams, css] = await Promise.all([
+  const [teams, css, js] = await Promise.all([
     check('teams/avtomobili-mototsikly-2.htm', MARKER_TEAMS),
     check('css/reader.css', MARKER_CSS),
+    check('js/reader.js', MARKER_JS),
   ]);
 
   setRow('rowTeams', teams.bad ? 'bad' : 'ok',
@@ -109,9 +119,12 @@ async function check(url, marker) {
   setRow('rowCss', css.bad ? 'bad' : 'ok',
     css.bad ? 'старая' : 'новая ✓',
     css.msg ? css.msg : 'стрелки листания под слайдом');
+  setRow('rowJs', js.bad ? 'bad' : 'ok',
+    js.bad ? 'старый' : 'новый ✓',
+    js.msg ? js.msg : 'общий счёт открытий на сервере');
 
   const v = document.getElementById('verdict');
-  if (!teams.bad && !css.bad) {
+  if (!teams.bad && !css.bad && !js.bad) {
     v.className = 'ok';
     v.innerHTML = '<b>Новые файлы на сервере ✓</b> Если на телефоне сайт всё ещё выглядит по-старому — браузер показывает сохранённую копию. Откройте сайт в новой вкладке <b>инкогнито</b> или очистите кэш браузера (Chrome: меню ⋮ → История → Очистить историю → «Изображения и другие файлы»).';
   } else {
@@ -119,7 +132,7 @@ async function check(url, marker) {
     v.innerHTML = '<b>Обновления ещё не загружены на сервер</b>' +
       '<ol class="step">' +
       '<li>Распакуйте архив <code>changed_files_only.zip</code> на компьютере.</li>' +
-      '<li>Загрузите папку <code>teams</code> (23 файла .htm) и папку <code>css</code> (файл <code>reader.css</code>) на хостинг в корень сайта, <b>с заменой</b> существующих файлов, сохраняя структуру папок.</li>' +
+      '<li>Загрузите на хостинг в корень сайта, <b>с заменой</b>, сохраняя структуру папок: папку <code>teams</code> (23 файла .htm), файл <code>css/reader.css</code> и файл <code>js/reader.js</code>.</li>' +
       '<li>Файл <code>check_update.html</code> тоже загрузите в корень сайта.</li>' +
       '<li>Снова откройте эту страницу.</li>' +
       '</ol>';
