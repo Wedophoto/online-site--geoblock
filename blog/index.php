@@ -2,13 +2,23 @@
 // Путь к БД
 $dbFile = __DIR__ . '/../data/database.json';
 
-// Чтение (Единый формат)
-$posts = [];
-if (file_exists($dbFile)) {
-  $jsonContent = file_get_contents($dbFile);
-  $data = json_decode($jsonContent, true);
-  $posts = $data['posts'] ?? [];
+// Чтение (единый формат {"posts":[...]}; допускается старый плоский массив [...])
+function loadDbPosts($file)
+{
+  $posts = [];
+  if (file_exists($file)) {
+    $data = json_decode(file_get_contents($file), true);
+    if (isset($data['posts']) && is_array($data['posts'])) {
+      $posts = array_values($data['posts']);
+    } elseif (is_array($data) && !isset($data['posts'])) {
+      // устаревший формат: сам файл — это массив постов
+      $posts = array_values($data);
+    }
+  }
+  return $posts;
 }
+
+$posts = loadDbPosts($dbFile);
 
 // Функция безопасности
 function e($str)
@@ -25,6 +35,103 @@ function truncateHtml($html, $limit = 200, $ellipsis = '...')
   }
   return mb_substr($text, 0, $limit) . $ellipsis;
 }
+
+// Извлечение первого совпавшего атрибута content по нескольким вариантам написания
+function extractMeta($html, $name)
+{
+  $patterns = [
+    '/<meta\s+name="' . preg_quote($name, '/') . '"\s+content="(.*?)"\s*\/?>/is',
+    '/<meta\s+property="' . preg_quote($name, '/') . '"\s+content="(.*?)"\s*\/?>/is',
+    '/<meta\s+content="(.*?)"\s+name="' . preg_quote($name, '/') . '"\s*\/?>/is',
+    '/<meta\s+content="(.*?)"\s+property="' . preg_quote($name, '/') . '"\s*\/?>/is',
+  ];
+  foreach ($patterns as $pat) {
+    if (preg_match($pat, $html, $m)) {
+      return html_entity_decode($m[1], ENT_QUOTES, 'UTF-8');
+    }
+  }
+  return '';
+}
+
+// --- Источник списка статей: реальные HTML-файлы в папке blog/ ---
+$blogDir = __DIR__ . '/';
+$articleFiles = glob($blogDir . '*.html');
+$index = [];
+foreach ($articleFiles as $file) {
+  $slug = basename($file, '.html');
+  $html = file_get_contents($file);
+  if ($html === false) {
+    continue;
+  }
+
+  $title = $slug;
+  if (preg_match('|<title>(.*?)</title>|is', $html, $m)) {
+    $t = trim(preg_replace('/\s*\|\s*.*$/u', '', $m[1]));
+    if ($t !== '') {
+      $title = $t;
+    }
+  }
+
+  // Описание: meta description -> og:description -> первый текст из тела
+  $desc = extractMeta($html, 'description');
+  if ($desc === '') {
+    $desc = extractMeta($html, 'og:description');
+  }
+  if ($desc === '') {
+    $body = strip_tags($html);
+    $body = preg_replace('/\s+/u', ' ', $body);
+    $desc = trim(mb_substr($body, 0, 300));
+  }
+
+  // Изображение карточки
+  $img = extractMeta($html, 'og:image');
+  if ($img === '') {
+    $img = extractMeta($html, 'image');
+  }
+
+  $sort = filemtime($file);
+  $index[$slug] = [
+    'slug' => $slug,
+    'title' => $title,
+    'content' => $desc,
+    'image_url' => $img,
+    'created_at' => date('c', $sort),
+    'tags' => [],
+    '_sort' => $sort,
+  ];
+}
+
+// Накладываем данные из БД поверх (приоритет у полей БД, но наличие статьи = файл в blog/)
+foreach ($posts as $p) {
+  $s = $p['slug'] ?? '';
+  if ($s === '' || !isset($index[$s])) {
+    continue;
+  }
+  if (!empty($p['title'])) {
+    $index[$s]['title'] = $p['title'];
+  }
+  if (isset($p['content']) && $p['content'] !== '') {
+    $index[$s]['content'] = $p['content'];
+  }
+  if (!empty($p['image_url'])) {
+    $index[$s]['image_url'] = $p['image_url'];
+  }
+  if (is_array($p['tags'] ?? null)) {
+    $index[$s]['tags'] = $p['tags'];
+  }
+  if (!empty($p['created_at'])) {
+    $index[$s]['created_at'] = $p['created_at'];
+    $t = strtotime($p['created_at']);
+    if ($t !== false) {
+      $index[$s]['_sort'] = $t;
+    }
+  }
+}
+
+$cards = array_values($index);
+usort($cards, function ($a, $b) {
+  return ($b['_sort'] ?? 0) - ($a['_sort'] ?? 0);
+});
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -217,8 +324,8 @@ function truncateHtml($html, $limit = 200, $ellipsis = '...')
     <h1>Блог</h1>
 
     <div class="grid">
-      <?php if (count($posts) > 0): ?>
-        <?php foreach ($posts as $post): ?>
+      <?php if (count($cards) > 0): ?>
+        <?php foreach ($cards as $post): ?>
           <a href="<?php echo e($post['slug']); ?>.html" class="post-card">
 
             <?php if (!empty($post['image_url'])): ?>

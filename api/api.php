@@ -52,8 +52,15 @@ function loadDB($file)
     return [];
   $content = file_get_contents($file);
   $data = json_decode($content, true);
-  // Строгий формат: ожидаем объект с ключом 'posts'
-  return isset($data['posts']) ? $data['posts'] : [];
+  // Единый формат: объект с ключом 'posts'
+  if (isset($data['posts']) && is_array($data['posts'])) {
+    return array_values($data['posts']);
+  }
+  // Допускается устаревший формат: сам файл — плоский массив постов
+  if (is_array($data) && !isset($data['posts'])) {
+    return array_values($data);
+  }
+  return [];
 }
 
 function saveDB($file, $data)
