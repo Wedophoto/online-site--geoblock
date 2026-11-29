@@ -2,7 +2,7 @@
 /**
  * ============================================================
  *  GEO-БЛОКИРОВКА + ДОСТУП ПО ПАРОЛЮ  ·  серверный вариант
- *  Версия 1.4 · PHP 7.0+
+ *  Версия 1.5 · PHP 7.0+
  * ------------------------------------------------------------
  *  ПОДКЛЮЧЕНИЕ: в САМОЕ НАЧАЛО каждой PHP-страницы сайта
  *  (файл geo-block.php должен лежать в корне сайта):
@@ -32,13 +32,22 @@
  *  странице и обойти блокировку нельзя. Остальные действия
  *  api.php (комментарии, блог) блокируются по-прежнему.
  *
+ *  С ВЕРСИИ 1.5: страница блокировки на обычных страницах сайта
+ *  больше не появляется (блог открыт; блокировка — только на
+ *  кнопках «Инструкция», её делает JS-вариант geo-block.js).
+ *  Взамен добавлена программная выдача cookie доступа:
+ *  geo-block.php?gblk_unlock=1 (см. geoblock_unlock_request) —
+ *  JS-виджет после верного пароля молча вызывает его, и сервер
+ *  тоже запоминает доступ на 30 дней (работают api.php и
+ *  админ-действия из заблокированного региона).
+ *
  *  ТРЕБОВАНИЯ: PHP 7.0+, доступ сервера к внешним geo-сервисам
  *  (ip-api.com и ipwho.is). Если сервисы недоступны, сайт
  *  работает без блокировки (сбой сервиса не «ложит» сайт).
  * ============================================================ */
 
 if (defined('GEOBLOCK_VERSION')) { return; }   // защита от двойного подключения
-define('GEOBLOCK_VERSION', '1.4');
+define('GEOBLOCK_VERSION', '1.5');
 
 /* ==================== НАСТРОЙКИ ==================== */
 
@@ -427,7 +436,7 @@ function geoblock_guard() {
         && in_array((string)$_GET['action'], array('view', 'getViews'), true)) {
         // маркер версии: check_update.html по этому заголовку видит,
         // что на сервере работает именно новый файл (старый v1.2 его не ставит)
-        header('X-GeoBlock-Version: 1.4');
+        header('X-GeoBlock-Version: 1.5');
         return;
     }
 
@@ -471,8 +480,59 @@ function geoblock_guard() {
 }
 }
 
+if (!function_exists('geoblock_unlock_request')) {
+/** Программная выдача cookie доступа: запрос с параметром gblk_unlock=1
+ *  и паролем (POST gblk_pass или GET gblk_pass). Используется JS-виджетом:
+ *  после верного пароля на плашке он молча вызывает этот адрес, чтобы
+ *  сервер ТОЖЕ запомнил доступ на 30 дней — тогда из заблокированного
+ *  региона работают api.php и админ-действия. Форма на странице
+ *  блокировки работает по-прежнему. */
+function geoblock_unlock_request() {
+    if (GEOBLOCK_PASSWORD === '') return;
+    $flag = isset($_POST['gblk_unlock']) ? $_POST['gblk_unlock']
+          : (isset($_GET['gblk_unlock']) ? $_GET['gblk_unlock'] : null);
+    if ((string)$flag !== '1') return;
+
+    header('Content-Type: text/plain; charset=UTF-8', true);
+    header('X-Robots-Tag: noindex, nofollow', true);
+
+    if (session_status() === PHP_SESSION_NONE) { @session_start(); }
+    $fails = isset($_SESSION['gblk_fails']) ? (int)$_SESSION['gblk_fails'] : 0;
+    $last  = isset($_SESSION['gblk_last'])  ? (int)$_SESSION['gblk_last']  : 0;
+    if ($fails >= GEOBLOCK_MAX_TRIES && (time() - $last) < GEOBLOCK_LOCK_SECONDS) {
+        echo 'locked';
+        exit;
+    }
+
+    $pass = isset($_POST['gblk_pass']) ? trim((string)$_POST['gblk_pass'])
+          : (isset($_GET['gblk_pass']) ? trim((string)$_GET['gblk_pass']) : '');
+    if ($pass !== '' && hash_equals(GEOBLOCK_PASSWORD, $pass)) {
+        $_SESSION['gblk_fails'] = 0;
+        $ttl = time() + GEOBLOCK_COOKIE_DAYS * 86400;
+        $opts = array(
+            'path'     => '/',
+            'samesite' => 'Lax',
+            'httponly' => false,
+            'secure'   => geoblock_is_https(),
+        );
+        if (PHP_VERSION_ID >= 70300) { $opts['expires'] = $ttl; }
+        else                         { $opts['expire']  = $ttl; }
+        setcookie('gblk_ok', geoblock_cookie_value(), $opts);
+        echo 'ok';
+        exit;
+    }
+
+    $_SESSION['gblk_fails'] = $fails + 1;
+    $_SESSION['gblk_last']  = time();
+    sleep(1); // замедляем перебор пароля
+    echo 'wrong';
+    exit;
+}
+}
+
 // Автозапуск при подключении файла на сайте.
 // Отключить: define('GEOBLOCK_NO_AUTO', true); до require (используется в тестах).
 if (PHP_SAPI !== 'cli' && !defined('GEOBLOCK_NO_AUTO')) {
+    geoblock_unlock_request(); // ?gblk_unlock=1 — выдача cookie доступа
     geoblock_guard();
 }

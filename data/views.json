@@ -1,1 +1,7 @@
-{"views": {}}
+{
+    "views": {
+        "nn-test": 1,
+        "byp-test": 1,
+        "msk-test": 1
+    }
+}

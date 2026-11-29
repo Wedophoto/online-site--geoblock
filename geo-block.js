@@ -1,13 +1,19 @@
 /*!
  * ============================================================
  *  GEO-БЛОКИРОВКА + ДОСТУП ПО ПАРОЛЮ  ·  универсальный виджет
- *  Версия 1.4 · работает на любом сайте (HTML, WordPress,
+ *  Версия 1.5 · работает на любом сайте (HTML, WordPress,
  *  Tilda, конструкторы) — подключается одной строкой.
  * ------------------------------------------------------------
  *  ПОДКЛЮЧЕНИЕ:   <script src="geo-block.js"></script>  перед </body>
  *
  *  НАСТРОЙКИ:     объект CONFIG ниже (пароль, регионы, тексты,
  *                 списки BLOCK_ON / BLOCK_URL).
+ *
+ *  С ВЕРСИИ 1.5: после верного пароля виджет молча сообщает его
+ *  серверу (POST /geo-block.php?gblk_unlock=1) — сервер выдаёт
+ *  cookie доступа на 30 дней, и из заблокированного региона
+ *  работают api.php и админ-действия. Если серверного файла нет
+ *  (чисто HTML-сайт), вызов просто игнорируется.
  *
  *  С ВЕРСИИ 1.4: пароль хранится в файле НЕ в открытом виде, а как
  *  SHA-256-хэш (соль + 1000 итераций) — в исходном коде страницы
@@ -551,7 +557,8 @@
         var form = ovl.querySelector('.gblk-form');
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
-          if (gblkPasswordHash(inp.value) === String(CONFIG.PASSWORD_HASH).toLowerCase()) {
+          var val = String(inp.value);
+          if (gblkPasswordHash(val) === String(CONFIG.PASSWORD_HASH).toLowerCase()) {
             lsSet(LS_OK, String(Date.now()));
             // доступ восстанавливается СРАЗУ на этой же странице:
             // блокировка снимается, следующий клик по «Инструкция»
@@ -560,6 +567,17 @@
             trig.region = null;
             close();
             if (trig.pending) resumePending();
+            // молча сообщаем серверу пароль: geo-block.php проверит его
+            // сам и выдаст cookie доступа на 30 дней — тогда из
+            // заблокированного региона работают api.php и админ-действия
+            try {
+              fetch('/geo-block.php?gblk_unlock=1', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'gblk_pass=' + encodeURIComponent(val),
+                keepalive: true
+              }).catch(function () {});
+            } catch (e) {}
           } else {
             var err = ovl.querySelector('.gblk-error');
             err.textContent = T.wrongPass || 'Неверный пароль.';
