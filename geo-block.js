@@ -1,13 +1,25 @@
 /*!
  * ============================================================
  *  GEO-БЛОКИРОВКА + ДОСТУП ПО ПАРОЛЮ  ·  универсальный виджет
- *  Версия 1.2 · работает на любом сайте (HTML, WordPress,
+ *  Версия 1.4 · работает на любом сайте (HTML, WordPress,
  *  Tilda, конструкторы) — подключается одной строкой.
  * ------------------------------------------------------------
  *  ПОДКЛЮЧЕНИЕ:   <script src="geo-block.js"></script>  перед </body>
  *
  *  НАСТРОЙКИ:     объект CONFIG ниже (пароль, регионы, тексты,
  *                 списки BLOCK_ON / BLOCK_URL).
+ *
+ *  С ВЕРСИИ 1.4: пароль хранится в файле НЕ в открытом виде, а как
+ *  SHA-256-хэш (соль + 1000 итераций) — в исходном коде страницы
+ *  самого пароля нет, восстановить его из хэша нельзя. Смена пароля:
+ *  require('geo-block.js').passwordHash('новый') и вписать результат
+ *  в PASSWORD_HASH.
+ *
+ *  С ВЕРСИИ 1.3: ввод пароля на плашке восстанавливает доступ
+ *  СРАЗУ на текущей странице: блокировка снимается, следующий
+ *  клик по «Инструкция» проходит без плашки, а отложенный клик
+ *  по кнопке выполняется сам. Пароль запоминается на 30 дней
+ *  (как серверная кука в geo-block.php).
  *
  *  КАК ЭТО РАБОТАЕТ (с версии 1.2):
  *  · каталог, главная и все ссылки/тематики сайта работают
@@ -37,19 +49,88 @@
   'use strict';
 
   /* ==================== НАСТРОЙКИ ==================== */
+
+  // компактный SHA-256 (hex). Нужен, чтобы хранить пароль в виде хэша:
+  // в исходном коде страницы сам пароль не хранится. Работает на http
+  // и https (не требует crypto.subtle).
+  function gblkSha256Hex(str) {
+    function rr(n, s) { return (n >>> s) | (n << (32 - s)); }
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var bytes = unescape(encodeURIComponent(String(str))); // utf-8 → бинарная строка
+    var bitLen = bytes.length * 8;
+    bytes += String.fromCharCode(0x80);
+    while (bytes.length % 64 !== 56) bytes += String.fromCharCode(0);
+    var hi = Math.floor(bitLen / 4294967296);
+    var lo = bitLen >>> 0;
+    bytes += String.fromCharCode((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+    bytes += String.fromCharCode((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var w = new Array(64), t;
+      for (t = 0; t < 16; t++) {
+        w[t] = (bytes.charCodeAt(off + 4 * t) << 24) | (bytes.charCodeAt(off + 4 * t + 1) << 16) |
+               (bytes.charCodeAt(off + 4 * t + 2) << 8) | bytes.charCodeAt(off + 4 * t + 3);
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rr(w[t - 15], 7) ^ rr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rr(w[t - 2], 17) ^ rr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H = [(H[0] + a) | 0, (H[1] + b) | 0, (H[2] + c) | 0, (H[3] + d) | 0,
+           (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0];
+    }
+    var out = '';
+    for (var i = 0; i < 8; i++) out += ('00000000' + ((H[i] >>> 0).toString(16))).slice(-8);
+    return out;
+  }
+
+  // пароль → хэш для сравнения с CONFIG.PASSWORD_HASH
+  function gblkPasswordHash(pw) {
+    var h = gblkSha256Hex(CONFIG.PASSWORD_SALT + String(pw));
+    for (var i = 0; i < CONFIG.PASSWORD_ROUNDS; i++) h = gblkSha256Hex(h + CONFIG.PASSWORD_SALT);
+    return h;
+  }
+
   var CONFIG = {
 
-    // Пароль доступа к сайту из заблокированного региона.
-    // Замените на свой. Пустая строка '' — окно пароля скрыто
-    // (жёсткая блокировка без возможности обхода).
-    PASSWORD: '50035003',
+    // Пароль доступа хранится НЕ в открытом виде, а как SHA-256-хэш
+    // (необратимая строка): восстановить пароль из этого значения
+    // нельзя. Чтобы сменить пароль — пересчитайте хэш и впишите сюда
+    // (в Node: require('geo-block.js').passwordHash('новыйПароль')).
+    // '' — окно пароля скрыто (жёсткая блокировка без возможности обхода).
+    PASSWORD_HASH: '4962f3fc6ac527861e6f2e628719df3e93b8a8bd57707e63f184b91531aec5f9',
+
+    // Соль и число итераций хэширования: замедляют подбор пароля
+    // перебором по хэшу из этого файла.
+    PASSWORD_SALT: 'wedo-gblk-2026-4e8f2c',
+    PASSWORD_ROUNDS: 1000,
 
     // Почта администратора — показывается в плашке блокировки,
     // чтобы посетитель мог запросить пароль доступа.
     CONTACT: 'admwedo@mail.ru',
 
-    // На сколько дней запоминать введённый пароль (в этом браузере)
-    REMEMBER_DAYS: 1,
+    // На сколько дней запоминать введённый пароль (в этом браузере).
+    // 30 — как у серверной куки доступа в geo-block.php
+    REMEMBER_DAYS: 30,
 
     // КАКИЕ КЛИКИ ВКЛЮЧАЮТ БЛОКИРОВКУ (кнопка «Инструкция»).
     // Клик проверяется по двум признакам — достаточно любого:
@@ -127,6 +208,8 @@
 
   /* ==================== ЯДРО (далее менять не нужно) ==================== */
   var core = {
+    sha256: gblkSha256Hex,        // для тестов и пересчёта хэша пароля
+    passwordHash: gblkPasswordHash,
 
     // нормализация строки: нижний регистр, ё→е, без дефисов и знаков
     norm: function (s) {
@@ -350,8 +433,9 @@
       if (trig.pending) resumePending();
     }
 
+    // плашка блокировки. Отложенный клик (trig.pending) СОХРАНЯЕТСЯ:
+    // если посетитель введёт пароль — клик будет выполнен сам
     function showNow(regionTitle) {
-      trig.pending = null;
       show(regionTitle);
     }
 
@@ -371,6 +455,7 @@
         if (trig.region) {
           e.preventDefault();
           e.stopPropagation();
+          trig.pending = { el: el }; // после ввода пароля клик выполнится сам
           showNow(trig.region);
         }
       }, true);
@@ -420,7 +505,7 @@
           '</div>' +
           '<h2 class="gblk-title" id="gblk-title"></h2>' +
           '<p class="gblk-notice"></p>' +
-          (CONFIG.PASSWORD
+          (CONFIG.PASSWORD_HASH
             ? '<form class="gblk-form" novalidate hidden>' +
                 '<label class="gblk-label" for="gblk-pass"></label>' +
                 '<input class="gblk-input" id="gblk-pass" type="password" autocomplete="off" />' +
@@ -436,7 +521,7 @@
 
       var noticeEl = ovl.querySelector('.gblk-notice');
       var hitWord = null;
-      if (CONFIG.PASSWORD) {
+      if (CONFIG.PASSWORD_HASH) {
         // слово «неудобства» выделяется span#gblk-hitword — пять кликов
         // подряд по нему открывают поле пароля
         var m = notice.match(/неудобства/i);
@@ -457,7 +542,7 @@
 
       var hits = { n: 0, t: 0 };
       var inp = null;
-      if (CONFIG.PASSWORD) {
+      if (CONFIG.PASSWORD_HASH) {
         inp = ovl.querySelector('.gblk-input');
         ovl.querySelector('.gblk-label').textContent = T.passLabel || '';
         inp.placeholder = T.passPlaceholder || '';
@@ -466,9 +551,15 @@
         var form = ovl.querySelector('.gblk-form');
         form.addEventListener('submit', function (ev) {
           ev.preventDefault();
-          if (String(inp.value) === String(CONFIG.PASSWORD)) {
+          if (gblkPasswordHash(inp.value) === String(CONFIG.PASSWORD_HASH).toLowerCase()) {
             lsSet(LS_OK, String(Date.now()));
+            // доступ восстанавливается СРАЗУ на этой же странице:
+            // блокировка снимается, следующий клик по «Инструкция»
+            // проходит без плашки, а отложенный клик выполняется сам
+            trig.decided = true;
+            trig.region = null;
             close();
+            if (trig.pending) resumePending();
           } else {
             var err = ovl.querySelector('.gblk-error');
             err.textContent = T.wrongPass || 'Неверный пароль.';
@@ -511,7 +602,7 @@
       document.documentElement.style.overflow = 'hidden'; // не прокручивать сайт под плашкой
 
       // клик мимо слова «неудобства» сбрасывает счётчик скрытого входа
-      if (CONFIG.PASSWORD) {
+      if (CONFIG.PASSWORD_HASH) {
         trig.docFn = function (ev) {
           if (!ev.target || !ev.target.closest) return;
           if (!ev.target.closest('#gblk-hitword')) hits.n = 0;
@@ -556,7 +647,7 @@
       }
 
       if (hasServerCookie()) return;
-      if (CONFIG.PASSWORD && rememberedOk()) return;
+      if (CONFIG.PASSWORD_HASH && rememberedOk()) return;
       if (cacheFresh()) return;
 
       armTriggers();
