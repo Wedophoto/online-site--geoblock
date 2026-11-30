@@ -329,6 +329,7 @@ usort($cards, function ($a, $b) {
           <a href="<?php echo e($post['slug']); ?>.html" class="post-card">
 
             <?php if (!empty($post['image_url'])): ?>
+              <?php $post['image_url'] = preg_replace('#^\\.\\./uploads/#', 'images/', $post['image_url']); ?>
               <img src="<?php echo e($post['image_url']); ?>" alt="<?php echo e($post['title']); ?>" class="post-image">
             <?php else: ?>
               <div class="post-image"></div>
