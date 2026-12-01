@@ -738,3 +738,10 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   .instr-views { font-size: 0.58rem; padding: 2px 6px; gap: 3px; }
   .instr-views svg { width: 10px; height: 10px; }
 }
+
+/* mobile comment badge: smaller icon + visible popup (no clipping) */
+.model-card:has(.comment-badge:hover,.comment-badge:active,.comment-badge:focus,.comment-badge:focus-within){overflow:visible;z-index:7}
+@media (pointer:coarse),(max-width:768px){.model-card .comment-badge{width:27px;height:27px;border-radius:9px}.model-card .comment-badge svg{width:58%;height:58%}.model-card .photo-foot{bottom:6px;left:8px;right:8px;gap:8px}.model-card .comment-pop{max-width:min(240px,86vw);bottom:calc(100% + 9px)}}
+
+/* tap/keyboard trigger for comment popup */
+.model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop,.model-card .comment-badge:active .comment-pop,.model-card .comment-badge:focus .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}

@@ -10,6 +10,41 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/ads.css">
+<style>
+#popZone[hidden]{display:none}
+.cats-grid #popZone{display:flex;flex-direction:column;gap:10px;grid-column:1/-1;margin:0 0 18px}
+.wedo-trigger{cursor:auto;text-decoration:none;padding:0;border-radius:0}
+.pop-card-head{display:flex;align-items:center;gap:10px;grid-column:1/-1}
+.cat-card.pop-card{position:relative;border:2px solid transparent;color:#fff;animation:popPulse 2.4s ease-in-out infinite;box-shadow:0 10px 26px rgba(0,0,0,.35);background:linear-gradient(135deg,#6d28d9,#db2777,#ea580c)}
+.cat-card.pop-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cat-card.pop-card::before{content:"\2605";position:absolute;top:-11px;right:-9px;font-size:15px;color:#fef08a;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+@keyframes popPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 13px rgba(251,191,36,.23)}}
+.pop-card .cat-name{font-weight:700;letter-spacing:.2px}
+.pop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%;grid-column:1/-1}
+.pop-item{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface,rgba(255,255,255,.05));border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;padding:8px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.pop-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28)}
+.pop-item img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef1f7;border-radius:9px}
+.pop-item .pop-t{font-size:12.5px;line-height:1.3;color:#e9edf8}
+.pop-item .pop-d{font-size:10.5px;color:#98a4bd}
+.pop-badge-run{position:absolute;top:8px;right:8px;font-size:11px;color:#fbbf24;font-weight:700;letter-spacing:.5px;background:rgba(20,30,52,.6);border-radius:8px;padding:1px 6px}
+@media (max-width:520px){.pop-grid{grid-template-columns:repeat(2,1fr);gap:9px}}
+.pop-grid .model-card{display:flex;flex-direction:column;min-height:0}
+.model-card .model-photo{position:relative}
+.model-card .photo-foot{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:12px;z-index:3}
+.model-card .video-chip{position:absolute;left:10px;bottom:8px;z-index:3;flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2b3252 0%,#1c2138 52%,#151a2b 100%);border:1px solid rgba(226,234,248,.30);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(4,8,17,.34),inset 0 1px 0 rgba(255,255,255,.14);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+.model-card .video-chip svg{width:60%;height:60%;display:block}
+.model-card .video-chip:hover{transform:translateY(-2px)}
+.model-card .video-chip:active{transform:translateY(0) scale(.95)}
+.model-card .comment-badge{flex:0 0 auto;margin-left:auto;position:relative;width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,#ff7668,#ea3b2f);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:help;transition:transform .15s ease,box-shadow .15s ease;outline:none}
+.model-card .comment-badge svg{width:44%;height:44%;display:block}
+.model-card .comment-badge:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.45)}
+.model-card .comment-pop{position:absolute;bottom:calc(100% + 12px);right:-2px;z-index:6;box-sizing:border-box;width:max-content;max-width:min(240px,70vw);background:#fafafb;color:#2a2f38;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:left;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;pointer-events:none}
+.model-card .comment-pop::after{content:'';position:absolute;right:19px;top:calc(100% - 5px);width:10px;height:10px;background:#fafafb;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);transform:rotate(45deg);border-radius:0 0 2px 0}
+.model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop,.model-card .comment-badge:active .comment-pop,.model-card .comment-badge:focus .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
+.model-card:has(.comment-badge:hover,.comment-badge:active,.comment-badge:focus,.comment-badge:focus-within){overflow:visible;z-index:7}
+@media (pointer:coarse),(max-width:768px){.model-card .comment-badge{width:27px;height:27px;border-radius:9px}.model-card .comment-badge svg{width:58%;height:58%}.model-card .photo-foot{bottom:6px;left:8px;right:8px;gap:8px}.model-card .comment-pop{max-width:min(240px,86vw);bottom:calc(100% + 9px)}}
+@media (max-width:520px){.model-card .comment-badge{width:27px;height:27px;border-radius:9px}.model-card .video-chip{width:28px;height:28px;border-radius:9px;left:auto;right:8px;top:8px;bottom:auto}.model-card .video-chip svg{width:60%;height:60%}}
+</style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#070b14">
   <!-- Yandex.Metrika counter -->
@@ -42,7 +77,7 @@
       <a class="ql ql-shorts" style="--g1:#ff4d6d;--g2:#c026d3" href="https://rutube.ru/channel/73799279/shorts/" target="_blank" rel="noopener">
         <span class="ql-ico">🎬</span><span class="ql-text">Shorts</span>
       </a>
-      <a class="ql ql-blog" style="--g1:#38bdf8;--g2:#2563eb" href="blog/index.html" target="_blank" rel="noopener">
+      <a class="ql ql-blog" style="--g1:#38bdf8;--g2:#2563eb" href="blog/" target="_blank" rel="noopener">
         <span class="ql-ico">📝</span><span class="ql-text">Блог</span>
       </a>
       <a class="ql ql-music" style="--g1:#a78bfa;--g2:#6366f1" href="music.htm" title="Открыть плеер «Робомузыка»">
@@ -209,7 +244,7 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-brick"><img class="brand-img" src="images/logo-red.png" alt="Каталог WEDO"></div>
-      <p class="footer-text">Каталог WEDO — библиотека инструкций LEGO WeDo 2.0. Все материалы предназначены
+      <p class="footer-text"><span id="wedoTrigger">Каталог WEDO</span> — библиотека инструкций LEGO WeDo 2.0. Все материалы предназначены
         для ознакомительных целей.</p>
       <p class="contact-email">✉&nbsp; Контакт: <a href="mailto:admwedo@mail.ru">admwedo@mail.ru</a></p>
       <div class="footer-links">
@@ -247,9 +282,227 @@
 
   <script src="js/media.js?v=20261128-2"></script>
   <script src="js/search-data.js"></script>
+<div id="popZone" hidden></div>
+<script>
+(function(){
+  'use strict';
+  var catsGrid=document.querySelector('.cats-grid');
+  var zone=document.getElementById('popZone');
+  var trigger=document.getElementById('wedoTrigger');
+  if(!catsGrid||!zone) return;
+  if(zone.parentNode!==catsGrid) catsGrid.insertBefore(zone, catsGrid.firstChild);
+  var taps=0, rendered=false, countsMap=null, countsReady=false;
+  var teamDocs={}, entrySlugs={}, slugsBuild=false;
+  var allTeamsWarmed=false;
+  var waitForTeams=null;
+
+  function nameOf(e){ return (e&&e.n) ? String(e.n) : ''; }
+
+  function slugOf(e){
+    var map=window.WEDO_SLUG_MAP||{};
+    var u=String(e&&e.u||''), s=(e&&e.s) ? String(e.s) : '';
+    var key=u.replace(/^teams\//,'');
+    var slug=map[key]||map[u]||s||'';
+    if(!slug&&u){
+      var mu=/#(m[\w\d]+)$/.exec(u);
+      if(!mu){ var ni=/\/(\d+)\.\w+$/.exec(String(e.i||'')); if(ni) mu=['','m'+ni[1]]; }
+      if(mu&&mu[1]) slug=map[key.split('#')[0]+'#'+mu[1]]||s||'';
+    }
+    return slug||'';
+  }
+
+  function anchorIdOf(e){ var m=/#(m[\w\d]+)/.exec(String(e.u||'')); return m?m[1]:''; }
+
+  function teamOf(e){ var m=/teams\/([^#]+)\.htm/.exec(String(e.u||'')); if(!m) m=/([^#\/]+)\.htm/.exec(String(e.u||'')); return m?m[1]:''; }
+
+  function scoreOf(e, map){
+    if(!e||!map) return 0;
+    var id=anchorIdOf(e), team=teamOf(e), slug=(id!==''&&Object.prototype.hasOwnProperty.call(entrySlugs,id))?entrySlugs[id]:'';
+    if(slug!==''&&Object.prototype.hasOwnProperty.call(map,slug)){ var n1=parseInt(map[slug],10); if(!isNaN(n1)) return n1; }
+    if(id!==''&&Object.prototype.hasOwnProperty.call(map,id)){ var n2=parseInt(map[id],10); if(!isNaN(n2)) return n2; }
+    var sl=slugOf(e);
+    if(sl!==''&&Object.prototype.hasOwnProperty.call(map,sl)){ var n4=parseInt(map[sl],10); if(!isNaN(n4)) return n4; }
+    var u=e.u||'', k=u.split('/').pop().replace(/\.[^.]+$/,'').replace(/#.*$/,'');
+    if(k!==''&&Object.prototype.hasOwnProperty.call(map,k)){ var n3=parseInt(map[k],10); if(!isNaN(n3)) return n3; }
+    return 0;
+  }
+
+  function loadCountsAsync(){
+    return new Promise(function(resolve){
+      var empty={};
+      var finished=false;
+      var finish=function(m){ if(finished) return; finished=true; resolve(m||empty); };
+      try{
+        fetch('data/views.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+          .then(function(j){ var m=(j&&j.views)||j||{}; if(m&&Object.keys(m).length>0){ countsMap=m; countsReady=true; } finish(m); })
+          .catch(function(){ finish(empty); });
+      }catch(e){ finish(empty); }
+      setTimeout(function(){ finish(empty); },4000);
+    });
+  }
+
+  function fixCardPaths(html){ return String(html).replace(/\.\.\/instructions\//g, '/instructions/'); }
+
+  function extractCardArticle(html, id){
+    var token='id="'+id+'"', p=String(html).indexOf(token);
+    if(p<0){ p=String(html).indexOf("id='"+id+"'"); }
+    if(p<0) return '';
+    var open=String(html).lastIndexOf('<article', p);
+    if(open<0) open=String(html).indexOf('<article', p);
+    var close=String(html).indexOf('</article>', open>=0?open:p);
+    if(open<0||close<0) return '';
+    return String(html).substring(open, close+9);
+  }
+
+  function slugFromArticle(art){ var m=/slug=([^&#]+)/.exec(String(art)); return m?decodeURIComponent(m[1]):''; }
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+  function warmTeam(team){
+    if(Object.prototype.hasOwnProperty.call(teamDocs,team)) return Promise.resolve();
+    var tries=0;
+    function loadOnce(){ tries++; return fetch('teams/'+team+'.htm',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); }).then(function(t){ teamDocs[team]=t; }); }
+    return loadOnce().catch(function(){ return new Promise(function(resolve){ setTimeout(resolve,300); }).then(function(){ if(tries<3) return loadOnce(); throw new Error('giveup'); }); }).catch(function(){ teamDocs[team]=''; });
+  }
+
+  function warmAllTeams(){
+    if(allTeamsWarmed) return Promise.resolve();
+    allTeamsWarmed=true;
+    var names=[], seen={}, idx=window.WEDO_INDEX||[];
+    idx.forEach(function(e){ var t=teamOf(e); if(t&&!seen[t]){ seen[t]=true; names.push(t); } });
+    return Promise.allSettled(names.map(warmTeam));
+  }
+
+  function buildSlugMap(){
+    if(slugsBuild) return;
+    slugsBuild=true;
+    var map=window.WEDO_SLUG_MAP||{};
+    var idx=window.WEDO_INDEX||[];
+    idx.forEach(function(e){ var id=anchorIdOf(e), key=String(e.u||'').replace(/^teams\//,''); if(id&&map[key]&&!Object.prototype.hasOwnProperty.call(entrySlugs,id)) entrySlugs[id]=map[key]; });
+    idx.forEach(function(e){ var id=anchorIdOf(e), t=teamOf(e); if(!id||!t||!teamDocs[t]) return; var art=extractCardArticle(teamDocs[t], id); if(!art) return; var s=slugFromArticle(art); if(s) entrySlugs[id]=s; });
+  }
+
+  function headCard(){
+    var a=document.createElement('a');
+    a.className='cat-card pop-card';
+    a.href='#popZone';
+    a.style.cssText='--g1:#fbbf24;--g2:#f97316';
+    a.setAttribute('aria-label','Рубрика «Топ-20 инструкций»');
+    a.innerHTML='<span class="cat-arrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="cat-icon">🏆</div><div class="cat-name">Топ-20 инструкций</div>';
+    return a;
+  }
+
+  function fallbackCard(e){
+    var a=document.createElement('article');
+    a.className='model-card';
+    a.setAttribute('style','--g1:#fbbf24;--g2:#f97316');
+    var name=nameOf(e), letter=(String(name).charAt(0)||'·');
+    var img=String(e.i||'');
+    var webp=/\.webp$/i.test(img)? img : img.replace(/\.jpg$/i,'.webp');
+    var jpg=/\.jpg$/i.test(img)? img : img.replace(/\.webp$/i,'.jpg');
+    var imgTag=img
+      ? '<img loading="lazy" alt="'+esc(name)+'" src="/'+webp.replace(/^\//,'')+'" data-fb="/'+jpg.replace(/^\//,'')+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}">'
+      : '';
+    var pdfSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>';
+    var d=String(e.d||'Начальный'), map={'Начальный':'d1','Средний':'d2','Сложный':'d3'};
+    var segs=['Начальный','Средний','Сложный'].map(function(level){
+      var on=(level===d && map[d])? ' on '+map[d] : '';
+      return '<div class="diff-seg'+on+'" data-level="'+esc(level)+'">'+esc(level)+'</div>';
+    }).join('');
+    var slug=slugOf(e), pdfHref=slug ? 'instructions/open.html?slug='+encodeURIComponent(slug) : esc(e.u);
+    var escText=function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+    a.innerHTML='<div class="model-photo"><span class="ph-letter">'+letter+'</span>'+imgTag+'</div><div class="model-body"><h3 class="model-title" title="'+esc(name)+'">'+escText(name)+'</h3><div class="diff" role="img" aria-label="Сложность: '+esc(d)+'">'+segs+'</div><a href="'+pdfHref+'" target="_blank" rel="noopener" class="btn-pdf">'+pdfSvg+' Инструкция</a></div>';
+    return a;
+  }
+
+  function makeCard(e){
+    var id=anchorIdOf(e), t=teamOf(e);
+    if(t&&teamDocs[t]){
+      var art=extractCardArticle(teamDocs[t], id);
+      if(art){
+        var wrap=document.createElement('div');
+        wrap.innerHTML=fixCardPaths(art);
+        var el=wrap.firstElementChild;
+        if(el&&el.classList&&el.classList.contains('model-card')) return el;
+        return wrap.firstElementChild || fallbackCard(e);
+      }
+    }
+    return fallbackCard(e);
+  }
+
+  function renderNow(list){
+    rendered=true;
+    zone.innerHTML='';
+    zone.appendChild(headCard());
+    var grid=document.createElement('div');
+    grid.className='pop-grid';
+    list.forEach(function(e){ grid.appendChild(makeCard(e)); });
+    zone.appendChild(grid);
+    zone.hidden=false;
+    if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll();
+  }
+
+  function ranked(map){
+    var idx=window.WEDO_INDEX||[];
+    if(!idx.length) return [];
+    var cands=idx.filter(function(e){ var u=e.u||''; return u.indexOf('teams/')===0 || /\.htm/.test(u); });
+    var bestBySlug={};
+    cands.forEach(function(e){
+      var k=slugOf(e)||anchorIdOf(e)||(e.u||'').split('#')[0];
+      var prev=bestBySlug[k];
+      if(!prev){ bestBySlug[k]=e; return; }
+      var eRub=String(e.c||''), pRub=String(prev.c||'');
+      var eKey=eRub+'\u0000'+String(e.u||''), pKey=pRub+'\u0000'+String(prev.u||'');
+      if(eKey.localeCompare(pKey,'ru')<0) bestBySlug[k]=e;
+    });
+    var list=Object.keys(bestBySlug).map(function(k){ return bestBySlug[k]; });
+    return list.slice().sort(function(a,b){
+      var d=scoreOf(b,map)-scoreOf(a,map);
+      if(d!==0) return d;
+      return nameOf(a).localeCompare(nameOf(b),'ru');
+    }).slice(0,20);
+  }
+
+  function renderCards(list){
+    renderNow(list.slice(0,20));
+  }
+
+  function loadCounts(){
+    loadCountsAsync().then(function(m){ countsMap=m||{}; if(Object.keys(countsMap).length>0) countsReady=true; warmAllTeams().then(buildSlugMap); renderCards(ranked(countsMap)); });
+  }
+
+  function openPopular(){
+    if(rendered){
+      zone.scrollIntoView({behavior:'smooth',block:'start'});
+      if(!countsReady){ loadCounts(); }
+      if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll();
+      if(window.InstrViews&&typeof InstrViews.sync==='function') InstrViews.sync();
+      return;
+    }
+    rendered=true;
+    warmAllTeams().then(function(){ buildSlugMap(); return loadCountsAsync(); }).then(function(m){ countsMap=m||{}; if(Object.keys(countsMap).length>0) countsReady=true; renderCards(ranked(countsMap)); if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll(); if(window.InstrViews&&typeof InstrViews.sync==='function') InstrViews.sync(); }).catch(function(){ countsMap={}; renderCards(ranked(countsMap)); });
+    setTimeout(function(){ if(!zone.hidden){ zone.scrollIntoView({behavior:'smooth',block:'start'}); } },520);
+  }
+
+  if(trigger){
+    trigger.addEventListener('click',function(ev){
+      ev.preventDefault();
+      taps++;
+      if(taps>=5){ openPopular(); }
+    });
+    trigger.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'||ev.key===' '||ev.code==='Space'){ ev.preventDefault(); taps++; if(taps>=5) openPopular(); }
+    });
+  }
+
+  warmAllTeams();
+})();
+</script>
   <script src="js/instr-map.js"></script>
   <script src="js/instr-views.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/drive-map.js"></script>
+  <script src="js/cards-live.js"></script>
   <script src="js/app-modal.js"></script>
   <script src="js/watermark.js"></script>
   <script src="js/ads.js"></script>

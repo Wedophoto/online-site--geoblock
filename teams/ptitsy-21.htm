@@ -18,7 +18,7 @@
     })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=108280737', 'ym');
     ym(108280737, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
   </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/108280737" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108280737" style="position:absolute; left:-9999px;" alt='' /></div></noscript>
   <!-- /Yandex.Metrika counter -->
   <style>
   /* === Кнопка видео + комментарий: оверлей внизу каждого фото === */
@@ -34,7 +34,9 @@
   .model-card .comment-badge:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.45)}
   .model-card .comment-pop{position:absolute;bottom:calc(100% + 12px);right:-2px;z-index:6;box-sizing:border-box;width:max-content;max-width:min(240px,70vw);background:#fafafb;color:#2a2f38;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:left;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;pointer-events:none}
   .model-card .comment-pop::after{content:'';position:absolute;right:19px;top:calc(100% - 5px);width:10px;height:10px;background:#fafafb;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);transform:rotate(45deg);border-radius:0 0 2px 0}
-  .model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
+  .model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop,.model-card .comment-badge:active .comment-pop,.model-card .comment-badge:focus .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
+  .model-card:has(.comment-badge:hover,.comment-badge:active,.comment-badge:focus,.comment-badge:focus-within){overflow:visible;z-index:7}
+  @media (pointer:coarse),(max-width:768px){.model-card .comment-badge{width:27px;height:27px;border-radius:9px}.model-card .comment-badge svg{width:58%;height:58%}.model-card .photo-foot{bottom:6px;left:8px;right:8px;gap:8px}.model-card .comment-pop{max-width:min(240px,86vw);bottom:calc(100% + 9px)}}
   /* иконка видео: смартфоны (28px) и планшеты — в правом верхнем углу фото */
   @media (pointer: coarse), (max-width:520px){
     .model-card .video-chip{width:28px;height:28px;border-radius:9px;left:auto;right:8px;top:8px;bottom:auto}
@@ -44,7 +46,7 @@
     .model-card .video-chip{width:44px;height:44px;border-radius:13px;left:auto;right:10px;top:10px;bottom:auto}
   }
   @media (max-width:520px){
-    .model-card .comment-badge{width:40px;height:40px;border-radius:12px}
+    .model-card .comment-badge{width:27px;height:27px;border-radius:9px} .model-card .comment-badge svg{width:58%;height:58%}
     .model-card .comment-pop{font-size:11.5px;padding:5px 11px;max-width:76vw}
   }
   /* === /Кнопка видео + комментарий === */
@@ -55,7 +57,7 @@
   <header class="topbar">
     <div class="topbar-in">
       <a class="back-link" href="../index.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg> На главную</a>
-      <a class="brand" href="../index.html" title="На главную страницу"><img class="brand-img" src="../images/logo-red.png" alt="Каталог WEDO"><span>Каталог&nbsp;WEDO</span></a>
+      <a class="brand" href="../index.html" title='На главную страницу'><img class="brand-img" src="../images/logo-red.png" alt='Каталог WEDO'><span>Каталог&nbsp;WEDO</span></a>
       <span class="badge-off">онлайн</span>
       <span class="topbar-cat"><span class="cat-emoji">🦜</span><span>Птицы</span></span>
     </div>
@@ -67,162 +69,162 @@
 
     <section class="models-grid">
       <article class="model-card" id="m583" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">Д</span><img src="../instructions/images/583.webp" alt="Дятел" loading="lazy" data-fb="../instructions/images/583.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/d91ccc77109868f8dbe0f26e2466ae58/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">Д</span><img src="../instructions/images/583.webp" alt='Дятел' loading="lazy" data-fb="../instructions/images/583.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/d91ccc77109868f8dbe0f26e2466ae58/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Дятел">Дятел</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Дятел'>Дятел</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=dyatel-583" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m132" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">К</span><img src="../instructions/images/132.webp" alt="Какаду" loading="lazy" data-fb="../instructions/images/132.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/0b776c7d11f163a3d8f57504263e09d4/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">К</span><img src="../instructions/images/132.webp" alt='Какаду' loading="lazy" data-fb="../instructions/images/132.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/0b776c7d11f163a3d8f57504263e09d4/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Какаду">Какаду</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Какаду'>Какаду</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=kakadu-132" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m161" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/161.webp" alt="Пеликан" loading="lazy" data-fb="../instructions/images/161.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/0b776c7d11f163a3d8f57504263e09d4/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/161.webp" alt='Пеликан' loading="lazy" data-fb="../instructions/images/161.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/0b776c7d11f163a3d8f57504263e09d4/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Пеликан">Пеликан</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Пеликан'>Пеликан</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=pelikan-161" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m483" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/483.webp" alt="Пингвин" loading="lazy" data-fb="../instructions/images/483.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/65710566398b54a8ee917ff5f7029684/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/483.webp" alt='Пингвин' loading="lazy" data-fb="../instructions/images/483.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/65710566398b54a8ee917ff5f7029684/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Пингвин">Пингвин</h3>
-          <div class="diff" role="img" aria-label="Сложность: Сложный"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg on d3" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Пингвин'>Пингвин</h3>
+          <div class="diff" role="img" aria-label='Сложность: Сложный'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg on d3" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=pingvin-483" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m115" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/115.webp" alt="Поворачивающая утка" loading="lazy" data-fb="../instructions/images/115.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/9d0609df31bd6bdd84e775f90db003aa/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/115.webp" alt='Поворачивающая утка' loading="lazy" data-fb="../instructions/images/115.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/9d0609df31bd6bdd84e775f90db003aa/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Поворачивающая утка">Поворачивающая утка</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Поворачивающая утка'>Поворачивающая утка</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=povorachivauschayasya-utka-115" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m431" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/431.webp" alt="Птенец в яйце" loading="lazy" data-fb="../instructions/images/431.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/731110bf8b657e4bfe26d8592a27049b/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/431.webp" alt='Птенец в яйце' loading="lazy" data-fb="../instructions/images/431.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/731110bf8b657e4bfe26d8592a27049b/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Птенец в яйце">Птенец в яйце</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Птенец в яйце'>Птенец в яйце</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=ptenets-v-yaitse-431" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m164" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/164.webp" alt="Птенцы" loading="lazy" data-fb="../instructions/images/164.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/032c35649daca1aef7882db0063a02a0/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/164.webp" alt='Птенцы' loading="lazy" data-fb="../instructions/images/164.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/032c35649daca1aef7882db0063a02a0/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Птенцы">Птенцы</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Птенцы'>Птенцы</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=ptentsy-164" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m144" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/144.webp" alt="Птица" loading="lazy" data-fb="../instructions/images/144.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/75daa297479ff8304c49d2e8d76e3d22/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/144.webp" alt='Птица' loading="lazy" data-fb="../instructions/images/144.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/75daa297479ff8304c49d2e8d76e3d22/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a></div>
         <div class="model-body">
-          <h3 class="model-title" title="Птица">Птица</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Птица'>Птица</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=ptitsa-144" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m165" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/165.webp" alt="Птица машет крыльями" loading="lazy" data-fb="../instructions/images/165.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/4788e3d5fdabda31f7cf4fb315c6e006/" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a><div class="photo-foot"><div class="comment-badge" tabindex="0" role="button" aria-label="Комментарий"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10.7" y="3.4" width="2.6" height="11.4" rx="1.3"/><circle cx="12" cy="18.7" r="1.9"/></svg><div class="comment-pop">требуется доработка после сборки и первого запуска</div></div></div></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/165.webp" alt='Птица машет крыльями' loading="lazy" data-fb="../instructions/images/165.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"><a class="video-chip" href="https://rutube.ru/shorts/4788e3d5fdabda31f7cf4fb315c6e006/" target="_blank" rel="noopener" title='Смотреть видео' aria-label='Смотреть видео'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a><div class="photo-foot"><div class="comment-badge" tabindex="0" role="button" aria-label='Комментарий'><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10.7" y="3.4" width="2.6" height="11.4" rx="1.3"/><circle cx="12" cy="18.7" r="1.9"/></svg><div class="comment-pop">требуется доработка после сборки и первого запуска</div></div></div></div>
         <div class="model-body">
-          <h3 class="model-title" title="Птица машет крыльями">Птица машет крыльями</h3>
-          <div class="diff" role="img" aria-label="Сложность: Средний"><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Птица машет крыльями'>Птица машет крыльями</h3>
+          <div class="diff" role="img" aria-label='Сложность: Средний'><div class="diff-seg" data-level="Начальный">Начальный</div><div class="diff-seg on d2" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=ptitsa-mashet-krylyami-165" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m167" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/167.webp" alt="Птицы" loading="lazy" data-fb="../instructions/images/167.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">П</span><img src="../instructions/images/167.webp" alt='Птицы' loading="lazy" data-fb="../instructions/images/167.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Птицы">Птицы</h3>
+          <h3 class="model-title" title='Птицы'>Птицы</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=ptitsy-167" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m177" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/177.webp" alt="Сова" loading="lazy" data-fb="../instructions/images/177.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/177.webp" alt='Сова' loading="lazy" data-fb="../instructions/images/177.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Сова">Сова</h3>
+          <h3 class="model-title" title='Сова'>Сова</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=sova-177" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m514" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/514.webp" alt="Сова" loading="lazy" data-fb="../instructions/images/514.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/514.webp" alt='Сова' loading="lazy" data-fb="../instructions/images/514.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Сова">Сова</h3>
-          <div class="diff" role="img" aria-label="Сложность: Начальный"><div class="diff-seg on d1" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
+          <h3 class="model-title" title='Сова'>Сова</h3>
+          <div class="diff" role="img" aria-label='Сложность: Начальный'><div class="diff-seg on d1" data-level="Начальный">Начальный</div><div class="diff-seg" data-level="Средний">Средний</div><div class="diff-seg" data-level="Сложный">Сложный</div></div>
           
           <a href="../instructions/open.html?slug=sova-514" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m487" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/487.webp" alt="Страус" loading="lazy" data-fb="../instructions/images/487.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">С</span><img src="../instructions/images/487.webp" alt='Страус' loading="lazy" data-fb="../instructions/images/487.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Страус">Страус</h3>
+          <h3 class="model-title" title='Страус'>Страус</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=straus-487" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m179" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">Т</span><img src="../instructions/images/179.webp" alt="Танцующие птицы" loading="lazy" data-fb="../instructions/images/179.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">Т</span><img src="../instructions/images/179.webp" alt='Танцующие птицы' loading="lazy" data-fb="../instructions/images/179.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Танцующие птицы">Танцующие птицы</h3>
+          <h3 class="model-title" title='Танцующие птицы'>Танцующие птицы</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=tantsuuschie-ptitsy-179" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m515" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">Т</span><img src="../instructions/images/515.webp" alt="Тукан" loading="lazy" data-fb="../instructions/images/515.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">Т</span><img src="../instructions/images/515.webp" alt='Тукан' loading="lazy" data-fb="../instructions/images/515.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Тукан">Тукан</h3>
+          <h3 class="model-title" title='Тукан'>Тукан</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=tukan-515" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m185" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">У</span><img src="../instructions/images/185.webp" alt="Утка" loading="lazy" data-fb="../instructions/images/185.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">У</span><img src="../instructions/images/185.webp" alt='Утка' loading="lazy" data-fb="../instructions/images/185.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Утка">Утка</h3>
+          <h3 class="model-title" title='Утка'>Утка</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=utka-185" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m186" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">У</span><img src="../instructions/images/186.webp" alt="Утка" loading="lazy" data-fb="../instructions/images/186.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">У</span><img src="../instructions/images/186.webp" alt='Утка' loading="lazy" data-fb="../instructions/images/186.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Утка">Утка</h3>
+          <h3 class="model-title" title='Утка'>Утка</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=utka-186" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
         </div>
       </article>
       <article class="model-card" id="m516" style="--g1:#67e8f9;--g2:#3b82f6">
-        <div class="model-photo"><span class="ph-letter">У</span><img src="../instructions/images/516.webp" alt="Утка" loading="lazy" data-fb="../instructions/images/516.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
+        <div class="model-photo"><span class="ph-letter">У</span><img src="../instructions/images/516.webp" alt='Утка' loading="lazy" data-fb="../instructions/images/516.jpg" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}"></div>
         <div class="model-body">
-          <h3 class="model-title" title="Утка">Утка</h3>
+          <h3 class="model-title" title='Утка'>Утка</h3>
           <div class="diff-none">уровень не указан</div>
           
           <a href="../instructions/open.html?slug=utka-516" target="_blank" class="btn-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Инструкция</a>
@@ -234,7 +236,7 @@
   
   <footer class="footer">
     <div class="wrap">
-      <div class="footer-brick"><img class="brand-img" src="../images/logo-red.png" alt="Каталог WEDO"></div>
+      <div class="footer-brick"><img class="brand-img" src="../images/logo-red.png" alt='Каталог WEDO'></div>
       <p class="footer-text">Каталог WEDO — библиотека инструкций LEGO WeDo 2.0. Все материалы предназначены
         для ознакомительных целей.</p>
       <p class="contact-email">✉&nbsp; Контакт: <a href="mailto:admwedo@mail.ru">admwedo@mail.ru</a></p>

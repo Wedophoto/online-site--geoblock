@@ -195,7 +195,8 @@
     },
     updateBadges: updateBadges,
     sync: sync,
-    merge: mergeViews
+    merge: mergeViews,
+    refreshAll: refreshAll
   };
 
   /* ---------- запуск ---------- */

@@ -153,3 +153,3235 @@ Action: getViews
 Action: getViews
 --- 16:02:41 ---
 Action: getViews
+--- 23:58:50 ---
+Action: getViews
+--- 23:59:11 ---
+Action: getViews
+--- 23:59:36 ---
+Action: getViews
+--- 23:59:38 ---
+Action: getViews
+--- 23:59:41 ---
+Action: view
+--- 00:08:49 ---
+Action: getViews
+--- 00:41:03 ---
+Action: getViews
+--- 00:41:40 ---
+Action: getViews
+--- 00:41:42 ---
+Action: view
+--- 00:42:16 ---
+Action: view
+--- 00:42:25 ---
+Action: getViews
+--- 00:42:37 ---
+Action: getViews
+--- 00:42:39 ---
+Action: view
+--- 00:42:44 ---
+Action: getViews
+--- 00:42:48 ---
+Action: getViews
+--- 00:43:54 ---
+Action: getViews
+--- 00:55:24 ---
+Action: getViews
+--- 01:10:36 ---
+Action: getViews
+--- 01:11:16 ---
+Action: getViews
+--- 01:11:59 ---
+Action: view
+--- 01:13:07 ---
+Action: getViews
+--- 01:13:40 ---
+Action: getViews
+--- 01:14:11 ---
+Action: view
+--- 01:14:45 ---
+Action: getViews
+--- 01:15:49 ---
+Action: getViews
+--- 01:16:03 ---
+Action: getViews
+--- 01:17:08 ---
+Action: getViews
+--- 04:01:17 ---
+Action: getViews
+--- 04:04:31 ---
+Action: getViews
+--- 04:07:11 ---
+Action: getViews
+--- 04:07:42 ---
+Action: getViews
+--- 05:00:22 ---
+Action: view
+--- 05:00:22 ---
+Action: view
+--- 06:29:28 ---
+Action: getViews
+--- 06:29:30 ---
+Action: getViews
+--- 06:34:25 ---
+Action: getViews
+--- 06:35:12 ---
+Action: view
+--- 06:36:04 ---
+Action: getViews
+--- 06:36:26 ---
+Action: getViews
+--- 06:38:24 ---
+Action: getViews
+--- 06:39:35 ---
+Action: getViews
+--- 06:48:38 ---
+Action: getViews
+--- 06:49:05 ---
+Action: view
+--- 06:49:54 ---
+Action: getViews
+--- 07:01:07 ---
+Action: getViews
+--- 07:01:17 ---
+Action: view
+--- 07:01:33 ---
+Action: getViews
+--- 07:01:52 ---
+Action: view
+--- 07:02:00 ---
+Action: getViews
+--- 07:02:17 ---
+Action: getViews
+--- 07:02:27 ---
+Action: getViews
+--- 07:02:35 ---
+Action: view
+--- 07:02:47 ---
+Action: getViews
+--- 07:03:04 ---
+Action: view
+--- 07:03:43 ---
+Action: getViews
+--- 07:03:52 ---
+Action: view
+--- 07:04:00 ---
+Action: getViews
+--- 07:04:12 ---
+Action: getViews
+--- 07:09:09 ---
+Action: getViews
+--- 07:09:24 ---
+Action: getViews
+--- 07:09:35 ---
+Action: getViews
+--- 07:17:33 ---
+Action: getViews
+--- 07:18:03 ---
+Action: getViews
+--- 07:35:57 ---
+Action: getViews
+--- 07:37:14 ---
+Action: getViews
+--- 07:44:50 ---
+Action: getViews
+--- 08:24:29 ---
+Action: getViews
+--- 08:24:32 ---
+Action: view
+--- 08:24:45 ---
+Action: getViews
+--- 08:24:56 ---
+Action: view
+--- 08:28:11 ---
+Action: getViews
+--- 08:28:39 ---
+Action: view
+--- 08:29:13 ---
+Action: getViews
+--- 08:30:00 ---
+Action: view
+--- 08:31:17 ---
+Action: getViews
+--- 08:32:33 ---
+Action: getViews
+--- 08:33:27 ---
+Action: getViews
+--- 08:33:55 ---
+Action: getViews
+--- 08:36:10 ---
+Action: getViews
+--- 08:37:33 ---
+Action: view
+--- 08:37:43 ---
+Action: getViews
+--- 08:38:00 ---
+Action: getViews
+--- 08:45:14 ---
+Action: getViews
+--- 08:45:21 ---
+Action: getViews
+--- 08:55:08 ---
+Action: getViews
+--- 08:55:24 ---
+Action: view
+--- 08:55:49 ---
+Action: getViews
+--- 08:56:12 ---
+Action: getViews
+--- 08:56:13 ---
+Action: view
+--- 09:16:43 ---
+Action: getViews
+--- 09:16:51 ---
+Action: view
+--- 09:17:35 ---
+Action: getViews
+--- 09:17:44 ---
+Action: getViews
+--- 09:17:52 ---
+Action: view
+--- 09:17:55 ---
+Action: getViews
+--- 09:18:01 ---
+Action: getViews
+--- 09:18:50 ---
+Action: view
+--- 09:18:50 ---
+Action: view
+--- 09:19:19 ---
+Action: getViews
+--- 09:19:19 ---
+Action: getViews
+--- 09:19:26 ---
+Action: view
+--- 09:19:36 ---
+Action: view
+--- 09:19:39 ---
+Action: getViews
+--- 09:19:43 ---
+Action: getViews
+--- 09:19:55 ---
+Action: getViews
+--- 09:20:07 ---
+Action: getViews
+--- 09:20:07 ---
+Action: getViews
+--- 09:20:16 ---
+Action: view
+--- 09:20:25 ---
+Action: getViews
+--- 09:20:29 ---
+Action: view
+--- 09:20:33 ---
+Action: view
+--- 09:20:41 ---
+Action: getViews
+--- 09:20:57 ---
+Action: view
+--- 09:20:58 ---
+Action: getViews
+--- 09:21:02 ---
+Action: getViews
+--- 09:21:05 ---
+Action: getViews
+--- 09:21:14 ---
+Action: getViews
+--- 09:21:31 ---
+Action: getViews
+--- 09:21:44 ---
+Action: getViews
+--- 09:21:45 ---
+Action: getViews
+--- 09:21:46 ---
+Action: getViews
+--- 09:21:54 ---
+Action: getViews
+--- 09:22:02 ---
+Action: view
+--- 09:22:06 ---
+Action: getViews
+--- 09:22:09 ---
+Action: getViews
+--- 09:22:09 ---
+Action: getViews
+--- 09:22:09 ---
+Action: getViews
+--- 09:22:16 ---
+Action: view
+--- 09:22:16 ---
+Action: view
+--- 09:22:49 ---
+Action: getViews
+--- 09:23:21 ---
+Action: getViews
+--- 09:23:34 ---
+Action: view
+--- 09:23:49 ---
+Action: getViews
+--- 09:23:56 ---
+Action: view
+--- 09:25:57 ---
+Action: getViews
+--- 09:26:18 ---
+Action: getViews
+--- 09:26:28 ---
+Action: view
+--- 09:26:42 ---
+Action: getViews
+--- 09:26:43 ---
+Action: view
+--- 09:27:34 ---
+Action: getViews
+--- 09:28:00 ---
+Action: getViews
+--- 09:28:06 ---
+Action: view
+--- 09:28:26 ---
+Action: getViews
+--- 09:29:32 ---
+Action: getViews
+--- 09:29:36 ---
+Action: getViews
+--- 09:29:40 ---
+Action: view
+--- 09:29:48 ---
+Action: view
+--- 09:30:46 ---
+Action: getViews
+--- 09:32:10 ---
+Action: getViews
+--- 09:32:17 ---
+Action: view
+--- 09:32:17 ---
+Action: getViews
+--- 09:33:41 ---
+Action: getViews
+--- 09:33:59 ---
+Action: getViews
+--- 09:34:15 ---
+Action: getViews
+--- 09:34:35 ---
+Action: view
+--- 09:35:50 ---
+Action: getViews
+--- 09:37:04 ---
+Action: getViews
+--- 09:38:08 ---
+Action: view
+--- 09:41:48 ---
+Action: getViews
+--- 09:44:12 ---
+Action: getViews
+--- 09:44:14 ---
+Action: view
+--- 09:44:14 ---
+Action: getViews
+--- 09:46:56 ---
+Action: view
+--- 09:46:57 ---
+Action: view
+--- 09:50:32 ---
+Action: getViews
+--- 09:50:38 ---
+Action: getViews
+--- 09:50:44 ---
+Action: getViews
+--- 09:50:50 ---
+Action: getViews
+--- 09:52:02 ---
+Action: getViews
+--- 09:54:23 ---
+Action: getViews
+--- 09:55:02 ---
+Action: getViews
+--- 09:56:08 ---
+Action: getViews
+--- 09:56:15 ---
+Action: view
+--- 09:56:19 ---
+Action: getViews
+--- 09:59:52 ---
+Action: getViews
+--- 10:00:50 ---
+Action: getViews
+--- 10:00:56 ---
+Action: view
+--- 10:01:12 ---
+Action: view
+--- 10:01:27 ---
+Action: getViews
+--- 10:01:30 ---
+Action: getViews
+--- 10:01:35 ---
+Action: view
+--- 10:03:16 ---
+Action: getViews
+--- 10:03:30 ---
+Action: getViews
+--- 10:04:08 ---
+Action: getViews
+--- 10:04:47 ---
+Action: getViews
+--- 10:05:07 ---
+Action: view
+--- 10:05:08 ---
+Action: getViews
+--- 10:05:28 ---
+Action: getViews
+--- 10:05:33 ---
+Action: view
+--- 10:06:03 ---
+Action: getViews
+--- 10:06:10 ---
+Action: getViews
+--- 10:06:57 ---
+Action: view
+--- 10:07:02 ---
+Action: getViews
+--- 10:07:22 ---
+Action: getViews
+--- 10:07:28 ---
+Action: getViews
+--- 10:07:30 ---
+Action: getViews
+--- 10:07:38 ---
+Action: view
+--- 10:09:46 ---
+Action: getViews
+--- 10:09:50 ---
+Action: view
+--- 10:11:09 ---
+Action: getViews
+--- 10:13:37 ---
+Action: getViews
+--- 10:13:54 ---
+Action: getViews
+--- 10:14:04 ---
+Action: getViews
+--- 10:15:00 ---
+Action: getViews
+--- 10:15:10 ---
+Action: view
+--- 10:16:50 ---
+Action: view
+--- 10:23:37 ---
+Action: getViews
+--- 10:23:38 ---
+Action: view
+--- 10:23:42 ---
+Action: view
+--- 10:31:29 ---
+Action: getViews
+--- 10:32:18 ---
+Action: view
+--- 10:33:47 ---
+Action: getViews
+--- 10:34:08 ---
+Action: view
+--- 10:36:08 ---
+Action: getViews
+--- 10:36:10 ---
+Action: view
+--- 10:38:25 ---
+Action: view
+--- 10:38:27 ---
+Action: getViews
+--- 10:39:43 ---
+Action: getViews
+--- 10:41:11 ---
+Action: getViews
+--- 10:41:28 ---
+Action: getViews
+--- 10:41:41 ---
+Action: getViews
+--- 10:41:55 ---
+Action: getViews
+--- 10:42:09 ---
+Action: getViews
+--- 10:42:21 ---
+Action: getViews
+--- 10:43:23 ---
+Action: getViews
+--- 10:43:38 ---
+Action: view
+--- 10:44:44 ---
+Action: getViews
+--- 10:54:33 ---
+Action: getViews
+--- 10:54:54 ---
+Action: getViews
+--- 10:55:11 ---
+Action: getViews
+--- 10:55:55 ---
+Action: getViews
+--- 10:56:11 ---
+Action: getViews
+--- 10:56:28 ---
+Action: getViews
+--- 10:56:44 ---
+Action: getViews
+--- 10:56:59 ---
+Action: getViews
+--- 10:57:25 ---
+Action: getViews
+--- 10:57:31 ---
+Action: getViews
+--- 10:57:47 ---
+Action: getViews
+--- 10:58:13 ---
+Action: getViews
+--- 10:58:17 ---
+Action: getViews
+--- 10:58:34 ---
+Action: getViews
+--- 10:59:21 ---
+Action: getViews
+--- 11:00:15 ---
+Action: getViews
+--- 11:04:26 ---
+Action: getViews
+--- 11:06:43 ---
+Action: getViews
+--- 11:08:00 ---
+Action: getViews
+--- 11:10:27 ---
+Action: getViews
+--- 11:10:42 ---
+Action: getViews
+--- 11:12:24 ---
+Action: getViews
+--- 11:16:20 ---
+Action: getViews
+--- 11:16:22 ---
+Action: view
+--- 11:16:44 ---
+Action: getViews
+--- 11:16:48 ---
+Action: view
+--- 11:22:21 ---
+Action: view
+--- 11:28:41 ---
+Action: getViews
+--- 11:32:01 ---
+Action: getViews
+--- 11:32:35 ---
+Action: view
+--- 11:33:08 ---
+Action: getViews
+--- 11:35:44 ---
+Action: getViews
+--- 11:37:49 ---
+Action: getViews
+--- 11:39:12 ---
+Action: getViews
+--- 11:41:37 ---
+Action: getViews
+--- 11:41:42 ---
+Action: view
+--- 11:42:26 ---
+Action: getViews
+--- 11:45:04 ---
+Action: getViews
+--- 11:45:34 ---
+Action: view
+--- 11:45:52 ---
+Action: getViews
+--- 11:46:01 ---
+Action: view
+--- 11:48:04 ---
+Action: getViews
+--- 11:51:25 ---
+Action: view
+--- 11:54:39 ---
+Action: getViews
+--- 11:54:57 ---
+Action: getViews
+--- 11:55:10 ---
+Action: getViews
+--- 11:55:29 ---
+Action: getViews
+--- 11:55:32 ---
+Action: getViews
+--- 11:55:41 ---
+Action: getViews
+--- 11:56:10 ---
+Action: getViews
+--- 11:56:13 ---
+Action: getViews
+--- 12:05:25 ---
+Action: getViews
+--- 12:05:39 ---
+Action: getViews
+--- 12:06:21 ---
+Action: getViews
+--- 12:06:30 ---
+Action: getViews
+--- 12:06:50 ---
+Action: getViews
+--- 12:07:14 ---
+Action: getViews
+--- 12:07:18 ---
+Action: view
+--- 12:07:25 ---
+Action: getViews
+--- 12:07:51 ---
+Action: getViews
+--- 12:08:05 ---
+Action: view
+--- 12:12:58 ---
+Action: getViews
+--- 12:13:06 ---
+Action: view
+--- 12:13:52 ---
+Action: getViews
+--- 12:13:58 ---
+Action: getViews
+--- 12:14:16 ---
+Action: getViews
+--- 12:14:21 ---
+Action: view
+--- 12:14:53 ---
+Action: getViews
+--- 12:15:01 ---
+Action: view
+--- 12:15:11 ---
+Action: getViews
+--- 12:15:11 ---
+Action: getViews
+--- 12:15:15 ---
+Action: getViews
+--- 12:15:16 ---
+Action: getViews
+--- 12:15:17 ---
+Action: getViews
+--- 12:15:18 ---
+Action: getViews
+--- 12:15:21 ---
+Action: getViews
+--- 12:15:22 ---
+Action: getViews
+--- 12:15:30 ---
+Action: view
+--- 12:15:39 ---
+Action: getViews
+--- 12:15:42 ---
+Action: view
+--- 12:23:21 ---
+Action: getViews
+--- 12:23:28 ---
+Action: view
+--- 12:23:51 ---
+Action: getViews
+--- 12:23:55 ---
+Action: view
+--- 12:29:24 ---
+Action: view
+--- 12:34:00 ---
+Action: getViews
+--- 12:34:27 ---
+Action: getViews
+--- 12:34:30 ---
+Action: view
+--- 12:34:35 ---
+Action: view
+--- 12:48:45 ---
+Action: getViews
+--- 12:49:02 ---
+Action: view
+--- 12:52:24 ---
+Action: getViews
+--- 12:52:33 ---
+Action: view
+--- 12:53:08 ---
+Action: getViews
+--- 12:53:22 ---
+Action: view
+--- 12:53:54 ---
+Action: getViews
+--- 12:56:03 ---
+Action: getViews
+--- 12:56:08 ---
+Action: view
+--- 12:59:21 ---
+Action: getViews
+--- 13:00:12 ---
+Action: view
+--- 13:00:15 ---
+Action: getViews
+--- 13:00:18 ---
+Action: view
+--- 13:00:46 ---
+Action: getViews
+--- 13:02:02 ---
+Action: view
+--- 13:02:02 ---
+Action: view
+--- 13:06:16 ---
+Action: getViews
+--- 13:06:43 ---
+Action: view
+--- 13:06:53 ---
+Action: getViews
+--- 13:07:12 ---
+Action: view
+--- 13:07:44 ---
+Action: getViews
+--- 13:12:15 ---
+Action: getViews
+--- 13:12:37 ---
+Action: getViews
+--- 13:18:30 ---
+Action: getViews
+--- 13:18:42 ---
+Action: view
+--- 13:18:54 ---
+Action: getViews
+--- 13:21:48 ---
+Action: getViews
+--- 13:24:33 ---
+Action: getViews
+--- 13:24:51 ---
+Action: getViews
+--- 13:25:37 ---
+Action: getViews
+--- 13:25:41 ---
+Action: getViews
+--- 13:26:17 ---
+Action: getViews
+--- 13:30:31 ---
+Action: view
+--- 13:30:31 ---
+Action: view
+--- 13:32:04 ---
+Action: getViews
+--- 13:32:20 ---
+Action: view
+--- 13:32:45 ---
+Action: getViews
+--- 13:33:16 ---
+Action: getViews
+--- 13:41:08 ---
+Action: getViews
+--- 13:41:12 ---
+Action: getViews
+--- 13:41:59 ---
+Action: getViews
+--- 13:49:06 ---
+Action: view
+--- 13:59:15 ---
+Action: getViews
+--- 14:03:54 ---
+Action: getViews
+--- 14:04:40 ---
+Action: getViews
+--- 14:04:49 ---
+Action: view
+--- 14:06:29 ---
+Action: getViews
+--- 14:09:02 ---
+Action: getViews
+--- 14:09:16 ---
+Action: view
+--- 14:10:07 ---
+Action: getViews
+--- 14:10:09 ---
+Action: view
+--- 14:11:30 ---
+Action: getViews
+--- 14:16:44 ---
+Action: getViews
+--- 14:16:44 ---
+Action: getViews
+--- 14:16:45 ---
+Action: getViews
+--- 14:26:12 ---
+Action: getViews
+--- 14:26:23 ---
+Action: view
+--- 14:29:41 ---
+Action: getViews
+--- 14:29:58 ---
+Action: getViews
+--- 14:29:58 ---
+Action: getViews
+--- 14:29:59 ---
+Action: getViews
+--- 14:34:33 ---
+Action: getViews
+--- 14:34:37 ---
+Action: view
+--- 14:37:03 ---
+Action: getViews
+--- 14:37:53 ---
+Action: getViews
+--- 14:38:05 ---
+Action: getViews
+--- 14:39:05 ---
+Action: getViews
+--- 14:43:11 ---
+Action: getViews
+--- 14:54:32 ---
+Action: getViews
+--- 14:54:43 ---
+Action: view
+--- 14:55:20 ---
+Action: view
+--- 14:56:39 ---
+Action: getViews
+--- 14:56:58 ---
+Action: getViews
+--- 14:57:01 ---
+Action: view
+--- 14:57:40 ---
+Action: getViews
+--- 14:57:43 ---
+Action: view
+--- 14:58:00 ---
+Action: getViews
+--- 14:58:12 ---
+Action: getViews
+--- 14:58:18 ---
+Action: getViews
+--- 15:00:55 ---
+Action: view
+--- 15:02:51 ---
+Action: getViews
+--- 15:02:51 ---
+Action: getViews
+--- 15:02:52 ---
+Action: getViews
+--- 15:02:59 ---
+Action: getViews
+--- 15:03:00 ---
+Action: getViews
+--- 15:03:01 ---
+Action: getViews
+--- 15:05:56 ---
+Action: getViews
+--- 15:06:20 ---
+Action: view
+--- 15:06:55 ---
+Action: getViews
+--- 15:07:36 ---
+Action: getViews
+--- 15:09:49 ---
+Action: getViews
+--- 15:11:40 ---
+Action: getViews
+--- 15:11:43 ---
+Action: view
+--- 15:20:46 ---
+Action: getViews
+--- 15:22:24 ---
+Action: getViews
+--- 15:24:18 ---
+Action: view
+--- 15:24:59 ---
+Action: getViews
+--- 15:31:57 ---
+Action: getViews
+--- 15:32:30 ---
+Action: getViews
+--- 15:33:03 ---
+Action: view
+--- 15:33:33 ---
+Action: getViews
+--- 15:33:42 ---
+Action: getViews
+--- 15:33:49 ---
+Action: getViews
+--- 15:34:08 ---
+Action: view
+--- 15:34:43 ---
+Action: getViews
+--- 15:34:58 ---
+Action: view
+--- 15:35:05 ---
+Action: getViews
+--- 15:35:26 ---
+Action: getViews
+--- 15:37:51 ---
+Action: getViews
+--- 15:37:56 ---
+Action: view
+--- 15:39:29 ---
+Action: getViews
+--- 15:39:41 ---
+Action: getViews
+--- 15:39:49 ---
+Action: getViews
+--- 15:40:04 ---
+Action: getViews
+--- 15:40:12 ---
+Action: getViews
+--- 15:40:24 ---
+Action: getViews
+--- 15:41:03 ---
+Action: getViews
+--- 15:41:18 ---
+Action: getViews
+--- 15:41:29 ---
+Action: view
+--- 15:47:23 ---
+Action: getViews
+--- 15:49:12 ---
+Action: getViews
+--- 15:50:42 ---
+Action: getViews
+--- 15:50:47 ---
+Action: getViews
+--- 15:50:50 ---
+Action: view
+--- 15:51:26 ---
+Action: view
+--- 15:56:48 ---
+Action: view
+--- 15:56:48 ---
+Action: view
+--- 16:05:55 ---
+Action: getViews
+--- 16:05:58 ---
+Action: view
+--- 16:07:04 ---
+Action: getViews
+--- 16:08:13 ---
+Action: getViews
+--- 16:08:22 ---
+Action: getViews
+--- 16:08:37 ---
+Action: view
+--- 16:09:36 ---
+Action: getViews
+--- 16:09:48 ---
+Action: getViews
+--- 16:10:10 ---
+Action: getViews
+--- 16:10:19 ---
+Action: getViews
+--- 16:13:09 ---
+Action: getViews
+--- 16:16:43 ---
+Action: getViews
+--- 16:16:53 ---
+Action: getViews
+--- 16:17:03 ---
+Action: view
+--- 16:30:04 ---
+Action: getViews
+--- 16:30:16 ---
+Action: view
+--- 16:34:06 ---
+Action: getViews
+--- 16:35:58 ---
+Action: getViews
+--- 16:36:08 ---
+Action: view
+--- 16:38:19 ---
+Action: getViews
+--- 16:41:53 ---
+Action: getViews
+--- 16:42:15 ---
+Action: getViews
+--- 16:42:16 ---
+Action: getViews
+--- 16:42:19 ---
+Action: getViews
+--- 16:42:55 ---
+Action: view
+--- 16:43:25 ---
+Action: getViews
+--- 16:43:31 ---
+Action: getViews
+--- 16:44:07 ---
+Action: view
+--- 16:44:28 ---
+Action: getViews
+--- 16:45:05 ---
+Action: getViews
+--- 16:45:45 ---
+Action: getViews
+--- 16:45:48 ---
+Action: getViews
+--- 16:46:01 ---
+Action: getViews
+--- 17:01:03 ---
+Action: getViews
+--- 17:01:15 ---
+Action: view
+--- 17:01:26 ---
+Action: getViews
+--- 17:01:31 ---
+Action: getViews
+--- 17:07:13 ---
+Action: getViews
+--- 17:07:20 ---
+Action: getViews
+--- 17:08:07 ---
+Action: getViews
+--- 17:08:37 ---
+Action: getViews
+--- 17:08:43 ---
+Action: getViews
+--- 17:09:33 ---
+Action: getViews
+--- 17:09:41 ---
+Action: getViews
+--- 17:10:17 ---
+Action: getViews
+--- 17:10:59 ---
+Action: getViews
+--- 17:11:37 ---
+Action: getViews
+--- 17:12:25 ---
+Action: getViews
+--- 17:13:08 ---
+Action: getViews
+--- 17:13:19 ---
+Action: getViews
+--- 17:13:23 ---
+Action: getViews
+--- 17:13:56 ---
+Action: getViews
+--- 17:14:31 ---
+Action: getViews
+--- 17:14:54 ---
+Action: getViews
+--- 17:15:36 ---
+Action: getViews
+--- 17:15:52 ---
+Action: getViews
+--- 17:16:23 ---
+Action: getViews
+--- 17:17:13 ---
+Action: getViews
+--- 17:17:16 ---
+Action: getViews
+--- 17:17:32 ---
+Action: getViews
+--- 17:17:34 ---
+Action: getViews
+--- 17:17:46 ---
+Action: getViews
+--- 17:18:13 ---
+Action: getViews
+--- 17:18:32 ---
+Action: getViews
+--- 17:19:12 ---
+Action: getViews
+--- 17:19:44 ---
+Action: getViews
+--- 17:20:18 ---
+Action: getViews
+--- 17:20:50 ---
+Action: getViews
+--- 17:21:31 ---
+Action: getViews
+--- 17:24:27 ---
+Action: view
+--- 17:24:27 ---
+Action: view
+--- 17:24:30 ---
+Action: getViews
+--- 17:24:45 ---
+Action: view
+--- 17:26:03 ---
+Action: getViews
+--- 17:27:15 ---
+Action: getViews
+--- 17:27:18 ---
+Action: view
+--- 17:28:33 ---
+Action: getViews
+--- 17:28:59 ---
+Action: view
+--- 17:29:28 ---
+Action: getViews
+--- 17:29:41 ---
+Action: view
+--- 17:34:24 ---
+Action: getViews
+--- 17:34:26 ---
+Action: view
+--- 17:35:41 ---
+Action: getViews
+--- 17:35:44 ---
+Action: view
+--- 17:36:39 ---
+Action: getViews
+--- 17:36:41 ---
+Action: view
+--- 17:37:23 ---
+Action: getViews
+--- 17:37:31 ---
+Action: getViews
+--- 17:38:08 ---
+Action: getViews
+--- 17:38:42 ---
+Action: getViews
+--- 17:39:14 ---
+Action: getViews
+--- 17:40:55 ---
+Action: getViews
+--- 17:40:59 ---
+Action: getViews
+--- 17:41:00 ---
+Action: view
+--- 17:41:27 ---
+Action: getViews
+--- 17:49:39 ---
+Action: getViews
+--- 17:56:49 ---
+Action: getViews
+--- 18:05:50 ---
+Action: getViews
+--- 18:06:39 ---
+Action: getViews
+--- 18:09:21 ---
+Action: getViews
+--- 18:13:15 ---
+Action: getViews
+--- 18:14:10 ---
+Action: getViews
+--- 18:39:22 ---
+Action: getViews
+--- 18:42:15 ---
+Action: getViews
+--- 18:42:22 ---
+Action: getViews
+--- 18:42:35 ---
+Action: view
+--- 18:43:44 ---
+Action: getViews
+--- 18:43:48 ---
+Action: getViews
+--- 18:43:56 ---
+Action: view
+--- 18:47:33 ---
+Action: getViews
+--- 18:47:36 ---
+Action: view
+--- 18:50:03 ---
+Action: getViews
+--- 18:50:15 ---
+Action: getViews
+--- 18:50:30 ---
+Action: view
+--- 18:58:40 ---
+Action: getViews
+--- 19:01:27 ---
+Action: getViews
+--- 19:01:29 ---
+Action: getViews
+--- 19:01:36 ---
+Action: view
+--- 19:02:06 ---
+Action: getViews
+--- 19:07:43 ---
+Action: getViews
+--- 19:07:53 ---
+Action: getViews
+--- 19:10:03 ---
+Action: getViews
+--- 19:10:36 ---
+Action: getViews
+--- 19:10:39 ---
+Action: getViews
+--- 19:17:53 ---
+Action: getViews
+--- 19:27:00 ---
+Action: getViews
+--- 19:28:07 ---
+Action: getViews
+--- 19:28:14 ---
+Action: view
+--- 19:28:50 ---
+Action: getViews
+--- 19:29:20 ---
+Action: getViews
+--- 19:29:34 ---
+Action: getViews
+--- 19:29:53 ---
+Action: getViews
+--- 19:30:27 ---
+Action: getViews
+--- 19:31:37 ---
+Action: getViews
+--- 19:46:04 ---
+Action: getViews
+--- 19:46:14 ---
+Action: view
+--- 19:52:17 ---
+Action: getViews
+--- 19:52:30 ---
+Action: view
+--- 19:55:04 ---
+Action: getViews
+--- 19:55:23 ---
+Action: getViews
+--- 19:55:38 ---
+Action: getViews
+--- 19:56:09 ---
+Action: getViews
+--- 19:56:21 ---
+Action: getViews
+--- 19:56:38 ---
+Action: view
+--- 20:03:19 ---
+Action: getViews
+--- 20:04:07 ---
+Action: getViews
+--- 20:04:16 ---
+Action: getViews
+--- 20:05:01 ---
+Action: getViews
+--- 20:05:34 ---
+Action: getViews
+--- 20:06:21 ---
+Action: getViews
+--- 20:06:32 ---
+Action: getViews
+--- 20:06:41 ---
+Action: view
+--- 20:07:03 ---
+Action: getViews
+--- 20:07:08 ---
+Action: getViews
+--- 20:07:35 ---
+Action: getViews
+--- 20:32:14 ---
+Action: getViews
+--- 20:32:49 ---
+Action: getViews
+--- 20:32:55 ---
+Action: view
+--- 20:36:01 ---
+Action: getViews
+--- 20:36:16 ---
+Action: getViews
+--- 20:36:40 ---
+Action: getViews
+--- 20:36:55 ---
+Action: getViews
+--- 20:37:04 ---
+Action: getViews
+--- 20:37:16 ---
+Action: getViews
+--- 20:37:28 ---
+Action: getViews
+--- 20:37:44 ---
+Action: getViews
+--- 20:42:02 ---
+Action: getViews
+--- 20:46:14 ---
+Action: getViews
+--- 20:46:41 ---
+Action: view
+--- 20:46:48 ---
+Action: getViews
+--- 20:46:58 ---
+Action: getViews
+--- 20:47:14 ---
+Action: getViews
+--- 20:47:25 ---
+Action: getViews
+--- 20:48:02 ---
+Action: getViews
+--- 20:48:42 ---
+Action: getViews
+--- 20:49:27 ---
+Action: getViews
+--- 20:49:30 ---
+Action: getViews
+--- 20:50:00 ---
+Action: getViews
+--- 20:50:06 ---
+Action: getViews
+--- 20:50:22 ---
+Action: getViews
+--- 20:50:37 ---
+Action: getViews
+--- 20:51:06 ---
+Action: getViews
+--- 20:51:53 ---
+Action: getViews
+--- 20:52:15 ---
+Action: getViews
+--- 20:52:26 ---
+Action: getViews
+--- 20:52:31 ---
+Action: getViews
+--- 20:53:03 ---
+Action: getViews
+--- 20:53:06 ---
+Action: getViews
+--- 20:53:40 ---
+Action: getViews
+--- 20:53:53 ---
+Action: getViews
+--- 20:53:54 ---
+Action: getViews
+--- 20:54:13 ---
+Action: getViews
+--- 20:54:14 ---
+Action: getViews
+--- 20:54:42 ---
+Action: getViews
+--- 20:55:07 ---
+Action: getViews
+--- 20:55:27 ---
+Action: getViews
+--- 20:55:40 ---
+Action: getViews
+--- 20:55:55 ---
+Action: getViews
+--- 20:57:59 ---
+Action: getViews
+--- 20:58:17 ---
+Action: getViews
+--- 20:58:30 ---
+Action: getViews
+--- 21:08:53 ---
+Action: getViews
+--- 21:14:25 ---
+Action: getViews
+--- 21:19:20 ---
+Action: getViews
+--- 21:19:26 ---
+Action: getViews
+--- 21:19:37 ---
+Action: getViews
+--- 21:19:38 ---
+Action: getViews
+--- 21:19:59 ---
+Action: getViews
+--- 21:20:37 ---
+Action: view
+--- 21:20:59 ---
+Action: getViews
+--- 21:23:00 ---
+Action: getViews
+--- 21:23:07 ---
+Action: getViews
+--- 21:23:32 ---
+Action: view
+--- 22:20:22 ---
+Action: getViews
+--- 22:43:04 ---
+Action: getViews
+--- 23:00:23 ---
+Action: getViews
+--- 23:00:52 ---
+Action: getViews
+--- 23:00:59 ---
+Action: getViews
+--- 23:01:06 ---
+Action: getViews
+--- 23:01:32 ---
+Action: getViews
+--- 23:01:35 ---
+Action: getViews
+--- 23:01:43 ---
+Action: getViews
+--- 23:01:53 ---
+Action: getViews
+--- 23:02:17 ---
+Action: getViews
+--- 23:02:28 ---
+Action: getViews
+--- 23:06:20 ---
+Action: getViews
+--- 23:06:36 ---
+Action: view
+--- 23:06:51 ---
+Action: getViews
+--- 23:30:18 ---
+Action: getViews
+--- 23:30:27 ---
+Action: view
+--- 23:30:52 ---
+Action: getViews
+--- 23:30:53 ---
+Action: getViews
+--- 23:31:34 ---
+Action: getViews
+--- 23:31:40 ---
+Action: getViews
+--- 23:31:45 ---
+Action: view
+--- 23:32:23 ---
+Action: getViews
+--- 00:57:20 ---
+Action: getViews
+--- 01:12:19 ---
+Action: getViews
+--- 01:15:08 ---
+Action: getViews
+--- 01:15:08 ---
+Action: getViews
+--- 01:15:17 ---
+Action: getViews
+--- 01:15:26 ---
+Action: getViews
+--- 01:15:32 ---
+Action: getViews
+--- 01:15:35 ---
+Action: getViews
+--- 01:15:51 ---
+Action: getViews
+--- 01:16:04 ---
+Action: getViews
+--- 01:16:05 ---
+Action: getViews
+--- 01:16:14 ---
+Action: getViews
+--- 01:16:15 ---
+Action: getViews
+--- 01:16:16 ---
+Action: getViews
+--- 01:16:21 ---
+Action: getViews
+--- 01:16:23 ---
+Action: getViews
+--- 01:16:23 ---
+Action: view
+--- 01:17:18 ---
+Action: getViews
+--- 01:17:22 ---
+Action: getViews
+--- 01:17:52 ---
+Action: getViews
+--- 01:18:10 ---
+Action: getViews
+--- 01:18:14 ---
+Action: getViews
+--- 01:18:18 ---
+Action: getViews
+--- 01:18:33 ---
+Action: getViews
+--- 01:18:36 ---
+Action: getViews
+--- 01:18:55 ---
+Action: getViews
+--- 01:19:04 ---
+Action: getViews
+--- 01:19:12 ---
+Action: getViews
+--- 01:19:16 ---
+Action: getViews
+--- 01:19:20 ---
+Action: getViews
+--- 01:19:25 ---
+Action: getViews
+--- 01:20:05 ---
+Action: getViews
+--- 01:20:18 ---
+Action: getViews
+--- 01:20:22 ---
+Action: getViews
+--- 01:20:44 ---
+Action: getViews
+--- 01:20:54 ---
+Action: getViews
+--- 01:21:03 ---
+Action: getViews
+--- 01:21:07 ---
+Action: getViews
+--- 01:21:30 ---
+Action: getViews
+--- 01:21:35 ---
+Action: getViews
+--- 01:21:36 ---
+Action: getViews
+--- 01:21:43 ---
+Action: getViews
+--- 01:22:09 ---
+Action: getViews
+--- 01:23:00 ---
+Action: getViews
+--- 01:33:49 ---
+Action: getViews
+--- 01:33:59 ---
+Action: getViews
+--- 01:34:54 ---
+Action: getViews
+--- 03:57:10 ---
+Action: getViews
+--- 03:57:34 ---
+Action: view
+--- 03:57:40 ---
+Action: getViews
+--- 03:57:53 ---
+Action: getViews
+--- 03:58:17 ---
+Action: getViews
+--- 03:58:34 ---
+Action: getViews
+--- 03:58:56 ---
+Action: getViews
+--- 03:59:12 ---
+Action: view
+--- 03:59:21 ---
+Action: getViews
+--- 03:59:39 ---
+Action: getViews
+--- 04:00:34 ---
+Action: view
+--- 04:00:46 ---
+Action: getViews
+--- 04:00:55 ---
+Action: getViews
+--- 04:01:07 ---
+Action: getViews
+--- 04:52:12 ---
+Action: getViews
+--- 04:52:24 ---
+Action: view
+--- 04:52:52 ---
+Action: getViews
+--- 04:53:38 ---
+Action: getViews
+--- 04:53:51 ---
+Action: getViews
+--- 04:54:55 ---
+Action: getViews
+--- 04:55:24 ---
+Action: getViews
+--- 04:55:37 ---
+Action: view
+--- 05:20:22 ---
+Action: getViews
+--- 05:20:30 ---
+Action: view
+--- 05:20:49 ---
+Action: getViews
+--- 06:21:27 ---
+Action: getViews
+--- 06:22:58 ---
+Action: getViews
+--- 06:23:03 ---
+Action: view
+--- 06:23:39 ---
+Action: getViews
+--- 06:23:44 ---
+Action: view
+--- 06:27:48 ---
+Action: getViews
+--- 06:28:51 ---
+Action: getViews
+--- 06:37:11 ---
+Action: getViews
+--- 06:37:17 ---
+Action: view
+--- 06:38:55 ---
+Action: getViews
+--- 06:40:13 ---
+Action: view
+--- 06:40:13 ---
+Action: view
+--- 06:41:06 ---
+Action: getViews
+--- 06:42:44 ---
+Action: getViews
+--- 06:43:31 ---
+Action: view
+--- 06:44:35 ---
+Action: getViews
+--- 06:45:42 ---
+Action: getViews
+--- 06:46:01 ---
+Action: getViews
+--- 06:46:51 ---
+Action: view
+--- 06:48:09 ---
+Action: view
+--- 06:48:38 ---
+Action: getViews
+--- 06:48:42 ---
+Action: view
+--- 06:50:21 ---
+Action: getViews
+--- 06:50:23 ---
+Action: view
+--- 06:51:46 ---
+Action: getViews
+--- 06:53:08 ---
+Action: getViews
+--- 06:53:18 ---
+Action: view
+--- 06:57:05 ---
+Action: getViews
+--- 06:57:49 ---
+Action: getViews
+--- 06:58:56 ---
+Action: getViews
+--- 07:00:57 ---
+Action: getViews
+--- 07:01:21 ---
+Action: getViews
+--- 07:01:24 ---
+Action: view
+--- 07:01:27 ---
+Action: view
+--- 07:04:57 ---
+Action: getViews
+--- 07:05:00 ---
+Action: getViews
+--- 07:05:04 ---
+Action: getViews
+--- 07:05:07 ---
+Action: view
+--- 07:06:51 ---
+Action: getViews
+--- 07:06:54 ---
+Action: view
+--- 07:10:50 ---
+Action: getViews
+--- 07:11:32 ---
+Action: getViews
+--- 07:11:44 ---
+Action: getViews
+--- 07:11:51 ---
+Action: view
+--- 07:12:04 ---
+Action: getViews
+--- 07:12:24 ---
+Action: view
+--- 07:12:33 ---
+Action: getViews
+--- 07:12:38 ---
+Action: getViews
+--- 07:12:49 ---
+Action: view
+--- 07:13:30 ---
+Action: getViews
+--- 07:13:45 ---
+Action: view
+--- 07:14:15 ---
+Action: getViews
+--- 07:14:23 ---
+Action: view
+--- 07:15:12 ---
+Action: getViews
+--- 07:16:17 ---
+Action: getViews
+--- 07:18:16 ---
+Action: getViews
+--- 07:18:22 ---
+Action: view
+--- 07:18:43 ---
+Action: getViews
+--- 07:18:49 ---
+Action: view
+--- 07:18:58 ---
+Action: getViews
+--- 07:19:15 ---
+Action: view
+--- 07:19:32 ---
+Action: getViews
+--- 07:19:42 ---
+Action: view
+--- 07:20:04 ---
+Action: getViews
+--- 07:26:18 ---
+Action: getViews
+--- 07:26:25 ---
+Action: view
+--- 07:29:42 ---
+Action: getViews
+--- 07:30:54 ---
+Action: getViews
+--- 07:30:55 ---
+Action: getViews
+--- 07:32:33 ---
+Action: getViews
+--- 07:32:49 ---
+Action: view
+--- 07:32:58 ---
+Action: getViews
+--- 07:33:03 ---
+Action: getViews
+--- 07:34:40 ---
+Action: getViews
+--- 07:35:08 ---
+Action: view
+--- 07:35:13 ---
+Action: getViews
+--- 07:36:04 ---
+Action: getViews
+--- 07:36:52 ---
+Action: getViews
+--- 07:42:39 ---
+Action: getViews
+--- 07:43:01 ---
+Action: getViews
+--- 07:43:34 ---
+Action: view
+--- 07:43:57 ---
+Action: getViews
+--- 07:44:50 ---
+Action: getViews
+--- 07:45:38 ---
+Action: getViews
+--- 07:47:26 ---
+Action: getViews
+--- 07:47:29 ---
+Action: view
+--- 07:47:56 ---
+Action: getViews
+--- 07:48:05 ---
+Action: view
+--- 07:55:24 ---
+Action: getViews
+--- 07:55:31 ---
+Action: getViews
+--- 07:55:34 ---
+Action: view
+--- 07:59:09 ---
+Action: getViews
+--- 07:59:18 ---
+Action: view
+--- 08:00:33 ---
+Action: getViews
+--- 08:03:32 ---
+Action: view
+--- 08:10:32 ---
+Action: getViews
+--- 08:11:23 ---
+Action: view
+--- 08:11:40 ---
+Action: getViews
+--- 08:11:45 ---
+Action: view
+--- 08:11:58 ---
+Action: view
+--- 08:13:27 ---
+Action: getViews
+--- 08:13:31 ---
+Action: getViews
+--- 08:15:16 ---
+Action: getViews
+--- 08:15:20 ---
+Action: view
+--- 08:15:32 ---
+Action: getViews
+--- 08:17:45 ---
+Action: view
+--- 08:17:53 ---
+Action: getViews
+--- 08:17:57 ---
+Action: view
+--- 08:18:11 ---
+Action: getViews
+--- 08:18:39 ---
+Action: view
+--- 08:18:42 ---
+Action: getViews
+--- 08:19:27 ---
+Action: getViews
+--- 08:27:01 ---
+Action: view
+--- 08:27:01 ---
+Action: view
+--- 08:35:59 ---
+Action: getViews
+--- 08:40:22 ---
+Action: getViews
+--- 08:41:53 ---
+Action: getViews
+--- 08:41:58 ---
+Action: view
+--- 08:42:20 ---
+Action: getViews
+--- 08:44:11 ---
+Action: getViews
+--- 08:44:56 ---
+Action: getViews
+--- 08:45:09 ---
+Action: view
+--- 08:45:10 ---
+Action: getViews
+--- 08:53:40 ---
+Action: getViews
+--- 08:56:20 ---
+Action: getViews
+--- 08:58:13 ---
+Action: view
+--- 08:58:13 ---
+Action: view
+--- 09:04:07 ---
+Action: getViews
+--- 09:04:24 ---
+Action: view
+--- 09:05:26 ---
+Action: getViews
+--- 09:05:36 ---
+Action: getViews
+--- 09:05:39 ---
+Action: view
+--- 09:05:54 ---
+Action: getViews
+--- 09:05:57 ---
+Action: view
+--- 09:07:50 ---
+Action: getViews
+--- 09:09:00 ---
+Action: view
+--- 09:18:25 ---
+Action: getViews
+--- 09:18:52 ---
+Action: getViews
+--- 09:20:01 ---
+Action: view
+--- 09:29:28 ---
+Action: view
+--- 09:29:28 ---
+Action: view
+--- 09:30:43 ---
+Action: getViews
+--- 09:30:48 ---
+Action: view
+--- 09:40:49 ---
+Action: getViews
+--- 09:41:03 ---
+Action: view
+--- 09:41:32 ---
+Action: getViews
+--- 09:41:49 ---
+Action: getViews
+--- 09:42:03 ---
+Action: getViews
+--- 09:42:18 ---
+Action: getViews
+--- 09:42:19 ---
+Action: view
+--- 09:42:19 ---
+Action: view
+--- 09:42:30 ---
+Action: getViews
+--- 09:42:59 ---
+Action: getViews
+--- 09:43:24 ---
+Action: getViews
+--- 09:46:18 ---
+Action: getViews
+--- 09:46:48 ---
+Action: getViews
+--- 09:47:17 ---
+Action: getViews
+--- 09:47:26 ---
+Action: getViews
+--- 09:47:29 ---
+Action: getViews
+--- 09:47:31 ---
+Action: getViews
+--- 09:47:50 ---
+Action: getViews
+--- 09:49:25 ---
+Action: getViews
+--- 09:49:30 ---
+Action: getViews
+--- 09:51:57 ---
+Action: getViews
+--- 09:57:26 ---
+Action: getViews
+--- 09:57:37 ---
+Action: getViews
+--- 09:57:52 ---
+Action: view
+--- 09:57:56 ---
+Action: getViews
+--- 10:01:22 ---
+Action: getViews
+--- 10:02:22 ---
+Action: getViews
+--- 10:04:05 ---
+Action: getViews
+--- 10:08:46 ---
+Action: getViews
+--- 10:08:56 ---
+Action: getViews
+--- 10:09:11 ---
+Action: getViews
+--- 10:09:21 ---
+Action: getViews
+--- 10:09:48 ---
+Action: view
+--- 10:09:58 ---
+Action: getViews
+--- 10:10:18 ---
+Action: getViews
+--- 10:13:30 ---
+Action: getViews
+--- 10:13:52 ---
+Action: getViews
+--- 10:14:18 ---
+Action: getViews
+--- 10:14:43 ---
+Action: getViews
+--- 10:14:57 ---
+Action: getViews
+--- 10:15:02 ---
+Action: getViews
+--- 10:15:10 ---
+Action: getViews
+--- 10:15:18 ---
+Action: view
+--- 10:15:20 ---
+Action: getViews
+--- 10:15:35 ---
+Action: getViews
+--- 10:15:36 ---
+Action: getViews
+--- 10:15:42 ---
+Action: getViews
+--- 10:15:56 ---
+Action: getViews
+--- 10:16:16 ---
+Action: getViews
+--- 10:16:17 ---
+Action: view
+--- 10:16:18 ---
+Action: getViews
+--- 10:16:34 ---
+Action: getViews
+--- 10:16:47 ---
+Action: getViews
+--- 10:16:49 ---
+Action: getViews
+--- 10:17:33 ---
+Action: getViews
+--- 10:17:46 ---
+Action: getViews
+--- 10:18:44 ---
+Action: view
+--- 10:18:45 ---
+Action: getViews
+--- 10:18:53 ---
+Action: view
+--- 10:19:03 ---
+Action: getViews
+--- 10:19:04 ---
+Action: getViews
+--- 10:19:08 ---
+Action: getViews
+--- 10:19:10 ---
+Action: getViews
+--- 10:19:54 ---
+Action: getViews
+--- 10:20:17 ---
+Action: getViews
+--- 10:20:22 ---
+Action: getViews
+--- 10:25:28 ---
+Action: view
+--- 10:25:36 ---
+Action: getViews
+--- 10:29:33 ---
+Action: getViews
+--- 10:29:42 ---
+Action: getViews
+--- 10:29:52 ---
+Action: getViews
+--- 10:30:15 ---
+Action: getViews
+--- 10:30:22 ---
+Action: view
+--- 10:30:22 ---
+Action: view
+--- 10:30:29 ---
+Action: getViews
+--- 10:30:54 ---
+Action: getViews
+--- 10:31:54 ---
+Action: getViews
+--- 10:34:08 ---
+Action: getViews
+--- 10:35:27 ---
+Action: getViews
+--- 10:35:46 ---
+Action: getViews
+--- 10:36:04 ---
+Action: getViews
+--- 10:36:27 ---
+Action: getViews
+--- 10:36:29 ---
+Action: view
+--- 10:36:57 ---
+Action: getViews
+--- 10:37:01 ---
+Action: getViews
+--- 10:37:35 ---
+Action: view
+--- 10:37:50 ---
+Action: getViews
+--- 10:37:52 ---
+Action: getViews
+--- 10:38:00 ---
+Action: view
+--- 10:38:14 ---
+Action: getViews
+--- 10:38:43 ---
+Action: getViews
+--- 10:39:22 ---
+Action: view
+--- 10:40:02 ---
+Action: getViews
+--- 10:40:12 ---
+Action: getViews
+--- 10:40:45 ---
+Action: view
+--- 10:41:06 ---
+Action: getViews
+--- 10:41:15 ---
+Action: getViews
+--- 10:41:35 ---
+Action: view
+--- 10:41:40 ---
+Action: getViews
+--- 10:42:12 ---
+Action: getViews
+--- 10:42:48 ---
+Action: getViews
+--- 10:42:59 ---
+Action: getViews
+--- 10:42:59 ---
+Action: view
+--- 10:43:38 ---
+Action: getViews
+--- 10:43:43 ---
+Action: view
+--- 10:44:16 ---
+Action: getViews
+--- 10:44:20 ---
+Action: getViews
+--- 10:45:01 ---
+Action: view
+--- 10:45:29 ---
+Action: getViews
+--- 10:45:59 ---
+Action: getViews
+--- 10:46:05 ---
+Action: view
+--- 10:46:38 ---
+Action: getViews
+--- 10:47:15 ---
+Action: getViews
+--- 10:48:00 ---
+Action: view
+--- 10:50:52 ---
+Action: getViews
+--- 10:50:55 ---
+Action: view
+--- 10:51:05 ---
+Action: getViews
+--- 10:51:47 ---
+Action: getViews
+--- 10:51:50 ---
+Action: getViews
+--- 10:52:02 ---
+Action: view
+--- 10:52:25 ---
+Action: getViews
+--- 10:53:18 ---
+Action: getViews
+--- 10:53:19 ---
+Action: getViews
+--- 10:53:52 ---
+Action: getViews
+--- 10:54:45 ---
+Action: getViews
+--- 10:55:47 ---
+Action: getViews
+--- 10:55:52 ---
+Action: getViews
+--- 10:56:06 ---
+Action: view
+--- 10:56:11 ---
+Action: getViews
+--- 11:00:55 ---
+Action: getViews
+--- 11:00:56 ---
+Action: getViews
+--- 11:00:57 ---
+Action: getViews
+--- 11:06:21 ---
+Action: view
+--- 11:09:24 ---
+Action: view
+--- 11:10:15 ---
+Action: view
+--- 11:12:25 ---
+Action: view
+--- 11:15:55 ---
+Action: getViews
+--- 11:15:59 ---
+Action: view
+--- 11:16:12 ---
+Action: getViews
+--- 11:16:18 ---
+Action: getViews
+--- 11:16:23 ---
+Action: getViews
+--- 11:16:34 ---
+Action: getViews
+--- 11:16:55 ---
+Action: getViews
+--- 11:17:45 ---
+Action: getViews
+--- 11:17:59 ---
+Action: getViews
+--- 11:18:30 ---
+Action: getViews
+--- 11:19:07 ---
+Action: getViews
+--- 11:19:35 ---
+Action: getViews
+--- 11:20:24 ---
+Action: getViews
+--- 11:20:42 ---
+Action: getViews
+--- 11:20:43 ---
+Action: getViews
+--- 11:20:45 ---
+Action: getViews
+--- 11:20:52 ---
+Action: getViews
+--- 11:21:03 ---
+Action: getViews
+--- 11:21:14 ---
+Action: getViews
+--- 11:21:35 ---
+Action: view
+--- 11:22:27 ---
+Action: getViews
+--- 11:22:40 ---
+Action: view
+--- 11:23:32 ---
+Action: getViews
+--- 11:23:34 ---
+Action: getViews
+--- 11:27:18 ---
+Action: view
+--- 11:29:40 ---
+Action: getViews
+--- 11:29:48 ---
+Action: view
+--- 11:30:24 ---
+Action: getViews
+--- 11:30:42 ---
+Action: getViews
+--- 11:30:51 ---
+Action: view
+--- 11:31:09 ---
+Action: getViews
+--- 11:31:15 ---
+Action: view
+--- 11:31:26 ---
+Action: getViews
+--- 11:31:38 ---
+Action: view
+--- 11:31:47 ---
+Action: getViews
+--- 11:31:51 ---
+Action: view
+--- 11:32:12 ---
+Action: view
+--- 11:32:30 ---
+Action: getViews
+--- 11:32:41 ---
+Action: view
+--- 11:32:41 ---
+Action: view
+--- 11:33:02 ---
+Action: getViews
+--- 11:33:04 ---
+Action: getViews
+--- 11:33:08 ---
+Action: getViews
+--- 11:33:10 ---
+Action: getViews
+--- 11:33:11 ---
+Action: getViews
+--- 11:33:12 ---
+Action: getViews
+--- 11:34:30 ---
+Action: getViews
+--- 11:35:58 ---
+Action: getViews
+--- 11:38:24 ---
+Action: view
+--- 11:39:00 ---
+Action: getViews
+--- 11:39:11 ---
+Action: getViews
+--- 11:39:24 ---
+Action: getViews
+--- 11:43:13 ---
+Action: getViews
+--- 11:44:57 ---
+Action: view
+--- 11:44:58 ---
+Action: getViews
+--- 11:46:27 ---
+Action: getViews
+--- 11:46:55 ---
+Action: getViews
+--- 11:46:57 ---
+Action: view
+--- 11:47:14 ---
+Action: getViews
+--- 11:48:15 ---
+Action: getViews
+--- 11:48:51 ---
+Action: getViews
+--- 11:51:00 ---
+Action: getViews
+--- 11:51:00 ---
+Action: getViews
+--- 11:51:44 ---
+Action: getViews
+--- 11:52:17 ---
+Action: view
+--- 11:52:30 ---
+Action: getViews
+--- 11:52:51 ---
+Action: getViews
+--- 11:53:06 ---
+Action: getViews
+--- 11:53:09 ---
+Action: view
+--- 11:56:35 ---
+Action: getViews
+--- 11:56:41 ---
+Action: getViews
+--- 11:57:07 ---
+Action: getViews
+--- 11:57:13 ---
+Action: view
+--- 11:57:39 ---
+Action: getViews
+--- 11:57:39 ---
+Action: view
+--- 11:57:41 ---
+Action: view
+--- 11:57:42 ---
+Action: getViews
+--- 11:57:44 ---
+Action: view
+--- 11:57:59 ---
+Action: getViews
+--- 11:58:01 ---
+Action: getViews
+--- 11:58:02 ---
+Action: view
+--- 11:58:03 ---
+Action: view
+--- 11:58:15 ---
+Action: getViews
+--- 11:58:18 ---
+Action: view
+--- 11:58:34 ---
+Action: getViews
+--- 11:58:45 ---
+Action: getViews
+--- 11:59:03 ---
+Action: getViews
+--- 11:59:41 ---
+Action: getViews
+--- 12:02:51 ---
+Action: view
+--- 12:04:03 ---
+Action: getViews
+--- 12:04:39 ---
+Action: getViews
+--- 12:07:48 ---
+Action: getViews
+--- 12:09:49 ---
+Action: view
+--- 12:17:03 ---
+Action: view
+--- 12:17:03 ---
+Action: view
+--- 12:18:15 ---
+Action: view
+--- 12:24:38 ---
+Action: view
+--- 12:29:26 ---
+Action: getViews
+--- 12:29:47 ---
+Action: getViews
+--- 12:30:14 ---
+Action: getViews
+--- 12:30:53 ---
+Action: view
+--- 12:31:10 ---
+Action: view
+--- 12:31:34 ---
+Action: getViews
+--- 12:31:39 ---
+Action: getViews
+--- 12:32:37 ---
+Action: getViews
+--- 12:32:39 ---
+Action: view
+--- 12:32:55 ---
+Action: getViews
+--- 12:33:43 ---
+Action: getViews
+--- 12:34:23 ---
+Action: getViews
+--- 12:35:20 ---
+Action: getViews
+--- 12:36:12 ---
+Action: getViews
+--- 12:36:29 ---
+Action: getViews
+--- 12:36:33 ---
+Action: view
+--- 12:36:46 ---
+Action: view
+--- 12:37:05 ---
+Action: getViews
+--- 12:37:07 ---
+Action: getViews
+--- 12:37:41 ---
+Action: view
+--- 12:38:01 ---
+Action: getViews
+--- 12:38:09 ---
+Action: getViews
+--- 12:38:41 ---
+Action: getViews
+--- 12:38:52 ---
+Action: view
+--- 12:39:30 ---
+Action: getViews
+--- 12:40:22 ---
+Action: getViews
+--- 12:40:41 ---
+Action: view
+--- 12:40:55 ---
+Action: getViews
+--- 12:40:57 ---
+Action: getViews
+--- 12:41:01 ---
+Action: view
+--- 12:41:07 ---
+Action: getViews
+--- 12:41:55 ---
+Action: getViews
+--- 12:42:03 ---
+Action: view
+--- 12:42:20 ---
+Action: getViews
+--- 12:42:22 ---
+Action: getViews
+--- 12:42:26 ---
+Action: getViews
+--- 12:42:30 ---
+Action: view
+--- 12:42:43 ---
+Action: getViews
+--- 12:43:11 ---
+Action: getViews
+--- 12:43:33 ---
+Action: view
+--- 12:43:46 ---
+Action: getViews
+--- 12:44:02 ---
+Action: getViews
+--- 12:44:08 ---
+Action: getViews
+--- 12:44:19 ---
+Action: view
+--- 12:45:32 ---
+Action: getViews
+--- 12:45:34 ---
+Action: getViews
+--- 12:45:58 ---
+Action: view
+--- 12:46:01 ---
+Action: getViews
+--- 12:46:23 ---
+Action: getViews
+--- 12:46:23 ---
+Action: getViews
+--- 12:46:33 ---
+Action: getViews
+--- 12:46:49 ---
+Action: view
+--- 12:47:16 ---
+Action: view
+--- 12:47:17 ---
+Action: getViews
+--- 12:47:37 ---
+Action: getViews
+--- 12:47:41 ---
+Action: getViews
+--- 12:47:56 ---
+Action: view
+--- 12:48:05 ---
+Action: getViews
+--- 12:48:12 ---
+Action: getViews
+--- 12:48:23 ---
+Action: view
+--- 12:48:23 ---
+Action: view
+--- 12:48:23 ---
+Action: getViews
+--- 12:48:35 ---
+Action: getViews
+--- 12:48:43 ---
+Action: view
+--- 12:48:50 ---
+Action: getViews
+--- 12:49:28 ---
+Action: getViews
+--- 12:49:35 ---
+Action: getViews
+--- 12:50:04 ---
+Action: getViews
+--- 12:50:22 ---
+Action: getViews
+--- 12:50:23 ---
+Action: view
+--- 12:50:31 ---
+Action: getViews
+--- 12:50:43 ---
+Action: view
+--- 12:50:54 ---
+Action: getViews
+--- 12:51:00 ---
+Action: view
+--- 12:51:16 ---
+Action: getViews
+--- 12:51:21 ---
+Action: view
+--- 12:51:55 ---
+Action: view
+--- 12:51:56 ---
+Action: getViews
+--- 12:52:32 ---
+Action: getViews
+--- 12:52:33 ---
+Action: getViews
+--- 12:54:29 ---
+Action: getViews
+--- 12:54:31 ---
+Action: getViews
+--- 12:56:34 ---
+Action: view
+--- 12:57:39 ---
+Action: getViews
+--- 12:58:06 ---
+Action: view
+--- 12:58:12 ---
+Action: getViews
+--- 12:58:12 ---
+Action: getViews
+--- 12:59:03 ---
+Action: getViews
+--- 12:59:07 ---
+Action: getViews
+--- 12:59:20 ---
+Action: getViews
+--- 12:59:25 ---
+Action: getViews
+--- 13:00:04 ---
+Action: getViews
+--- 13:00:10 ---
+Action: getViews
+--- 13:00:17 ---
+Action: getViews
+--- 13:00:19 ---
+Action: getViews
+--- 13:00:37 ---
+Action: getViews
+--- 13:00:39 ---
+Action: getViews
+--- 13:00:46 ---
+Action: getViews
+--- 13:00:51 ---
+Action: getViews
+--- 13:00:57 ---
+Action: getViews
+--- 13:01:02 ---
+Action: getViews
+--- 13:01:03 ---
+Action: getViews
+--- 13:01:09 ---
+Action: getViews
+--- 13:01:16 ---
+Action: getViews
+--- 13:01:25 ---
+Action: getViews
+--- 13:01:41 ---
+Action: getViews
+--- 13:01:42 ---
+Action: view
+--- 13:01:45 ---
+Action: getViews
+--- 13:01:51 ---
+Action: getViews
+--- 13:01:58 ---
+Action: getViews
+--- 13:02:15 ---
+Action: getViews
+--- 13:02:20 ---
+Action: getViews
+--- 13:02:23 ---
+Action: getViews
+--- 13:02:24 ---
+Action: view
+--- 13:02:33 ---
+Action: getViews
+--- 13:02:40 ---
+Action: getViews
+--- 13:02:44 ---
+Action: getViews
+--- 13:02:53 ---
+Action: getViews
+--- 13:03:16 ---
+Action: getViews
+--- 13:03:19 ---
+Action: getViews
+--- 13:04:00 ---
+Action: getViews
+--- 13:04:04 ---
+Action: getViews
+--- 13:05:06 ---
+Action: getViews
+--- 13:05:10 ---
+Action: getViews
+--- 13:05:18 ---
+Action: getViews
+--- 13:05:35 ---
+Action: getViews
+--- 13:11:18 ---
+Action: getViews
+--- 13:11:23 ---
+Action: view
+--- 13:16:50 ---
+Action: getViews
+--- 13:17:34 ---
+Action: getViews
+--- 13:17:47 ---
+Action: getViews
+--- 13:17:51 ---
+Action: view
+--- 13:23:23 ---
+Action: getViews
+--- 13:37:40 ---
+Action: getViews
+--- 13:37:48 ---
+Action: view
+--- 13:37:50 ---
+Action: getViews
+--- 13:41:34 ---
+Action: getViews
+--- 13:41:46 ---
+Action: view
+--- 13:42:05 ---
+Action: getViews
+--- 13:45:11 ---
+Action: view
+--- 13:45:11 ---
+Action: view
+--- 13:45:15 ---
+Action: view
+--- 13:45:40 ---
+Action: getViews
+--- 13:45:50 ---
+Action: getViews
+--- 13:45:51 ---
+Action: getViews
+--- 13:45:58 ---
+Action: getViews
+--- 13:46:06 ---
+Action: getViews
+--- 13:46:08 ---
+Action: getViews
+--- 13:46:17 ---
+Action: getViews
+--- 13:46:37 ---
+Action: getViews
+--- 13:46:42 ---
+Action: getViews
+--- 13:46:43 ---
+Action: getViews
+--- 13:47:00 ---
+Action: getViews
+--- 13:47:01 ---
+Action: getViews
+--- 13:47:03 ---
+Action: getViews
+--- 13:47:05 ---
+Action: view
+--- 13:47:09 ---
+Action: view
+--- 13:47:10 ---
+Action: view
+--- 13:47:15 ---
+Action: getViews
+--- 13:47:16 ---
+Action: getViews
+--- 13:47:18 ---
+Action: getViews
+--- 13:47:19 ---
+Action: getViews
+--- 13:47:21 ---
+Action: view
+--- 13:47:33 ---
+Action: view
+--- 13:47:41 ---
+Action: view
+--- 13:47:46 ---
+Action: view
+--- 13:48:00 ---
+Action: getViews
+--- 13:48:15 ---
+Action: view
+--- 13:48:44 ---
+Action: getViews
+--- 13:49:10 ---
+Action: getViews
+--- 13:49:11 ---
+Action: getViews
+--- 13:49:35 ---
+Action: getViews
+--- 13:49:46 ---
+Action: getViews
+--- 13:49:53 ---
+Action: view
+--- 13:50:02 ---
+Action: getViews
+--- 13:50:07 ---
+Action: getViews
+--- 13:50:14 ---
+Action: getViews
+--- 13:50:19 ---
+Action: getViews
+--- 13:50:26 ---
+Action: getViews
+--- 13:50:31 ---
+Action: getViews
+--- 13:50:41 ---
+Action: view
+--- 13:51:22 ---
+Action: view
+--- 13:52:34 ---
+Action: getViews
+--- 13:55:03 ---
+Action: getViews
+--- 13:55:21 ---
+Action: view
+--- 13:55:34 ---
+Action: getViews
+--- 13:56:23 ---
+Action: view
+--- 13:56:30 ---
+Action: getViews
+--- 13:56:33 ---
+Action: getViews
+--- 13:56:48 ---
+Action: getViews
+--- 13:56:55 ---
+Action: view
+--- 13:57:12 ---
+Action: view
+--- 13:57:59 ---
+Action: getViews
+--- 13:58:27 ---
+Action: view
+--- 14:06:33 ---
+Action: view
+--- 14:07:24 ---
+Action: getViews
+--- 14:08:50 ---
+Action: getViews
+--- 14:08:56 ---
+Action: view
+--- 14:09:44 ---
+Action: getViews
+--- 14:09:57 ---
+Action: view
+--- 14:10:02 ---
+Action: getViews
+--- 14:11:28 ---
+Action: getViews
+--- 14:11:47 ---
+Action: view
+--- 14:11:55 ---
+Action: view
+--- 14:12:10 ---
+Action: getViews
+--- 14:12:13 ---
+Action: view
+--- 14:13:13 ---
+Action: getViews
+--- 14:13:32 ---
+Action: view
+--- 14:14:07 ---
+Action: getViews
+--- 14:15:00 ---
+Action: getViews
+--- 14:15:31 ---
+Action: view
+--- 14:16:47 ---
+Action: getViews
+--- 14:17:07 ---
+Action: view
+--- 14:18:01 ---
+Action: getViews
+--- 14:18:44 ---
+Action: getViews
+--- 14:18:46 ---
+Action: getViews
+--- 14:18:47 ---
+Action: view
+--- 14:24:07 ---
+Action: getViews
+--- 14:30:13 ---
+Action: getViews
+--- 14:30:27 ---
+Action: view
+--- 14:31:28 ---
+Action: getViews
+--- 14:31:51 ---
+Action: getViews
+--- 14:32:12 ---
+Action: getViews
+--- 14:32:54 ---
+Action: getViews
+--- 14:32:57 ---
+Action: view
+--- 14:33:14 ---
+Action: getViews
+--- 14:34:13 ---
+Action: getViews
+--- 14:35:11 ---
+Action: getViews
+--- 14:35:15 ---
+Action: view
+--- 14:35:29 ---
+Action: getViews
+--- 14:35:54 ---
+Action: getViews
+--- 14:36:12 ---
+Action: getViews
+--- 14:37:02 ---
+Action: getViews
+--- 14:37:18 ---
+Action: getViews
+--- 14:37:28 ---
+Action: view
+--- 14:37:37 ---
+Action: getViews
+--- 14:37:49 ---
+Action: getViews
+--- 14:38:05 ---
+Action: getViews
+--- 14:38:58 ---
+Action: view
+--- 14:39:19 ---
+Action: getViews
+--- 14:39:23 ---
+Action: getViews
+--- 14:40:08 ---
+Action: view
+--- 14:40:31 ---
+Action: getViews
+--- 14:40:40 ---
+Action: getViews
+--- 14:40:57 ---
+Action: getViews
+--- 14:41:21 ---
+Action: getViews
+--- 14:41:26 ---
+Action: view
+--- 14:41:38 ---
+Action: getViews
+--- 14:41:48 ---
+Action: getViews
+--- 14:42:25 ---
+Action: getViews
+--- 14:42:46 ---
+Action: getViews
+--- 14:43:11 ---
+Action: getViews
+--- 14:43:13 ---
+Action: view
+--- 14:43:19 ---
+Action: getViews
+--- 14:43:28 ---
+Action: view
+--- 14:43:43 ---
+Action: getViews
+--- 14:43:53 ---
+Action: view
+--- 14:44:17 ---
+Action: getViews
+--- 14:44:30 ---
+Action: getViews
+--- 14:44:38 ---
+Action: getViews
+--- 14:44:46 ---
+Action: getViews
+--- 14:45:03 ---
+Action: getViews
+--- 14:45:05 ---
+Action: getViews
+--- 14:45:19 ---
+Action: getViews
+--- 14:48:08 ---
+Action: getViews
+--- 14:48:18 ---
+Action: view
+--- 14:48:28 ---
+Action: getViews
+--- 14:48:40 ---
+Action: getViews
+--- 14:48:49 ---
+Action: getViews
+--- 14:48:52 ---
+Action: view
+--- 14:52:34 ---
+Action: getViews
+--- 14:55:13 ---
+Action: getViews
+--- 14:56:54 ---
+Action: view
+--- 14:56:54 ---
+Action: view
+--- 14:57:45 ---
+Action: getViews
+--- 14:58:19 ---
+Action: view
+--- 14:59:21 ---
+Action: getViews
+--- 15:00:08 ---
+Action: getViews
+--- 15:00:23 ---
+Action: getViews
+--- 15:00:25 ---
+Action: view
+--- 15:00:27 ---
+Action: view
+--- 15:01:21 ---
+Action: getViews
+--- 15:01:22 ---
+Action: getViews
+--- 15:01:26 ---
+Action: view
+--- 15:01:29 ---
+Action: getViews
+--- 15:01:40 ---
+Action: getViews
+--- 15:02:07 ---
+Action: getViews
+--- 15:02:19 ---
+Action: getViews
+--- 15:02:54 ---
+Action: getViews
+--- 15:03:14 ---
+Action: getViews
+--- 15:03:18 ---
+Action: view
+--- 15:03:18 ---
+Action: view
+--- 15:03:32 ---
+Action: getViews
+--- 15:03:39 ---
+Action: getViews
+--- 15:03:41 ---
+Action: getViews
+--- 15:03:47 ---
+Action: view
+--- 15:03:55 ---
+Action: getViews
+--- 15:03:57 ---
+Action: view
+--- 15:04:13 ---
+Action: getViews
+--- 15:04:24 ---
+Action: view
+--- 15:04:27 ---
+Action: getViews
+--- 15:04:35 ---
+Action: getViews
+--- 15:04:38 ---
+Action: getViews
+--- 15:04:52 ---
+Action: view
+--- 15:04:54 ---
+Action: view
+--- 15:04:55 ---
+Action: getViews
+--- 15:05:20 ---
+Action: getViews
+--- 15:05:30 ---
+Action: view
+--- 15:05:33 ---
+Action: getViews
+--- 15:06:06 ---
+Action: getViews
+--- 15:06:19 ---
+Action: view
+--- 15:08:05 ---
+Action: getViews
+--- 15:08:32 ---
+Action: getViews
+--- 15:08:40 ---
+Action: view
+--- 15:08:46 ---
+Action: getViews
+--- 15:09:01 ---
+Action: view
+--- 15:09:07 ---
+Action: getViews
+--- 15:09:20 ---
+Action: view
+--- 15:09:32 ---
+Action: getViews
+--- 15:09:53 ---
+Action: view
+--- 15:10:04 ---
+Action: getViews
+--- 15:10:06 ---
+Action: getViews
+--- 15:10:08 ---
+Action: getViews
+--- 15:10:09 ---
+Action: getViews
+--- 15:10:09 ---
+Action: getViews
+--- 15:10:11 ---
+Action: view
+--- 15:10:19 ---
+Action: getViews
+--- 15:10:25 ---
+Action: view
+--- 15:11:15 ---
+Action: getViews
+--- 15:11:28 ---
+Action: view
+--- 15:11:33 ---
+Action: view
+--- 15:11:57 ---
+Action: getViews
+--- 15:12:41 ---
+Action: getViews
+--- 15:12:54 ---
+Action: getViews
+--- 15:13:21 ---
+Action: getViews
+--- 15:13:52 ---
+Action: getViews
+--- 15:13:55 ---
+Action: getViews
+--- 15:14:20 ---
+Action: view
+--- 15:14:35 ---
+Action: getViews
+--- 15:14:41 ---
+Action: view
+--- 15:14:48 ---
+Action: getViews
+--- 15:14:52 ---
+Action: view
+--- 15:15:28 ---
+Action: view
+--- 15:15:45 ---
+Action: getViews
+--- 15:15:53 ---
+Action: view
+--- 15:16:09 ---
+Action: getViews
+--- 15:16:27 ---
+Action: getViews
+--- 15:17:58 ---
+Action: getViews
+--- 15:18:00 ---
+Action: getViews
+--- 15:26:19 ---
+Action: getViews
+--- 15:26:22 ---
+Action: view
+--- 15:28:44 ---
+Action: getViews
+--- 15:28:48 ---
+Action: view
+--- 15:36:12 ---
+Action: getViews
+--- 15:36:17 ---
+Action: getViews
+--- 15:36:20 ---
+Action: getViews
+--- 15:36:30 ---
+Action: getViews
+--- 15:38:20 ---
+Action: getViews
+--- 15:39:18 ---
+Action: view
+--- 15:41:17 ---
+Action: getViews
+--- 15:41:53 ---
+Action: view
+--- 15:42:13 ---
+Action: getViews
+--- 15:42:21 ---
+Action: getViews
+--- 15:42:37 ---
+Action: getViews
+--- 15:43:01 ---
+Action: getViews
+--- 15:43:51 ---
+Action: view
+--- 15:44:02 ---
+Action: getViews
+--- 15:44:09 ---
+Action: getViews
+--- 15:44:33 ---
+Action: getViews
+--- 15:44:45 ---
+Action: view
+--- 15:44:51 ---
+Action: view
+--- 15:45:00 ---
+Action: getViews
+--- 15:45:12 ---
+Action: view
+--- 15:45:33 ---
+Action: getViews
+--- 15:45:37 ---
+Action: getViews
+--- 15:45:47 ---
+Action: getViews
+--- 15:46:13 ---
+Action: getViews
+--- 15:46:13 ---
+Action: getViews
+--- 15:46:19 ---
+Action: getViews
+--- 15:46:26 ---
+Action: view
+--- 15:46:45 ---
+Action: getViews
+--- 15:47:03 ---
+Action: getViews
+--- 15:47:03 ---
+Action: getViews
+--- 15:47:32 ---
+Action: getViews
+--- 15:47:53 ---
+Action: getViews
+--- 15:48:33 ---
+Action: view
+--- 15:49:12 ---
+Action: getViews
+--- 15:50:04 ---
+Action: view
+--- 15:50:27 ---
+Action: getViews
+--- 15:50:28 ---
+Action: view
+--- 15:50:34 ---
+Action: getViews
+--- 15:50:50 ---
+Action: getViews
+--- 15:52:13 ---
+Action: getViews
+--- 15:52:38 ---
+Action: getViews
+--- 15:52:56 ---
+Action: getViews
+--- 15:53:13 ---
+Action: getViews
+--- 15:53:36 ---
+Action: getViews
+--- 15:53:38 ---
+Action: getViews
+--- 15:53:45 ---
+Action: view
+--- 15:54:07 ---
+Action: getViews
+--- 15:54:27 ---
+Action: getViews
+--- 15:54:34 ---
+Action: getViews
+--- 15:54:40 ---
+Action: getViews
+--- 15:54:46 ---
+Action: view
+--- 15:55:13 ---
+Action: getViews
+--- 15:55:23 ---
+Action: getViews
+--- 15:55:34 ---
+Action: getViews
+--- 15:55:36 ---
+Action: getViews
+--- 15:55:49 ---
+Action: getViews
+--- 15:56:55 ---
+Action: getViews
+--- 15:56:59 ---
+Action: getViews
+--- 15:57:15 ---
+Action: getViews
+--- 15:57:19 ---
+Action: getViews
+--- 15:57:29 ---
+Action: view
+--- 15:57:37 ---
+Action: getViews
+--- 15:57:52 ---
+Action: getViews
+--- 15:57:52 ---
+Action: getViews
+--- 15:57:54 ---
+Action: getViews
+--- 15:58:21 ---
+Action: getViews
+--- 15:58:51 ---
+Action: getViews
+--- 15:59:05 ---
+Action: getViews
+--- 15:59:16 ---
+Action: getViews
+--- 15:59:38 ---
+Action: getViews
+--- 15:59:55 ---
+Action: getViews
+--- 16:00:06 ---
+Action: getViews
+--- 16:00:27 ---
+Action: getViews
+--- 16:00:50 ---
+Action: getViews
+--- 16:00:57 ---
+Action: getViews
+--- 16:01:02 ---
+Action: getViews
+--- 16:02:48 ---
+Action: getViews
+--- 16:03:50 ---
+Action: getViews
+--- 16:04:12 ---
+Action: getViews
+--- 16:04:18 ---
+Action: view
+--- 16:04:31 ---
+Action: getViews
+--- 16:05:46 ---
+Action: getViews
+--- 16:06:13 ---
+Action: view
+--- 16:06:13 ---
+Action: getViews
+--- 16:06:24 ---
+Action: getViews
+--- 16:06:47 ---
+Action: view
+--- 16:07:48 ---
+Action: getViews
+--- 16:07:57 ---
+Action: view
+--- 16:08:34 ---
+Action: getViews
+--- 16:08:45 ---
+Action: getViews
+--- 16:09:25 ---
+Action: getViews
+--- 16:09:36 ---
+Action: view
+--- 16:09:42 ---
+Action: view
+--- 16:09:44 ---
+Action: getViews
+--- 16:09:44 ---
+Action: getViews
+--- 16:09:45 ---
+Action: view
+--- 16:09:49 ---
+Action: view
+--- 16:09:52 ---
+Action: view
+--- 16:09:59 ---
+Action: getViews
+--- 16:10:03 ---
+Action: getViews
+--- 16:10:17 ---
+Action: getViews
+--- 16:10:29 ---
+Action: getViews
+--- 16:11:08 ---
+Action: getViews
+--- 16:12:42 ---
+Action: getViews
+--- 16:13:33 ---
+Action: getViews
+--- 16:14:07 ---
+Action: getViews
+--- 16:14:11 ---
+Action: getViews
+--- 16:16:11 ---
+Action: getViews
+--- 16:16:25 ---
+Action: getViews
+--- 16:16:39 ---
+Action: getViews
+--- 16:17:23 ---
+Action: getViews
+--- 16:18:57 ---
+Action: getViews
+--- 16:19:24 ---
+Action: getViews
+--- 16:19:37 ---
+Action: getViews
+--- 16:19:40 ---
+Action: getViews
+--- 16:20:00 ---
+Action: getViews
+--- 16:20:02 ---
+Action: view
+--- 16:20:40 ---
+Action: getViews
+--- 16:20:48 ---
+Action: view
+--- 16:21:44 ---
+Action: getViews
+--- 16:21:57 ---
+Action: view
+--- 16:22:14 ---
+Action: getViews
+--- 16:22:29 ---
+Action: getViews
+--- 16:22:32 ---
+Action: getViews
+--- 16:22:33 ---
+Action: getViews
+--- 16:22:40 ---
+Action: view
+--- 16:23:25 ---
+Action: getViews
+--- 16:23:41 ---
+Action: getViews
+--- 16:23:45 ---
+Action: view
+--- 16:24:05 ---
+Action: view
+--- 16:24:42 ---
+Action: getViews
+--- 16:24:43 ---
+Action: getViews
+--- 16:24:50 ---
+Action: view
+--- 16:24:59 ---
+Action: getViews
+--- 16:24:59 ---
+Action: getViews
+--- 16:25:44 ---
+Action: getViews
