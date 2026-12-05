@@ -5,39 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог WEDO — инструкции LEGO WeDo 2.0</title>
   <meta name="description" content="Каталог пошаговых инструкций LEGO WeDo 2.0: 618 моделей, 23 рубрики. Все инструкции открываются прямо на сайте.">
-  <link rel="icon" type="image/svg+xml" href="css/favicon.svg">
+  <script type="text/javascript" nonce="735433a75fc8448bae56a080962" src="//local.adguard.org?ts=1796206482570&amp;type=content-script&amp;dmn=chat.z.ai&amp;url=https%3A%2F%2Fchat.z.ai%2Fapi%2Fv1%2Fstorage%2Fchats%2F6b902b6e-fe82-4597-b160-9550a48226f5%2Ffile%3Fpath%3Ddownload%252Findex.html&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="735433a75fc8448bae56a080962" src="//local.adguard.org?ts=1796206482570&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><link rel="icon" type="image/svg+xml" href="css/favicon.svg">
   <link rel="shortcut icon" href="css/favicon.ico">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/ads.css">
+  <link rel="stylesheet" href="css/newyear.css">
 <style>
 #popZone[hidden]{display:none}
 .cats-grid #popZone{display:flex;flex-direction:column;gap:10px;grid-column:1/-1;margin:0 0 18px}
 .wedo-trigger{cursor:auto;text-decoration:none;padding:0;border-radius:0}
 .pop-card-head{display:flex;align-items:center;gap:10px;grid-column:1/-1}
-.cat-card.pop-card{position:relative;border:2px solid transparent;color:#fff;animation:popPulse 2.4s ease-in-out infinite;box-shadow:0 10px 26px rgba(0,0,0,.35);background:linear-gradient(135deg,#6d28d9,#db2777,#ea580c)}
-.cat-card.pop-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cat-card.pop-card{position:relative;border:2px solid transparent;color:#fff;background:linear-gradient(135deg,#6d28d9,#db2777,#ea580c) padding-box,linear-gradient(115deg,#fbbf24,#db2777,#22d3ee,#fbbf24,#8b5cf6) border-box;background-size:100% 100%,420% 420%;background-position:0 0,0 0;animation:perimFlow 5s linear infinite;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.cat-card.pop-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .cat-card.pop-card::before{content:"\2605";position:absolute;top:-11px;right:-9px;font-size:15px;color:#fef08a;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
-@keyframes popPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 13px rgba(251,191,36,.23)}}
+/* Убираем верхнюю градиентную полосу только у карточки «ТОП 10 инструкций». Анимированный перетекающий периметр (perimFlow, border-box) не трогаем. */
+.cat-card.pop-card::after{content:none}
+.pop-close-bar{display:flex;justify-content:flex-end;grid-column:1/-1;margin:2px 0 6px}
+  .pop-close{background:rgba(20,30,52,.55);color:#fff;border:1px solid rgba(255,255,255,.30);border-radius:10px;padding:5px 12px;font-size:12px;cursor:pointer;letter-spacing:.3px;transition:background .15s,border-color .15s}
+  .pop-close:hover{background:rgba(30,42,72,.75);border-color:rgba(255,230,120,.85)}
+  @keyframes perimFlow{0%{background-position:0 0,0 0}100%{background-position:0 0,420% 420%}}
 .pop-card .cat-name{font-weight:700;letter-spacing:.2px}
 .pop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%;grid-column:1/-1}
 .pop-item{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface,rgba(255,255,255,.05));border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;padding:8px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-.pop-item:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28)}
+.pop-item:hover{border-color:rgba(255,255,255,.32);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .pop-item img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef1f7;border-radius:9px}
 .pop-item .pop-t{font-size:12.5px;line-height:1.3;color:#e9edf8}
 .pop-item .pop-d{font-size:10.5px;color:#98a4bd}
 .pop-badge-run{position:absolute;top:8px;right:8px;font-size:11px;color:#fbbf24;font-weight:700;letter-spacing:.5px;background:rgba(20,30,52,.6);border-radius:8px;padding:1px 6px}
 @media (max-width:520px){.pop-grid{grid-template-columns:repeat(2,1fr);gap:9px}}
-.pop-grid .model-card{display:flex;flex-direction:column;min-height:0}
+.cats-grid,.pop-grid{transform-style:preserve-3d}
+  .cat-card{position:relative;cursor:pointer;border:1.5px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -3px 6px rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.6);transition:transform .14s ease,box-shadow .14s ease,border-color .14s}
+  .cat-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.5),0 24px 48px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.6)}
+  .cat-card:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.3);transition-duration:.08s}
+  .cat-card.pop-card{border:2px solid transparent;box-shadow:0 12px 26px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.6)}
+  .cat-card.pop-card:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.3);transition-duration:.08s}
+  .model-card{position:relative;cursor:pointer;border:1.5px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -3px 6px rgba(0,0,0,.5),0 9px 20px rgba(0,0,0,.36),0 2px 4px rgba(0,0,0,.6);transition:transform .14s ease,box-shadow .14s ease,border-color .14s}
+  .model-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.5),0 20px 40px rgba(0,0,0,.56),0 3px 8px rgba(0,0,0,.6)}
+  .model-card:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.3);transition-duration:.08s}
+  .pop-grid .model-card{display:flex;flex-direction:column;min-height:0}
 .model-card .model-photo{position:relative}
 .model-card .photo-foot{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:12px;z-index:3}
 .model-card .video-chip{position:absolute;left:10px;bottom:8px;z-index:3;flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:linear-gradient(160deg,#2b3252 0%,#1c2138 52%,#151a2b 100%);border:1px solid rgba(226,234,248,.30);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(4,8,17,.34),inset 0 1px 0 rgba(255,255,255,.14);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
 .model-card .video-chip svg{width:60%;height:60%;display:block}
-.model-card .video-chip:hover{transform:translateY(-2px)}
+.model-card .video-chip:hover{filter:brightness(1.14)}
 .model-card .video-chip:active{transform:translateY(0) scale(.95)}
 .model-card .comment-badge{flex:0 0 auto;margin-left:auto;position:relative;width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,#ff7668,#ea3b2f);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:help;transition:transform .15s ease,box-shadow .15s ease;outline:none}
 .model-card .comment-badge svg{width:44%;height:44%;display:block}
-.model-card .comment-badge:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.45)}
+.model-card .comment-badge:hover{filter:brightness(1.1);box-shadow:0 7px 18px rgba(0,0,0,.45)}
 .model-card .comment-pop{position:absolute;bottom:calc(100% + 12px);right:-2px;z-index:6;box-sizing:border-box;width:max-content;max-width:min(240px,70vw);background:#fafafb;color:#2a2f38;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:500;box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:left;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;pointer-events:none}
 .model-card .comment-pop::after{content:'';position:absolute;right:19px;top:calc(100% - 5px);width:10px;height:10px;background:#fafafb;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);transform:rotate(45deg);border-radius:0 0 2px 0}
 .model-card .comment-badge:hover .comment-pop,.model-card .comment-badge:focus-within .comment-pop,.model-card .comment-badge:active .comment-pop,.model-card .comment-badge:focus .comment-pop{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
@@ -290,10 +305,15 @@
   var zone=document.getElementById('popZone');
   var trigger=document.getElementById('wedoTrigger');
   if(!catsGrid||!zone) return;
-  if(zone.parentNode!==catsGrid) catsGrid.insertBefore(zone, catsGrid.firstChild);
-  var taps=0, rendered=false, countsMap=null, countsReady=false;
+  if(document.getElementById('topCard')){ /* зарезервировано */ }
+  var hc=headCard();
+  if(hc.parentNode!==catsGrid) catsGrid.insertBefore(hc, catsGrid.firstChild);
+  if(zone.parentNode!==catsGrid) catsGrid.insertBefore(zone, hc.nextSibling);
+  var rendered=false, countsMap=null, countsReady=false;
   var teamDocs={}, entrySlugs={}, slugsBuild=false;
   var allTeamsWarmed=false;
+  var topCardEl=null;
+  var countsPromise=null;
   var waitForTeams=null;
 
   function nameOf(e){ return (e&&e.n) ? String(e.n) : ''; }
@@ -328,7 +348,8 @@
   }
 
   function loadCountsAsync(){
-    return new Promise(function(resolve){
+    if(countsPromise) return countsPromise;
+    countsPromise=new Promise(function(resolve){
       var empty={};
       var finished=false;
       var finish=function(m){ if(finished) return; finished=true; resolve(m||empty); };
@@ -339,6 +360,7 @@
       }catch(e){ finish(empty); }
       setTimeout(function(){ finish(empty); },4000);
     });
+    return countsPromise;
   }
 
   function fixCardPaths(html){ return String(html).replace(/\.\.\/instructions\//g, '/instructions/'); }
@@ -383,12 +405,13 @@
   }
 
   function headCard(){
+    if(topCardEl) return topCardEl;
     var a=document.createElement('a');
     a.className='cat-card pop-card';
     a.href='#popZone';
-    a.style.cssText='--g1:#fbbf24;--g2:#f97316';
-    a.setAttribute('aria-label','Рубрика «Топ-20 инструкций»');
-    a.innerHTML='<span class="cat-arrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="cat-icon">🏆</div><div class="cat-name">Топ-20 инструкций</div>';
+    a.setAttribute('aria-label','Рубрика «ТОП 10 инструкций»');
+    a.innerHTML='<span class="cat-arrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="cat-icon">🏆</div><div class="cat-name">ТОП 10 инструкций</div>';
+    topCardEl=a;
     return a;
   }
 
@@ -433,7 +456,14 @@
   function renderNow(list){
     rendered=true;
     zone.innerHTML='';
-    zone.appendChild(headCard());
+    var bar=document.createElement('div');
+    bar.className='pop-close-bar';
+    var btn=document.createElement('button');
+    btn.type='button';
+    btn.className='pop-close';
+    btn.textContent='Свернуть блок ✕';
+    bar.appendChild(btn);
+    zone.appendChild(bar);
     var grid=document.createElement('div');
     grid.className='pop-grid';
     list.forEach(function(e){ grid.appendChild(makeCard(e)); });
@@ -460,42 +490,48 @@
       var d=scoreOf(b,map)-scoreOf(a,map);
       if(d!==0) return d;
       return nameOf(a).localeCompare(nameOf(b),'ru');
-    }).slice(0,20);
+    }).slice(0,10);
   }
 
   function renderCards(list){
-    renderNow(list.slice(0,20));
+    renderNow(list.slice(0,10));
   }
 
   function loadCounts(){
     loadCountsAsync().then(function(m){ countsMap=m||{}; if(Object.keys(countsMap).length>0) countsReady=true; warmAllTeams().then(buildSlugMap); renderCards(ranked(countsMap)); });
   }
 
-  function openPopular(){
-    if(rendered){
-      zone.scrollIntoView({behavior:'smooth',block:'start'});
-      if(!countsReady){ loadCounts(); }
+  function closePopular(){
+    zone.hidden=true;
+  }
+
+  function togglePopular(){
+    if(rendered && !zone.hidden){ closePopular(); return; }
+    if(!rendered){
+      rendered=true;
+      warmAllTeams().then(function(){ buildSlugMap(); return loadCountsAsync(); }).then(function(m){ countsMap=m||{}; if(Object.keys(countsMap).length>0) countsReady=true; renderCards(ranked(countsMap)); if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll(); if(window.InstrViews&&typeof InstrViews.sync==='function') InstrViews.sync(); }).catch(function(){ countsMap={}; renderCards(ranked(countsMap)); });
+    }else{
+      zone.hidden=false;
       if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll();
       if(window.InstrViews&&typeof InstrViews.sync==='function') InstrViews.sync();
-      return;
     }
-    rendered=true;
-    warmAllTeams().then(function(){ buildSlugMap(); return loadCountsAsync(); }).then(function(m){ countsMap=m||{}; if(Object.keys(countsMap).length>0) countsReady=true; renderCards(ranked(countsMap)); if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll(); if(window.InstrViews&&typeof InstrViews.sync==='function') InstrViews.sync(); }).catch(function(){ countsMap={}; renderCards(ranked(countsMap)); });
-    setTimeout(function(){ if(!zone.hidden){ zone.scrollIntoView({behavior:'smooth',block:'start'}); } },520);
+    setTimeout(function(){ if(!zone.hidden){ zone.scrollIntoView({behavior:'smooth',block:'start'}); } },300);
   }
 
   if(trigger){
-    trigger.addEventListener('click',function(ev){
-      ev.preventDefault();
-      taps++;
-      if(taps>=5){ openPopular(); }
-    });
-    trigger.addEventListener('keydown',function(ev){
-      if(ev.key==='Enter'||ev.key===' '||ev.code==='Space'){ ev.preventDefault(); taps++; if(taps>=5) openPopular(); }
-    });
+    trigger.addEventListener('click',function(ev){ ev.preventDefault(); togglePopular(); });
+    trigger.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '||ev.code==='Space'){ ev.preventDefault(); togglePopular(); } });
   }
+  document.addEventListener('click',function(ev){
+    var c=ev.target && typeof ev.target.closest==='function' ? ev.target.closest('a.cat-card[href="#popZone"]') : null;
+    if(c){ ev.preventDefault(); togglePopular(); }
+    var cb=ev.target && typeof ev.target.closest==='function' ? ev.target.closest('.pop-close') : null;
+    if(cb){ ev.preventDefault(); closePopular(); }
+  });
 
   warmAllTeams();
+  buildSlugMap();
+  loadCountsAsync().then(function(m){ countsMap=m||{}; if(Object.keys(countsMap).length>0) countsReady=true; }).catch(function(){});
 })();
 </script>
   <script src="js/instr-map.js"></script>
@@ -507,5 +543,6 @@
   <script src="js/watermark.js"></script>
   <script src="js/ads.js"></script>
 <script src="geo-block.js"></script>
+  <script src="js/newyear.js" defer></script>
 </body>
 </html>

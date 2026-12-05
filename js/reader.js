@@ -22,6 +22,45 @@
   var fitBtn = document.getElementById('rdFit');
   if (!img || !viewport) return;
 
+  var footEl = document.querySelector('footer.rd-foot');
+  var jumpWrap = null, jumpInput = null;
+  if (footEl) {
+    jumpWrap = document.createElement('span');
+    jumpWrap.className = 'rd-jump';
+    jumpWrap.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:10px;flex-shrink:0';
+    if (!document.getElementById('rdNoSpin')) {
+      var noSpin = document.createElement('style');
+      noSpin.id = 'rdNoSpin';
+      noSpin.textContent = 'input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;display:inline-block}input[type=number]{-moz-appearance:textfield}input[type=number]::-moz-number-spin-up,input[type=number]::-moz-number-spin-down{-moz-appearance:none}';
+      document.head.appendChild(noSpin);
+    }
+    var inp = document.createElement('input');
+    inp.type = 'number';
+    inp.inputMode = 'numeric';
+    inp.min = 1;
+    inp.max = total;
+    inp.value = 1;
+    inp.style.cssText = 'width:64px;padding:3px 6px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(20,30,52,.55);color:#e9edf8;font-size:13px;text-align:center;-moz-appearance:textfield;-webkit-appearance:none';
+    inp.setAttribute('aria-label', 'Перейти к слайду');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Перейти';
+    btn.style.cssText = 'cursor:pointer;border:1px solid rgba(255,255,255,.30);border-radius:8px;background:rgba(20,30,52,.55);color:#fff;padding:3px 10px;font-size:12px';
+    btn.addEventListener('click', function () { doJump(); });
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { doJump(); } });
+    jumpWrap.appendChild(inp);
+    jumpWrap.appendChild(btn);
+    footEl.appendChild(jumpWrap);
+    jumpInput = inp;
+  }
+  function doJump() {
+    if (!jumpInput) return;
+    var v = parseInt(jumpInput.value, 10);
+    if (isNaN(v)) return;
+    goTo(clamp(v - 1, 0, total - 1));
+  }
+  function syncJump() { if (jumpInput) { jumpInput.max = total; jumpInput.value = index + 1; } }
+
   var index = 0;
   var scale = 1;
   var tx = 0;
@@ -78,6 +117,7 @@
 
   function updateChrome() {
     curEl.textContent = index + 1;
+    syncJump();
     totalEl.textContent = total;
     barEl.style.width = ((index + 1) / total * 100).toFixed(2) + '%';
     prevBtn.disabled = index <= 0;
@@ -137,6 +177,7 @@
     else if (k === '+' || k === '=') { e.preventDefault(); setScale(scale * 1.25); }
     else if (k === '-' || k === '_') { e.preventDefault(); setScale(scale / 1.25); }
     else if (k === '0') { e.preventDefault(); resetZoom(); }
+    else if (k === 'g' || k === 'G') { if (jumpInput) { jumpInput.focus(); jumpInput.select(); } }
   });
 
   /* ---------- колесо ---------- */

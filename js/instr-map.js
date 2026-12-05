@@ -444,6 +444,8 @@ window.WEDO_SLUG_MAP = {
   "shagauschie-7.htm#m556":"shagauschiy-robot-556",
   "shagauschie-7.htm#m585":"shagauschiy-robot-585",
   "shagauschie-7.htm#m67":"miolaniya-67",
+  "shagauschie-7.htm#mx2":"zauropod-60",
+  "shagauschie-7.htm#m60":"zauropod-60",
   "spetstehnika-10.htm#m249":"kombain-249",
   "spetstehnika-10.htm#m250":"kombain-250",
   "spetstehnika-10.htm#m251":"kombain-251",

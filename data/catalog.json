@@ -1021,9 +1021,9 @@
    "name": "Межзвёздный корабль",
    "slug": "mezhzvezdnyi-korabl-560",
    "img": "../instructions/images/560.webp",
-   "difficulty": "",
+   "difficulty": "Средний",
    "comment": "",
-   "video": "#",
+   "video": "https://rutube.ru/shorts/ceff8211e5ab0bfa6ccb6da6c8716041/",
    "video_source": ""
   },
   {
@@ -3457,7 +3457,7 @@
    "name": "Олень Снежок",
    "slug": "olen-snejok-527",
    "img": "../instructions/images/527.webp",
-   "difficulty": "Средний",
+   "difficulty": "Сложный",
    "comment": "",
    "video": "https://rutube.ru/shorts/2205815a800c9db45a12f87fb92ba4e8/",
    "video_source": "cat+num"

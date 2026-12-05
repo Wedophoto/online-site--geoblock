@@ -32,6 +32,7 @@ $dataFile = $rootDir . '/data/database.json';
 $viewsFile = $rootDir . '/data/views.json';          // накопитель просмотров: {"views": {"<slug>": N}}
 $viewsCooldownFile = $rootDir . '/data/views_cooldown.json'; // кулдаун учёта: ip:slug → timestamp
 $viewsCooldownSec = 300;                              // один и тот же slug с одного IP не чаще раза в 5 минут
+$catalogFile = $rootDir . '/data/catalog.json';       // источник карточек каталога (правит админка)
 $blogDir = $rootDir . '/blog/';
 $templateFile = $rootDir . '/templates/post_template.html';
 $uploadDir = $rootDir . '/uploads/';
@@ -132,6 +133,142 @@ function viewsCooldownTouch($file, $key)
   }
   $data[$key] = time();
   file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+}
+
+/* --- АДМИНКА: авторизация (cookie-сессия, sha256 как в geo-block) --- */
+
+$adminAuthFile = $rootDir . '/admin/.auth.json';
+$adminCookie = 'adm_t';
+
+function admHash($login, $pass)
+{
+  return hash('sha256', $login . '|' . $pass);
+}
+
+function admCookieSign($login, $exp)
+{
+  return hash('sha256', 'adm|' . GEOBLOCK_SECRET . '|' . $login . '|' . $exp);
+}
+
+function admCookieValue($login)
+{
+  $exp = time() + 8 * 3600;
+  return $login . ':' . $exp . ':' . admCookieSign($login, $exp);
+}
+
+function admSetCookie($name, $value, $exp)
+{
+  $opts = array(
+    'path' => '/', 'samesite' => 'Lax',
+    'secure' => geoblock_is_https(), 'httponly' => false,
+  );
+  if (PHP_VERSION_ID >= 70300) { $opts['expires'] = $exp; } else { $opts['expire'] = $exp; }
+  setcookie($name, $value, $opts);
+}
+
+function admCheck()
+{
+  global $adminCookie;
+  $c = isset($_COOKIE[$adminCookie]) ? (string)$_COOKIE[$adminCookie] : '';
+  $parts = explode(':', $c);
+  if (count($parts) !== 3)
+    return '';
+  list($login, $exp, $sig) = $parts;
+  if ($login === '' || !is_numeric($exp) || (int)$exp < time())
+    return '';
+  if (hash_equals(admCookieSign($login, (int)$exp), $sig))
+    return $login;
+  return '';
+}
+
+function admRequire()
+{
+  if (admCheck() !== '') return;
+  header('Content-Type: application/json');
+  http_response_code(401);
+  echo json_encode(['success' => false, 'message' => 'Не авторизован']);
+  exit;
+}
+
+function loadAdminAuth()
+{
+  global $adminAuthFile;
+  if (!file_exists($adminAuthFile))
+    return ['login' => '', 'hash' => ''];
+  $d = json_decode(file_get_contents($adminAuthFile), true);
+  return is_array($d) ? $d : ['login' => '', 'hash' => ''];
+}
+
+function catalogLoad()
+{
+  global $catalogFile;
+  if (!file_exists($catalogFile))
+    return [];
+  $d = json_decode(file_get_contents($catalogFile), true);
+  return is_array($d) ? $d : [];
+}
+
+function catalogSave($data)
+{
+  global $catalogFile;
+  $fp = fopen($catalogFile, 'c+');
+  if (flock($fp, LOCK_EX)) {
+    ftruncate($fp, 0);
+    fwrite($fp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    flock($fp, LOCK_UN);
+  }
+  fclose($fp);
+}
+
+/* Патч карточки прямо в статической странице рубрики (teams/<x>.htm):
+   заголовок | блок сложности | видео-чип в фото карточки id="m<num>". */
+function patchCardArticle($html, $num, $title, $diff, $video)
+{
+  $start = strpos($html, 'id="m' . $num . '"');
+  if ($start === false || $start < 60) return $html;
+  $open = strrpos(substr($html, 0, $start), '<article');
+  $close = strpos($html, '</article>', $start);
+  if ($open === false || $close === false) return $html;
+  $inner = substr($html, $open, $close - $open + 9);
+
+  // название (одинарные кавычки в title как в исходной разметке)
+  $tEsc = htmlspecialchars($title, ENT_QUOTES);
+  $inner = preg_replace_callback(
+    "/<h3 class=\"model-title\" title='[^']*'>[^<]*<\\/h3>/",
+    function () use ($tEsc) { return "<h3 class=\"model-title\" title='" . $tEsc . "'>" . $tEsc . "</h3>"; },
+    $inner
+  );
+
+  // блок сложности
+  $diffRe = '/<div class="diff(?:-none)?"[^>]*>(?:<div class="diff-seg"[^>]*>.*?<\\/div>\\s*){0,3}<\\/div>\\s*/s';
+  if ($diff === '') {
+    $inner = preg_replace($diffRe, '<div class="diff-none">уровень не указан</div>', $inner, 1);
+  } else {
+    $cls = ['Начальный' => 'd1', 'Средний' => 'd2', 'Сложный' => 'd3'];
+    $seg = function ($name, $on) { return '<div class="diff-seg' . ($on ? ' on ' . $on : '') . '" data-level="' . $name . '">' . $name . '</div>'; };
+    $blk = '<div class="diff" role="img" aria-label="Сложность: ' . $diff . '">'
+      . $seg('Начальный', $diff === 'Начальный' ? 'd1' : '')
+      . $seg('Средний', $diff === 'Средний' ? 'd2' : '')
+      . $seg('Сложный', $diff === 'Сложный' ? 'd3' : '') . '</div>';
+    $inner = preg_replace($diffRe, $blk, $inner, 1);
+  }
+
+  // видео-чип
+  $hasChip = strpos($inner, 'class="video-chip"') !== false;
+  if ($video !== '' && preg_match('/^https?:\\/\\//', $video)) {
+    $chip = '<a class="video-chip" href="' . htmlspecialchars($video, ENT_QUOTES) . '" target="_blank" rel="noopener" title="Смотреть видео" aria-label="Смотреть видео">'
+      . '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      . '<rect x="3.1" y="7" width="12.7" height="9.9" rx="3"/><path d="M16.6 12 20.4 8.6v6.8z"/><rect x="20.9" y="8.6" width="1.1" height="6.8" rx="0.55"/></svg></a>';
+    if ($hasChip) {
+      $inner = preg_replace('/<a class="video-chip"[^>]*>.*?<\\/a>\\s*/s', $chip, $inner, 1);
+    } else {
+      $inner = preg_replace('/(<img[^>]*>)/s', '$1' . $chip, $inner, 1);
+    }
+  } elseif ($hasChip) {
+    $inner = preg_replace('/<a class="video-chip"[^>]*>.*?<\\/a>\\s*/s', '', $inner, 1);
+  }
+
+  return substr($html, 0, $open) . $inner;
 }
 
 function slugify($text)
@@ -363,7 +500,7 @@ try {
 
   // --- ПРОСМОТР ИНСТРУКЦИИ: +1 в data/views.json (с кулдауном по IP+slug) ---
   if ($action === 'view') {
-    $slug = isset($input['slug']) ? (string)$input['slug'] : '';
+    $slug = strtolower(isset($input['slug']) ? (string)$input['slug'] : '');
     if (!viewsSlugValid($slug)) {
       http_response_code(400);
       echo json_encode(['success' => false, 'message' => 'Bad slug']);
@@ -390,7 +527,7 @@ try {
       $raw = isset($input['slug']) ? (string)$input['slug'] : '';
     $want = [];
     foreach (explode(',', $raw) as $s) {
-      $s = trim($s);
+      $s = strtolower(trim($s));
       if ($s !== '' && viewsSlugValid($s))
         $want[$s] = true;
     }
@@ -399,6 +536,114 @@ try {
     foreach (array_keys($want) as $s)
       $out[$s] = isset($map[$s]) ? (int)$map[$s] : 0;
     echo json_encode(['success' => true, 'views' => $out]);
+    exit;
+  }
+
+  // --- АДМИНКА: вход/выход (cookie-сессия) ---
+  if ($action === 'login') {
+    $auth = loadAdminAuth();
+    $login = (string)($input['login'] ?? '');
+    $pass  = (string)($input['pass'] ?? '');
+    $noPass = ($auth['hash'] === '' || $auth['login'] === '');
+    if ($noPass || admHash($login, $pass) !== $auth['hash']) {
+      sleep(1);
+      echo json_encode(['success' => false, 'message' => $noPass ? 'Пароль админки не задан на сервере (admin/.auth.json)' : 'Неверный логин или пароль']);
+      exit;
+    }
+    admSetCookie($adminCookie, admCookieValue($auth['login']), time() + 8 * 3600);
+    echo json_encode(['success' => true, 'login' => $auth['login']]);
+    exit;
+  }
+
+  if ($action === 'logout') {
+    admSetCookie($adminCookie, '', time() - 3600);
+    echo json_encode(['success' => true]);
+    exit;
+  }
+
+  // --- АДМИНКА: каталог карточек (GET) ---
+  if ($action === 'getCatalog') {
+    admRequire();
+    echo json_encode(['success' => true, 'cards' => array_values(catalogLoad())]);
+    exit;
+  }
+
+  // --- АДМИНКА: правка карточки (патчит catalog.json + search-data.js + teams/*.htm) ---
+  if ($action === 'saveCard') {
+    admRequire();
+    $slug = strtolower((string)($input['slug'] ?? ''));
+    if (!viewsSlugValid($slug)) throw new Exception('Bad slug');
+    $title   = (string)($input['title'] ?? '');
+    $diff    = in_array($input['difficulty'] ?? '', ['', 'Начальный', 'Средний', 'Сложный'], true) ? $input['difficulty'] : '';
+    $comment = (string)($input['comment'] ?? '');
+    $video   = (string)($input['video'] ?? '');
+    if ($video === '#' || $video === 'none' || $video === 'null') $video = '';
+
+    $cat = catalogLoad();
+    $found = false;
+    foreach ($cat as &$it) {
+      if (isset($it['slug']) && $it['slug'] === $slug) {
+        if ($title !== '') $it['name'] = $title;
+        $it['difficulty'] = $diff;
+        $it['comment'] = $comment;
+        $it['video'] = $video !== '' ? $video : '#';
+        $found = true;
+        break;
+      }
+    }
+    unset($it);
+    if (!$found) throw new Exception('Карточка не найдена в catalog.json');
+    catalogSave($cat);
+
+    $searchFile = $rootDir . '/js/search-data.js';
+    if (file_exists($searchFile)) {
+      $sd = file_get_contents($searchFile);
+      if (preg_match('/\{[^{}]*"s":"' . preg_quote($slug, '/') . '"[^{}]*\}/s', $sd, $m)) {
+        $item = $m[0];
+        $newItem = preg_replace('/"n":"[^"\\\\]*(?:\\\\.[^"\\\\]*)*"/', '"n":"' . str_replace('"', '\\"', $title) . '"', $item);
+        $newItem = preg_replace('/"d":"[^"\\\\]*(?:\\\\.[^"\\\\]*)*"/', '"d":"' . $diff . '"', $newItem);
+        if ($newItem !== $item) file_put_contents($searchFile, str_replace($item, $newItem, $sd));
+      }
+    }
+
+    $num = '';
+    foreach ($cat as $it2) { if (isset($it2['slug']) && $it2['slug'] === $slug) { $num = isset($it2['num']) ? (string)$it2['num'] : ''; break; } }
+    if ($num !== '') {
+      foreach (glob($rootDir . '/teams/*.htm') as $tf) {
+        $html = file_get_contents($tf);
+        if (strpos($html, 'id="m' . $num . '"') === false) continue;
+        file_put_contents($tf, patchCardArticle($html, $num, $title, $diff, $video));
+      }
+    }
+    echo json_encode(['success' => true, 'slug' => $slug, 'num' => $num]);
+    exit;
+  }
+
+  // --- АДМИНКА: замена изображения карточки ---
+  if ($action === 'uploadCardImage') {
+    admRequire();
+    $slug = strtolower((string)($input['slug'] ?? ''));
+    $num  = (string)($input['num'] ?? '');
+    $cat  = catalogLoad();
+    foreach ($cat as $it) { if (isset($it['slug']) && $it['slug'] === $slug) { if ($num === '' && isset($it['num'])) $num = (string)$it['num']; break; } }
+    if (!viewsSlugValid($slug) || $num === '' || !preg_match('/^\d+$/', $num)) throw new Exception('Bad slug/num');
+    if (empty($_FILES['image_file']) || $_FILES['image_file']['error'] !== UPLOAD_ERR_OK) throw new Exception('Файл не получен');
+    $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
+    if (!in_array($ext, ['webp', 'jpg', 'jpeg', 'png', 'gif'], true)) throw new Exception('Формат: webp/jpg/png');
+    $dir = $rootDir . '/instructions/images/';
+    if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
+    $base = $dir . $num;
+    if (!@move_uploaded_file($_FILES['image_file']['tmp_name'], $base . '.webp')) throw new Exception('Ошибка записи файла');
+    @copy($base . '.webp', $base . '.jpg');
+    foreach ($cat as &$it) { if (isset($it['slug']) && $it['slug'] === $slug) { $it['img'] = '../instructions/images/' . $num . '.webp'; break; } }
+    unset($it);
+    catalogSave($cat);
+    foreach (glob($rootDir . '/teams/*.htm') as $tf) {
+      $html = file_get_contents($tf);
+      if (strpos($html, 'id="m' . $num . '"') === false) continue;
+      file_put_contents($tf, preg_replace('/(instructions\/images\/)' . $num . '(\.webp)/', '$1' . $num . '$2', $html));
+    }
+    echo json_encode(['success' => true, 'slug' => $slug, 'num' => $num, 'src' => '../instructions/images/' . $num . '.webp']);
     exit;
   }
 

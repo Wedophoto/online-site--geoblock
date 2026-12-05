@@ -33,20 +33,24 @@
   })();
 
   function get(slug) {
+    var k = String(slug == null ? '' : slug).trim().toLowerCase();
+    if (!k) return 0;
     if (storeOK) {
       try {
-        var v = parseInt(localStorage.getItem(PREFIX + slug), 10);
+        var v = parseInt(localStorage.getItem(PREFIX + k), 10);
         return isNaN(v) ? 0 : v;
       } catch (e) { /* упадём в memory */ }
     }
-    return memory[slug] || 0;
+    return memory[k] || 0;
   }
 
   function set(slug, n) {
+    var k = String(slug == null ? '' : slug).trim().toLowerCase();
+    if (!k) return;
     if (storeOK) {
-      try { localStorage.setItem(PREFIX + slug, String(n)); return; } catch (e) { /* нет доступа */ }
+      try { localStorage.setItem(PREFIX + k, String(n)); return; } catch (e) { /* нет доступа */ }
     }
-    memory[slug] = n;
+    memory[k] = n;
   }
 
   /* ---------- оформление ---------- */
@@ -60,6 +64,18 @@
     if (a === 1 && b !== 11) return 'раз';
     if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'раза';
     return 'раз';
+  }
+
+  /* короткий вид для экрана < 640px: 4492 → 4.4К, 5856 → 5.8К, 13771 → 13.7К */
+  function compactText(n) {
+    var v = Math.round(Number(n) || 0);
+    if (v < 1000) return String(v);
+    var t = Math.floor(v / 100) / 10;           // один знак после запятой, с отбрасыванием
+    if (t === Math.floor(t)) return String(Math.floor(t)) + 'К';
+    return t.toFixed(1) + 'К';
+  }
+  function isCompact() {
+    return window.innerWidth < 640;
   }
 
   function tooltip(n) {
@@ -77,7 +93,7 @@
 
   function setBadge(badge, n, animate) {
     var num = badge.querySelector('b');
-    if (num) num.textContent = n;
+    if (num) num.textContent = isCompact() ? compactText(n) : String(n);
     badge.setAttribute('title', tooltip(n));
     if (animate) {
       badge.classList.remove('iv-bump');
@@ -183,6 +199,16 @@
         .catch(function () { /* офлайн — бейджи остаются из localStorage */ });
     } catch (e) { /* fetch недоступен — молчим */ }
   }
+
+  /* пересчитать формат (полный/короткий) при повороте/ресайзе */
+  var lastResize = 0;
+  function onResize() {
+    var now = Date.now();
+    if (now - lastResize < 250) return;
+    lastResize = now;
+    refreshAll();
+  }
+  window.addEventListener('resize', onResize, { passive: true });
 
   /* ---------- публичный мини-API (для результатов поиска) ---------- */
 

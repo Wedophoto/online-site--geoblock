@@ -58,6 +58,11 @@ $blogDir = __DIR__ . '/';
 $articleFiles = glob($blogDir . '*.html');
 $index = [];
 foreach ($articleFiles as $file) {
+  $basename = basename($file);
+  // служебные файлы (индексные/временные) не считаем статьями
+  if ($basename === 'index.html' || $basename === 'index.php' || strpos($basename, '_') === 0 || strpos($basename, '.') === 0) {
+    continue;
+  }
   $slug = basename($file, '.html');
   $html = file_get_contents($file);
   if ($html === false) {
