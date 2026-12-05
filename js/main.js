@@ -49,6 +49,10 @@
         fb = item.i;                                        // исходный формат (jpg/png)
         src = item.i.replace(/\.(jpe?g|png|gif)$/i, '') + '.webp'; // webp в приоритете
       }
+      if (window.instrAsset) {                              // база картинок (GitHub raw и т.п.)
+        src = window.instrAsset(src);
+        if (fb) fb = window.instrAsset(fb);
+      }
       var aSrc = escHtml(src).replace(/"/g, '&quot;');
       var aFb  = escHtml(fb).replace(/"/g, '&quot;');
       img = '<img src="' + aSrc + '" alt="" loading="lazy"' +
@@ -110,6 +114,7 @@
     }
     results.innerHTML = html;
     results.hidden = false;
+    if (window.instrRewrite) window.instrRewrite();
     if (catsZone) catsZone.hidden = true;
     if (statsZone) statsZone.hidden = true;
   }

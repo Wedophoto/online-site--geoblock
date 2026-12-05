@@ -363,7 +363,18 @@
     return countsPromise;
   }
 
-  function fixCardPaths(html){ return String(html).replace(/\.\.\/instructions\//g, '/instructions/'); }
+  function fixCardPaths(html){
+    var s = String(html);
+    if (!window.instrAsset) return s.replace(/\.\.\/instructions\//g, '/instructions/');
+    s = s.replace(/\.\.\/instructions\/images\//g, window.instrAsset('instructions/images/'));
+    if (window.INSTR_PAGES_BASE) {
+      s = s.replace(/\.\.\/instructions\/open\.html\?slug=([^"'&]+)/g, function (_, sl) {
+        return window.instrPage(decodeURIComponent(sl));
+      });
+    }
+    return s;
+  }
+  function imgAbs(p){ return window.instrAbs ? window.instrAbs(p) : '/' + String(p).replace(/^\//,''); }
 
   function extractCardArticle(html, id){
     var token='id="'+id+'"', p=String(html).indexOf(token);
@@ -424,7 +435,7 @@
     var webp=/\.webp$/i.test(img)? img : img.replace(/\.jpg$/i,'.webp');
     var jpg=/\.jpg$/i.test(img)? img : img.replace(/\.webp$/i,'.jpg');
     var imgTag=img
-      ? '<img loading="lazy" alt="'+esc(name)+'" src="/'+webp.replace(/^\//,'')+'" data-fb="/'+jpg.replace(/^\//,'')+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}">'
+      ? '<img loading="lazy" alt="'+esc(name)+'" src="'+imgAbs(webp)+'" data-fb="'+imgAbs(jpg)+'" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=this.dataset.fb}">'
       : '';
     var pdfSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>';
     var d=String(e.d||'Начальный'), map={'Начальный':'d1','Средний':'d2','Сложный':'d3'};
@@ -470,6 +481,7 @@
     zone.appendChild(grid);
     zone.hidden=false;
     if(window.InstrViews&&typeof InstrViews.refreshAll==='function') InstrViews.refreshAll();
+    if(window.instrRewrite) window.instrRewrite();
   }
 
   function ranked(map){
@@ -536,6 +548,7 @@
 </script>
   <script src="js/instr-map.js"></script>
   <script src="js/instr-views.js"></script>
+  <script src="js/instr-base.js"></script>
   <script src="js/main.js"></script>
   <script src="js/drive-map.js"></script>
   <script src="js/cards-live.js"></script>

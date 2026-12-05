@@ -7,6 +7,26 @@
   var pad = parseInt(body.getAttribute('data-pad'), 10) || 3;
   var ext = body.getAttribute('data-ext') || 'webp';
 
+  /* База сканов. Порядок:
+     1) data-base у <body> — так пишет новый tools/reader_template.py;
+     2) если атрибута нет (старые читалки, ещё не пересобранные) —
+        берём базу GitHub raw из константы ниже;
+     3) если задана пустая строка — картинки рядом с index.html.
+     Любая ошибка загрузки с базы → автоматический откат на локальные
+     картинки (и наоборот работает без пересборки 507 страниц). */
+  var INSTR_BASE = 'https://raw.githubusercontent.com/Wedophoto/online-site--geoblock/refs/heads/main/instructions/';
+  var baseAttr = body.getAttribute('data-base');
+  var useBase = (baseAttr === null) ? !!INSTR_BASE : (baseAttr !== '');
+  var base = (baseAttr === null) ? INSTR_BASE : baseAttr;
+
+  var folder = (function () {
+    var parts = location.pathname.split('/').filter(function (x) { return x !== ''; });
+    if (!parts.length) return '';
+    var last = parts[parts.length - 1];
+    if (last.indexOf('.') >= 0) { parts.pop(); last = parts[parts.length - 1] || ''; }
+    return last;
+  })();
+
   var img = document.getElementById('rdImg');
   var viewport = document.getElementById('rdViewport');
   var stage = document.getElementById('rdStage');
@@ -75,7 +95,10 @@
   function pageName(i) {
     var s = String(i + 1);
     while (s.length < pad) s = '0' + s;
-    return s + '.' + ext;
+    var name = s + '.' + ext;
+    if (!useBase) return name;
+    var b = (base || '').replace(/\/+$/, '') + '/';
+    return b + (folder ? folder + '/' : '') + name;
   }
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -125,6 +148,24 @@
     img.alt = 'Страница ' + (index + 1);
   }
 
+  /* ---------- адрес страницы: #p7 (или ?p=7) в URL ---------- */
+  function hashPage() {
+    var m = /^#p(\d+)$/.exec(location.hash || '');
+    if (!m) m = /[?&]p=(\d+)/.exec(location.search || '');
+    return m ? clamp(parseInt(m[1], 10) - 1, 0, total - 1) : null;
+  }
+
+  function syncHash(n, replace) {
+    var target = '#p' + (n + 1);
+    if (location.hash === target) return;
+    try {
+      if (replace) history.replaceState(history.state, '', target);
+      else history.pushState(history.state, '', target);
+    } catch (e) {
+      if (replace) location.replace(target); else location.hash = target;
+    }
+  }
+
   function goTo(n, pushHash) {
     n = clamp(n, 0, total - 1);
     if (n === index && img.getAttribute('src') === pageName(n)) { updateChrome(); return; }
@@ -136,10 +177,17 @@
     updateChrome();
     preload(index - 1);
     preload(index + 1);
-    if (pushHash !== false) {
-      try { history.replaceState(null, '', '#p' + (index + 1)); } catch (e) { }
-    }
+    if (pushHash !== false) syncHash(index, false);
+    else syncHash(index, true);
   }
+
+  /* назад/вперёд в браузере и ручная правка #pN в адресной строке */
+  function onHashNav() {
+    var n = hashPage();
+    if (n !== null && n !== index) goTo(n, false);
+  }
+  window.addEventListener('hashchange', onHashNav);
+  window.addEventListener('popstate', onHashNav);
 
   img.addEventListener('load', function () {
     spin.hidden = true;
@@ -150,7 +198,7 @@
 
   img.addEventListener('error', function () {
     spin.hidden = false;
-    spin.textContent = 'Не удалось загрузить страницу';
+    spin.textContent = 'Не удалось загрузить страницу с GitHub';
   });
 
   /* ---------- кнопки ---------- */
@@ -329,12 +377,13 @@
 
   /* ---------- старт ---------- */
   var start = 0;
-  var m = /^#p(\d+)$/.exec(location.hash || '');
-  if (m) start = clamp(parseInt(m[1], 10) - 1, 0, total - 1);
+  var hp = hashPage();
+  if (hp !== null) start = hp;
   index = start;
   img.setAttribute('src', pageName(index));
   updateChrome();
   apply();
+  syncHash(index, true);
   preload(index + 1);
   preload(index + 2);
   /* если картинка успела загрузиться раньше, чем повесили обработчик */

@@ -1,5 +1,12 @@
 <?php
-require __DIR__ . '/../geo-block.php'; // гео-блокировка: доступ по паролю (см. ИНСТРУКЦИЯ)
+/* Пути действий, которые публичны для cross-origin (счётчик просмотров со страниц инструкций на GitHub Pages) */
+  $isPublicView = isset($_GET['action']) && in_array($_GET['action'], ['view', 'getViews'], true);
+  if (!$isPublicView) {
+    require __DIR__ . '/../geo-block.php'; // гео-блокировка: доступ по паролю (см. ИНСТРУКЦИЯ)
+  } else {
+    header('Access-Control-Allow-Origin: *');
+    header('Access-Control-Allow-Methods: GET, POST');
+  }
 // /api/api.php
 
 // Подключение Parsedown (библиотека для конвертации Markdown в HTML)
@@ -140,6 +147,15 @@ function viewsCooldownTouch($file, $key)
 $adminAuthFile = $rootDir . '/admin/.auth.json';
 $adminCookie = 'adm_t';
 
+/* База инструкций на GitHub (те же значения, что в js/instr-base.js).
+   ASSETS — картинки/PDF: raw.githubusercontent отдаёт их корректно.
+   PAGES  — страницы инструкций: raw HTML отдаёт как text/plain, поэтому
+            для open.html/читалок нужен GitHub Pages. Пусто = локальная папка. */
+if (!defined('INSTR_ASSETS_BASE'))
+  define('INSTR_ASSETS_BASE', 'https://raw.githubusercontent.com/Wedophoto/online-site--geoblock/refs/heads/main/');
+if (!defined('INSTR_PAGES_BASE'))
+  define('INSTR_PAGES_BASE', 'https://wedophoto.github.io/online-site--geoblock/');
+
 function admHash($login, $pass)
 {
   return hash('sha256', $login . '|' . $pass);
@@ -268,7 +284,31 @@ function patchCardArticle($html, $num, $title, $diff, $video)
     $inner = preg_replace('/<a class="video-chip"[^>]*>.*?<\\/a>\\s*/s', '', $inner, 1);
   }
 
+  $inner = instrPathsInArticle($inner);
   return substr($html, 0, $open) . $inner;
+}
+
+function instrPdfHref($slug)
+{
+  if (INSTR_PAGES_BASE === '') return '../instructions/open.html?slug=' . $slug;
+  return rtrim(INSTR_PAGES_BASE, '/') . '/instructions/open.html?slug=' . $slug;
+}
+
+/* заменить в HTML карточки пути на инструкции: картинки → INSTR_ASSETS_BASE,
+   ссылки «Инструкция» → INSTR_PAGES_BASE (если задан) */
+function instrPathsInArticle($inner)
+{
+  if (INSTR_ASSETS_BASE !== '') {
+    $base = rtrim(INSTR_ASSETS_BASE, '/') . '/';
+    $inner = preg_replace('/(src|data-fb)="(?:\.\.\/|\/)instructions\/images\/([^"]+)"/', '$1="' . $base . 'instructions/images/$2"', $inner);
+  }
+  if (INSTR_PAGES_BASE !== '') {
+    $p = rtrim(INSTR_PAGES_BASE, '/');
+    $inner = preg_replace_callback('/\.\.\/instructions\/open\.html\?slug=([^"&]+)/', function ($m) use ($p) {
+      return $p . '/instructions/open.html?slug=' . $m[1];
+    }, $inner);
+  }
+  return $inner;
 }
 
 function slugify($text)
@@ -635,15 +675,27 @@ try {
     $base = $dir . $num;
     if (!@move_uploaded_file($_FILES['image_file']['tmp_name'], $base . '.webp')) throw new Exception('Ошибка записи файла');
     @copy($base . '.webp', $base . '.jpg');
-    foreach ($cat as &$it) { if (isset($it['slug']) && $it['slug'] === $slug) { $it['img'] = '../instructions/images/' . $num . '.webp'; break; } }
+    $imgPath = (INSTR_ASSETS_BASE !== '' ? rtrim(INSTR_ASSETS_BASE, '/') . '/' : '../') . 'instructions/images/' . $num . '.webp';
+    foreach ($cat as &$it) { if (isset($it['slug']) && $it['slug'] === $slug) { $it['img'] = $imgPath; break; } }
     unset($it);
     catalogSave($cat);
-    foreach (glob($rootDir . '/teams/*.htm') as $tf) {
-      $html = file_get_contents($tf);
-      if (strpos($html, 'id="m' . $num . '"') === false) continue;
-      file_put_contents($tf, preg_replace('/(instructions\/images\/)' . $num . '(\.webp)/', '$1' . $num . '$2', $html));
+    if (INSTR_ASSETS_BASE !== '') {
+      $abase = rtrim(INSTR_ASSETS_BASE, '/') . '/';
+      foreach (glob($rootDir . '/teams/*.htm') as $tf) {
+        $html = file_get_contents($tf);
+        if (strpos($html, 'id="m' . $num . '"') === false) continue;
+        $html = preg_replace('/(src|data-fb)="(?:\.\.\/|\/)instructions\/images\/(\d+)\.webp"/', '$1="' . $abase . 'instructions/images/$2.webp"', $html);
+        file_put_contents($tf, $html);
+      }
+    } else {
+      foreach (glob($rootDir . '/teams/*.htm') as $tf) {
+        $html = file_get_contents($tf);
+        if (strpos($html, 'id="m' . $num . '"') === false) continue;
+        file_put_contents($tf, preg_replace('/(instructions\/images\/)' . $num . '(\.webp)/', '$1' . $num . '$2', $html));
+      }
     }
-    echo json_encode(['success' => true, 'slug' => $slug, 'num' => $num, 'src' => '../instructions/images/' . $num . '.webp']);
+    $srcOut = $imgPath;
+    echo json_encode(['success' => true, 'slug' => $slug, 'num' => $num, 'src' => $srcOut]);
     exit;
   }
 

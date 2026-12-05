@@ -32,17 +32,31 @@
 </div>
 
 <script>
+/* База API каталога (PHP), куда пишется счётчик открытия.
+   Пусто = ../api/api.php рядом с сайтом; если инструкции на GitHub Pages,
+   впиши сюда корневой URL api.php сайта: https://САЙТ/api/api.php */
+window.__apiBase = '';
+
+/* База сканов инструкций (GitHub raw). Сканы грузятся оттуда,
+   читалка остаётся локальной страницей сайта. */
+window.__instrBase = 'https://raw.githubusercontent.com/Wedophoto/online-site--geoblock/refs/heads/main/instructions/';
+</script>
+
+<script>
 (function () {
   'use strict';
 
+  var apiBase = (window.__apiBase || '').replace(/\/+$/, '') || '../api/api.php';
+
   var params = new URLSearchParams(location.search);
-  var slug = params.get('slug') || '';
+  var slugRaw = params.get('slug') || '';
+  var slug = slugRaw.toLowerCase();
   var msg = document.getElementById('msg');
   var spin = document.getElementById('spin');
 
   function enc(s) { return encodeURIComponent(s); }
 
-  if (!slug) {
+  if (!slugRaw) {
     spin.style.display = 'none';
     msg.className = 'err';
     msg.textContent = 'Инструкция не выбрана. Вернитесь в каталог.';
@@ -52,10 +66,10 @@
   function showHint() {
     spin.style.display = 'none';
     msg.className = 'err';
-    msg.innerHTML = 'Не нашли инструкцию «' + slug + '».<br>' +
-      'Положите в папку <code>instructions</code> папку <code>' + slug + '</code> ' +
-      'с файлами <code>001.webp</code> … или файл <code>' + slug + '.pdf</code>.<br>' +
-      '<a href="../index.html">← В каталог</a>';
+    msg.innerHTML = 'Не нашли инструкцию «' + slugRaw + '».<br>' +
+      'Положите в папку <code>instructions</code> папку <code>' + slugRaw + '</code> ' +
+      'с файлами <code>001.webp</code> … или файл <code>' + slugRaw + '.pdf</code>.<br>' +
+      '<a href="./index.html">← В каталог</a>';
   }
 
   /* Счётчик РЕАЛЬНОГО открытия инструкции.
@@ -77,11 +91,11 @@
     } catch (e) { /* нет localStorage — считаем без кулдауна */ }
 
     var up = '../'.repeat(location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length);
-    var api = up + 'api/api.php?action=view&slug=' + enc(slug);
+    var api = apiBase + '?action=view&slug=' + enc(slugRaw);
     try {
-      var body = new Blob([JSON.stringify({ action: 'view', slug: slug })], { type: 'application/json' });
+      var body = new Blob([JSON.stringify({ action: 'view', slug: slugRaw })], { type: 'application/json' });
       if (navigator.sendBeacon) { navigator.sendBeacon(api, body); }
-      else if (window.fetch) { fetch(api, { method: 'POST', keepalive: true, body: body, credentials: 'same-origin' }); }
+      else if (window.fetch) { fetch(api, { method: 'POST', keepalive: true, body: body, credentials: 'omit' }); }
     } catch (e) { /* молча: сервер недоступен — есть локальный фолбэк */ }
 
     try {
@@ -92,21 +106,43 @@
     } catch (e) { /* нет доступа — просто не пишем локально */ }
   })();
 
-  /* 1. Папка со страницами: instructions/<slug>/001.webp → читалка сайта.
-     2. Иначе PDF: instructions/<slug>.pdf — откроется просмотрщик браузера.
-     Порядок один и тот же для всех моделей: что лежит в папке, то и откроется. */
+  /* 1. Папка со страницами есть (в репозитории/GitHub) и локальная читалка
+        на месте → открываем читалку; сканы она тянет из window.__instrBase.
+     2. Локальной читалки нет (папку instructions убрали с сервера) → открываем
+        первый скан прямо с GitHub.
+     3. Сканов нет — пробуем PDF. */
+  var base = (window.__instrBase || '').replace(/\/+$/, '') + '/';
+  var scanUrl = base + enc(slugRaw) + '/001.webp';
+
+  function openFirstScan() { location.replace(scanUrl + (location.hash || '')); }
+
+  /* Идём в читалку (листание страниц). На первый скан с GitHub откатываемся
+     ТОЛЬКО при явном 404 на страницу читалки: раньше любой сетевой сбой
+     отправлял на одиночную картинку, и листание «пропадало». */
+  function openReader() {
+    var readerUrl = enc(slugRaw) + '/index.html?slug=' + enc(slugRaw) + (location.hash || '');
+    if (!window.fetch) { location.replace(readerUrl); return; }
+
+    var done = false;
+    function go() { if (done) return; done = true; location.replace(readerUrl); }
+    function fallback() { if (done) return; done = true; openFirstScan(); }
+
+    setTimeout(go, 1200);   /* не заставляем ждать: через 1.2 с всё равно открываем читалку */
+    fetch(enc(slugRaw) + '/index.html', { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) { if (r && r.status === 404) fallback(); else go(); })
+      .catch(go);
+  }
+
   var probe = new Image();
 
-  probe.onload = function () {
-    location.replace(enc(slug) + '/index.html?slug=' + enc(slug));
-  };
+  probe.onload = function () { openReader(); };
 
   probe.onerror = function () {
     msg.textContent = 'Открываем PDF…';
-    location.replace(enc(slug) + '.pdf');
+    location.replace(enc(slugRaw) + '.pdf');
   };
 
-  probe.src = enc(slug) + '/001.webp';
+  probe.src = scanUrl;
 })();
 </script>
 </body>
