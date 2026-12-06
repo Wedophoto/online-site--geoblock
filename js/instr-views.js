@@ -185,20 +185,64 @@
   }
 
   var lastSync = 0;
-  function sync() {
+  function sync(force) {
     var slugs = collectSlugs();
     if (!slugs.length) return;
     var now = Date.now();
-    if (now - lastSync < 15000) return;
+    if (!force && now - lastSync < 15000) return;
+    if (force && now - lastSync < 2000) return;   /* не спамим сервер */
     lastSync = now;
     try {
-      var url = apiUrl() + '?action=getViews&slugs=' + encodeURIComponent(slugs.join(','));
-      fetch(url, { credentials: 'same-origin' })
+      var url = apiUrl() + '?action=getViews&slugs=' + encodeURIComponent(slugs.join(',')) + '&t=' + now;
+      fetch(url, { credentials: 'same-origin', cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (j && j.success && j.views) mergeViews(j.views); })
         .catch(function () { /* офлайн — бейджи остаются из localStorage */ });
     } catch (e) { /* fetch недоступен — молчим */ }
   }
+
+  /* ---------- УЧЁТ КЛИКА ПО КАРТОЧКЕ (на самом сайте) ----------
+     Страховка на случай, если страницы инструкций лежат на GitHub Pages
+     со старой версией open.html (там счётчика может не быть вовсе).
+     Клик по кнопке «Инструкция» сразу увеличивает серверный счётчик
+     по тому же адресу API (same-origin). Дубль со счётчиком внутри
+     open.html/читалки отсекает серверный кулдаун IP+slug (5 минут),
+     а локальный ключ wedoViewsDone:<slug> не даёт считать перезагрузки. */
+  function countClick(slug) {
+    if (!slug) return;
+    var k = String(slug).trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{0,99}$/.test(k)) return;
+    var now = Date.now();
+    try {
+      var t = parseInt(localStorage.getItem('wedoViewsDone:' + k), 10);
+      if (!isNaN(t) && now - t < 300000) return;
+      localStorage.setItem('wedoViewsDone:' + k, String(now));
+    } catch (e) { /* нет доступа — останется серверный кулдаун */ }
+
+    /* мгновенный отклик: сразу +1 в бейдже, сервер подтвердит при синхронизации */
+    var next = get(k) + 1;
+    set(k, next);
+    updateBadges(k, next, true);
+
+    var url = apiUrl() + '?action=view&slug=' + encodeURIComponent(k) + '&t=' + now;
+    try { (new Image()).src = url; } catch (e) { }
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([JSON.stringify({ action: 'view', slug: k })],
+          { type: 'text/plain;charset=UTF-8' }));
+      }
+    } catch (e) { }
+  }
+
+  function onCardClick(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.btn-pdf') : null;
+    if (!a) return;
+    countClick(getSlug(a.getAttribute('href')));
+  }
+  document.addEventListener('click', onCardClick, true);
+  document.addEventListener('auxclick', function (e) {
+    if (e.button === 1) onCardClick(e);   /* средняя кнопка: открыть в новой вкладке */
+  }, true);
 
   /* пересчитать формат (полный/короткий) при повороте/ресайзе */
   var lastResize = 0;
@@ -234,6 +278,6 @@
     refreshAll();
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) sync();
+    if (!document.hidden) { sync(true); refreshAll(); }
   });
 })();
