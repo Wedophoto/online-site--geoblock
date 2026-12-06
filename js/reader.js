@@ -413,22 +413,10 @@
   function countView() {
     var slug = viewSlug();
     if (!slug || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(slug)) return;
-    var doneKey = 'wedoViewsDone:' + slug;
-    try {
-      /* Дедупликация: раз на сессию браузера (sessionStorage) и не
-         чаще раза в 5 минут (localStorage). Ключ и TTL совпадают с
-         встроенным счётчиком свежих читалок, поэтому страницы,
-         где есть оба счётчика, не задваивают отправку. */
-      if (sessionStorage.getItem(doneKey)) return;
-      var now = Date.now();
-      var t = parseInt(localStorage.getItem(doneKey), 10);
-      if (!isNaN(t) && now - t < 300000) {
-        try { sessionStorage.setItem(doneKey, '1'); } catch (e) { }
-        return;
-      }
-      localStorage.setItem(doneKey, String(now));
-      sessionStorage.setItem(doneKey, '1');
-    } catch (e) { /* нет хранилищ — останется серверный кулдаун */ }
+    /* Кулдаунов-полуметок на клиенте больше НЕТ: счёт обязан прибавляться
+       при каждом открытии (одни и те же браузер/компьютер/телефон — тоже).
+       Защита от накрутки — серверная: кулдаун IP+slug 1 с (гасит дубль
+       двух каналов одного открытия, повторное открытие через ≥1 с — всегда +1). */
     /* локальный кэш бейджей (wedoViews:<slug>) НЕ трогаем:
        сервер — источник правды, карточки подтянут его число сами */
     /* API всегда на PHP-хостинге: читалки живут на GitHub Pages,
@@ -436,7 +424,7 @@
     var api = 'https://xn--b1aec1b.xn--p1ai/api/api.php?action=view&slug=' + encodeURIComponent(slug);
     /* Два «простых» кросс-доменных канала (без preflight):
        GET-пиксель (работает всегда) + sendBeacon с text/plain.
-       Серверный кулдаун (IP + slug, 5 минут) отсекает дубль. */
+       Серверный кулдаун 1 с отсекает дубль этих двух каналов. */
     try { (new Image()).src = api + '&t=' + Date.now(); } catch (e) { }
     try {
       var payload = JSON.stringify({ action: 'view', slug: slug });
@@ -446,5 +434,8 @@
     } catch (e) { }
   }
 
-  try { countView(); } catch (e) { }
+  /* прибавление — только когда читалка открыта минимум 3 секунды:
+     мгновенные открытия (случайный клик, закрытие через секунду) не плюсую;
+     повторное открытие/перезагрузка/новая вкладка — каждый раз +1 по прошествии 3 с. */
+  setTimeout(countView, 3000);
 })();

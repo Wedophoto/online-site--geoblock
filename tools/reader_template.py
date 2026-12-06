@@ -54,35 +54,26 @@ def build_html(title, pages, category=""):
 <script src="../../js/watermark.js"></script>
 <script src="../../js/reader.js"></script>
 <script>
-/* Счётчик реального открытия инструкции (см. instructions/open.html). */
-(function () {{
-  'use strict';
-  var m = /[?&]slug=([^&#]+)/.exec(location.search);
-  var slug = m ? decodeURIComponent(m[1]) : '';
-  if (!slug) return;
-  var doneKey = 'wedoViewsDone:' + slug;
-  var now = Date.now();
-  try {{
-    var t = parseInt(localStorage.getItem(doneKey), 10);
-    if (!isNaN(t) && now - t < 300000) return;
-    localStorage.setItem(doneKey, String(now));
-  }} catch (e) {{}}
-  /* Инструкции живут на GitHub Pages, API — на PHP-хостинге:
-     путь абсолютный, каналы «простые» (GET-пиксель + beacon text/plain),
-     чтобы не было preflight и блокировок. */
-  var api = 'https://xn--b1aec1b.xn--p1ai/api/api.php?action=view&slug=' + encodeURIComponent(slug);
-  try {{ (new Image()).src = api + '&t=' + Date.now(); }} catch (e) {{}}
-  try {{
-    var body = new Blob([JSON.stringify({{ action: 'view', slug: slug }})], {{ type: 'text/plain;charset=UTF-8' }});
-    if (navigator.sendBeacon) {{ navigator.sendBeacon(api, body); }}
-  }} catch (e) {{}}
-  try {{
-    var k = 'wedoViews:' + slug;
-    var n = parseInt(localStorage.getItem(k), 10);
-    if (isNaN(n)) n = 0;
-    localStorage.setItem(k, String(n + 1));
-  }} catch (e) {{}}
-}})();
+/* Счётчик реального открытия: +1 за каждое открытие, без кулдаунов
+     в браузере (одни и те же браузер/компьютер/телефон тоже считаются).
+     API — на PHP-хостинге, читалки — на GitHub Pages, поэтому путь
+     абсолютный; каналы «простые» (GET-пиксель + beacon text/plain),
+     без preflight. Отправка ТОЛЬКО после 3 секунд присутствия. */
+  (function () {{
+    'use strict';
+    var m = /[?&]slug=([^&#]+)/.exec(location.search);
+    var slug = m ? decodeURIComponent(m[1]) : '';
+    if (!slug) return;
+    var a = 'https://xn--b1aec1b.xn--p1ai/api/api.php?action=view&slug=' + encodeURIComponent(slug.toLowerCase());
+    function fire() {{
+      try {{ (new Image()).src = a + '&t=' + Date.now(); }} catch (e) {{}}
+      try {{
+        var b = new Blob([JSON.stringify({{ action: 'view', slug: slug }})], {{ type: 'text/plain;charset=UTF-8' }});
+        if (navigator.sendBeacon) {{ navigator.sendBeacon(a, b); }}
+      }} catch (e) {{}}
+    }}
+    setTimeout(fire, 3000);
+  }})();
 </script>
 </body>
 </html>

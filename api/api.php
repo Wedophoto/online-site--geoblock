@@ -37,8 +37,9 @@ header('Content-Type: application/json');
 $rootDir = dirname(__DIR__);
 $dataFile = $rootDir . '/data/database.json';
 $viewsFile = $rootDir . '/data/views.json';          // накопитель просмотров: {"views": {"<slug>": N}}
-$viewsCooldownFile = $rootDir . '/data/views_cooldown.json'; // кулдаун учёта: ip:slug → timestamp
-$viewsCooldownSec = 300;                              // один и тот же slug с одного IP не чаще раза в 5 минут
+$viewsCooldownFile = $rootDir . '/data/views_cooldown.json'; // кулдаун: ip:slug → timestamp
+$viewsCooldownSec = 1;                                 // 1 секунда: дедап beacon+GET одного открытия;
+                                                       // повторное открытие через ≥1 с считается всегда
 $catalogFile = $rootDir . '/data/catalog.json';       // источник карточек каталога (правит админка)
 $blogDir = $rootDir . '/blog/';
 $templateFile = $rootDir . '/templates/post_template.html';

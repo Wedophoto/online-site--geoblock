@@ -72,47 +72,16 @@ window.__instrBase = 'https://raw.githubusercontent.com/Wedophoto/online-site--g
       '<a href="./index.html">← В каталог</a>';
   }
 
-  /* Счётчик РЕАЛЬНОГО открытия инструкции.
-     Страница живёт на GitHub Pages, API — на PHP-хостинге, поэтому
-     запрос КРОСС-ДОМЕННЫЙ и только «простыми» средствами (без preflight):
-       1) GET-пиксель  api?action=view&slug=…  — работает всегда;
-       2) sendBeacon с text/plain — переживает мгновенный уход со страницы.
-     Серверный кулдаун (IP + slug, 5 минут) отсекает дубль этих двух
-     каналов, поэтому счёт не задваивается.
-     Локальный кэш wedoViews:<slug> — только для офлайна/показа бейджа. */
-  (function countOpen() {
-    var doneKey = 'wedoViewsDone:' + slug;
-    var now = Date.now();
-    try {
-      var t = parseInt(localStorage.getItem(doneKey), 10);
-      if (!isNaN(t) && now - t < 300000) return;
-      localStorage.setItem(doneKey, String(now));
-    } catch (e) { /* нет localStorage — считаем без кулдауна */ }
-
-    var url = apiBase + '?action=view&slug=' + enc(slugRaw);
-
-    /* 1. GET-пиксель — самый надёжный кросс-доменный канал */
-    try { (new Image()).src = url + '&t=' + now; } catch (e) { }
-
-    /* 2. beacon с text/plain: CORS-safelisted тип, preflight не нужен */
-    try {
-      var body = new Blob([JSON.stringify({ action: 'view', slug: slugRaw })], { type: 'text/plain;charset=UTF-8' });
-      if (navigator.sendBeacon) navigator.sendBeacon(url, body);
-    } catch (e) { }
-
-    try {
-      var k = 'wedoViews:' + slug;
-      var n = parseInt(localStorage.getItem(k), 10);
-      if (isNaN(n)) n = 0;
-      localStorage.setItem(k, String(n + 1));
-    } catch (e) { /* нет доступа — просто не пишем локально */ }
+  /* Счётчик живёт в читалке (js/reader.js, вызывается через 3 с после
+     показа страницы). Здесь только маршрутизация: карточки → читалка.
+     Когда читалки нет (PDF-сканы на GitHub) — тогда счётчик срабатывает
+     здесь же, тоже после присутствия страницы минимум 3 секунды. */
+  (function () {
+    var slug = slugRaw.toLowerCase();
+    window.__viewTodo = { slug: slug, api: apiBase + '?action=view&slug=' + enc(slugRaw) };
   })();
 
-  /* 1. Папка со страницами есть (в репозитории/GitHub) и локальная читалка
-        на месте → открываем читалку; сканы она тянет из window.__instrBase.
-     2. Локальной читалки нет (папку instructions убрали с сервера) → открываем
-        первый скан прямо с GitHub.
-     3. Сканов нет — пробуем PDF. */
+  /* 1. Папка со страницами есть (в репозитории/GitHub) и локальная читалка */
   var base = (window.__instrBase || '').replace(/\/+$/, '') + '/';
   var scanUrl = base + enc(slugRaw) + '/001.webp';
 
@@ -127,7 +96,23 @@ window.__instrBase = 'https://raw.githubusercontent.com/Wedophoto/online-site--g
 
     var done = false;
     function go() { if (done) return; done = true; location.replace(readerUrl); }
-    function fallback() { if (done) return; done = true; openFirstScan(); }
+    function fallback() {
+      if (done) return;
+      done = true;
+      /* читалки нет (PDF-сканы): счёт идёт прямо отсюда после 3 секунд
+         присутствия на странице — затем первый скан с GitHub. */
+      setTimeout(function () {
+        var v = window.__viewTodo;
+        if (v) {
+          try { (new Image()).src = v.api + '&t=' + Date.now(); } catch (e) { }
+          try {
+            var body = new Blob([JSON.stringify({ action: 'view', slug: slugRaw })], { type: 'text/plain;charset=UTF-8' });
+            if (navigator.sendBeacon) navigator.sendBeacon(v.api, body);
+          } catch (e) { }
+        }
+        openFirstScan();
+      }, 3000);
+    }
 
     setTimeout(go, 1200);   /* не заставляем ждать: через 1.2 с всё равно открываем читалку */
     fetch(enc(slugRaw) + '/index.html', { method: 'HEAD', cache: 'no-store' })
