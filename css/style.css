@@ -739,6 +739,40 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   .iv-row .model-title { min-width: 0; flex: 1 1 auto; }
 }
 
+/* ============ ОКНО «WEDO ИНСТРУКЦИЯ» (как «Приложение Wedo»: окошко, обложка целиком + кнопка внизу) ============ */
+#wbModal .app-card { max-width: min(620px, 92vw); }
+.wb-stage {
+  display: flex; align-items: center; justify-content: center;
+  margin: 10px 0 12px; padding: 6px 0 2px;
+  background: #0a111d; border-radius: 12px; border: 1px solid var(--line);
+}
+.wb-img {
+  display: block; width: auto; max-width: 100%; height: min(66vh, 460px);
+  object-fit: contain; border-radius: 10px;
+}
+.wb-dl {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 4px 0 2px; padding: 12px 18px; min-height: 46px; border-radius: 13px;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: linear-gradient(160deg, #fbbf24, #f59e0b); color: #0a111d;
+  font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.42); transition: var(--tr);
+  width: 100%;
+}
+.wb-dl:hover, .wb-dl:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
+.wb-dl:active { transform: translateY(0) scale(.98); }
+.wb-dl .app-opt-ico { font-size: 18px; }
+
+@media (max-width: 640px) {
+  .iv-row .instr-views { font-size: 0.58rem; padding: 2px 6px; gap: 3px; max-width: 46px; justify-content: flex-end; }
+  .iv-row .instr-views svg { width: 10px; height: 10px; }
+  .iv-row .model-title { min-width: 0; flex: 1 1 auto; }
+  .q-list { flex-wrap: wrap; justify-content: center; }
+  #appBtn, #wbBtn { flex: 1 1 46%; min-width: 112px; max-width: 160px; justify-content: center; }
+  #wbModal .app-card { max-width: 96vw; }
+  .wb-img { height: min(58vh, 320px); }
+}
+
 /* mobile comment badge: smaller icon + visible popup (no clipping) */
 .model-card:has(.comment-badge:hover,.comment-badge:active,.comment-badge:focus,.comment-badge:focus-within){overflow:visible;z-index:7}
 @media (pointer:coarse),(max-width:768px){.model-card .comment-badge{width:27px;height:27px;border-radius:9px}.model-card .comment-badge svg{width:58%;height:58%}.model-card .photo-foot{bottom:6px;left:8px;right:8px;gap:8px}.model-card .comment-pop{max-width:min(240px,86vw);bottom:calc(100% + 9px)}}

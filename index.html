@@ -102,7 +102,63 @@
               aria-haspopup="dialog" aria-controls="appModal" title="Скачать приложение Wedo для Android или Windows">
         <span class="ql-ico">🤖</span><span class="ql-text">Приложение&nbsp;Wedo</span>
       </button>
+
+      <button type="button" class="ql ql-wb" id="wbBtn" style="--g1:#fbbf24;--g2:#f97316"
+              aria-haspopup="dialog" aria-controls="wbModal" title="Инструкция Wedo — обложка и скачивание">
+        <span class="ql-ico">📘</span><span class="ql-text">Wedo&nbsp;инструкция</span>
+      </button>
     </nav>
+
+  <script>
+  /* Окно «WEDO инструкция» — как «Приложение Wedo»: клик открывает окошко,
+     целиком обложка (books/1.png) + внизу кнопка «Скачать». Закрытие: крестик, клик по фону, Escape. */
+  (function () {
+    'use strict';
+    var wb = {
+      modal: null, btn: null, dl: null, PDF_NAME: 'WEDO  инструкция учителя.pdf'
+    };
+
+    function wire() {
+      wb.modal = document.getElementById('wbModal');
+      wb.btn = document.getElementById('wbBtn');
+      if (!wb.modal || !wb.btn) return;
+      wb.dl = wb.modal.querySelector('.wb-dl');
+      if (wb.dl) {
+        wb.dl.href = 'books/' + encodeURI(wb.PDF_NAME);
+        wb.dl.download = wb.PDF_NAME;
+        wb.dl.addEventListener('click', function () { setTimeout(close, 350); });
+      }
+      wb.btn.addEventListener('click', function (e) { e.preventDefault(); open(); });
+      wb.modal.addEventListener('click', function (e) {
+        if (e.target === wb.modal || e.target.classList.contains('app-modal-back') ||
+            e.target.classList.contains('app-x')) close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !wb.modal.hidden) close();
+      });
+    }
+
+    function open() {
+      if (!wb.modal || !wb.btn) return;
+      wb.modal.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      var first = wb.modal.querySelector('.app-x');
+      if (first && first.focus) first.focus();
+    }
+    function close() {
+      if (!wb.modal) return;
+      wb.modal.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (wb.btn && wb.btn.focus) wb.btn.focus();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', wire);
+    } else {
+      wire();
+    }
+  })();
+  </script>
 
     <section class="hero">
       <h1 class="hero-title"><a class="hero-link" href="https://www.xn--b1aec1b.xn--p1ai/" target="_blank" rel="noopener" title="Открыть сайт www.ведо.рф">WWW.<span class="grad">ВЕДО.РФ</span></a></h1>
@@ -271,7 +327,23 @@
     </div>
   </footer>
 
-  <!-- ============ ОКНО ВЫБОРА ПЛАТФОРМЫ ПРИЛОЖЕНИЯ ============ -->
+  <!-- ============ ОКНО «WEDO ИНСТРУКЦИЯ» ============ -->
+  <div class="app-modal" id="wbModal" hidden>
+    <div class="app-modal-back" data-close></div>
+    <div class="app-card wb-card" role="dialog" aria-modal="true" aria-labelledby="wbModalTitle">
+      <button class="app-x" type="button" aria-label="Закрыть">✕</button>
+      <h2 class="app-title" id="wbModalTitle">Инструкция Wedo для учителя</h2>
+      <div class="wb-stage">
+        <img class="wb-img" src="books/1.png" alt="Инструкция WEDO — обложка" loading="lazy">
+      </div>
+      <a class="wb-dl app-opt" style="--g1:#fbbf24;--g2:#f97316"
+         href="books/WEDO%20%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F%20%D1%83%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8F.pdf"
+         download="WEDO  инструкция учителя.pdf" tabindex="0" role="button">
+        <span class="app-opt-ico">⬇</span>
+        <span class="app-opt-name">Скачать</span>
+      </a>
+    </div>
+  </div>
   <div class="app-modal" id="appModal" hidden>
     <div class="app-modal-back" data-close></div>
     <div class="app-card" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
