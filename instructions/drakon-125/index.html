@@ -53,12 +53,14 @@
     if (!isNaN(t) && now - t < 300000) return;
     localStorage.setItem(doneKey, String(now));
   } catch (e) {}
-  var up = '../'.repeat(location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length);
-  var api = up + 'api/api.php?action=view&slug=' + encodeURIComponent(slug);
+  /* Инструкции живут на GitHub Pages, API — на PHP-хостинге:
+     путь абсолютный, каналы «простые» (GET-пиксель + beacon text/plain),
+     чтобы не было preflight и блокировок. */
+  var api = 'https://xn--b1aec1b.xn--p1ai/api/api.php?action=view&slug=' + encodeURIComponent(slug);
+  try { (new Image()).src = api + '&t=' + Date.now(); } catch (e) {}
   try {
-    var body = new Blob([JSON.stringify({ action: 'view', slug: slug })], { type: 'application/json' });
+    var body = new Blob([JSON.stringify({ action: 'view', slug: slug })], { type: 'text/plain;charset=UTF-8' });
     if (navigator.sendBeacon) { navigator.sendBeacon(api, body); }
-    else if (window.fetch) { fetch(api, { method: 'POST', keepalive: true, body: body, credentials: 'same-origin' }); }
   } catch (e) {}
   try {
     var k = 'wedoViews:' + slug;

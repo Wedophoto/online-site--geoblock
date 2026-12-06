@@ -32,10 +32,10 @@
 </div>
 
 <script>
-/* База API каталога (PHP), куда пишется счётчик открытия.
-   Пусто = ../api/api.php рядом с сайтом; если инструкции на GitHub Pages,
-   впиши сюда корневой URL api.php сайта: https://САЙТ/api/api.php */
-window.__apiBase = '';
+/* База API каталога (PHP-хостинг), куда пишется счётчик открытия.
+   Инструкции живут на GitHub Pages, поэтому путь АБСОЛЮТНЫЙ;
+   пустая строка = ../api/api.php рядом с сайтом (старый режим). */
+window.__apiBase = 'https://xn--b1aec1b.xn--p1ai/api/api.php';
 
 /* База сканов инструкций (GitHub raw). Сканы грузятся оттуда,
    читалка остаётся локальной страницей сайта. */
@@ -73,14 +73,13 @@ window.__instrBase = 'https://raw.githubusercontent.com/Wedophoto/online-site--g
   }
 
   /* Счётчик РЕАЛЬНОГО открытия инструкции.
-     Это точка, куда ведёт каждая карточка каталога, поэтому учёт
-     срабатывает здесь (до мгновенного перехода на читалку/PDF):
-     1) серверный накопитель data/views.json через /api/api.php?action=view
-        (navigator.sendBeacon переживает уход со страницы; fetch+keepalive —
-        запасной путь);
-     2) локальный фолбэк wedoViews:<slug> в localStorage (file://, офлайн) —
-        каталог показывает эти числа, пока не подтянет общие с сервера.
-     Кулдаун 5 минут на slug — чтобы перезагрузки не накручивали счётчик. */
+     Страница живёт на GitHub Pages, API — на PHP-хостинге, поэтому
+     запрос КРОСС-ДОМЕННЫЙ и только «простыми» средствами (без preflight):
+       1) GET-пиксель  api?action=view&slug=…  — работает всегда;
+       2) sendBeacon с text/plain — переживает мгновенный уход со страницы.
+     Серверный кулдаун (IP + slug, 5 минут) отсекает дубль этих двух
+     каналов, поэтому счёт не задваивается.
+     Локальный кэш wedoViews:<slug> — только для офлайна/показа бейджа. */
   (function countOpen() {
     var doneKey = 'wedoViewsDone:' + slug;
     var now = Date.now();
@@ -90,13 +89,16 @@ window.__instrBase = 'https://raw.githubusercontent.com/Wedophoto/online-site--g
       localStorage.setItem(doneKey, String(now));
     } catch (e) { /* нет localStorage — считаем без кулдауна */ }
 
-    var up = '../'.repeat(location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length);
-    var api = apiBase + '?action=view&slug=' + enc(slugRaw);
+    var url = apiBase + '?action=view&slug=' + enc(slugRaw);
+
+    /* 1. GET-пиксель — самый надёжный кросс-доменный канал */
+    try { (new Image()).src = url + '&t=' + now; } catch (e) { }
+
+    /* 2. beacon с text/plain: CORS-safelisted тип, preflight не нужен */
     try {
-      var body = new Blob([JSON.stringify({ action: 'view', slug: slugRaw })], { type: 'application/json' });
-      if (navigator.sendBeacon) { navigator.sendBeacon(api, body); }
-      else if (window.fetch) { fetch(api, { method: 'POST', keepalive: true, body: body, credentials: 'omit' }); }
-    } catch (e) { /* молча: сервер недоступен — есть локальный фолбэк */ }
+      var body = new Blob([JSON.stringify({ action: 'view', slug: slugRaw })], { type: 'text/plain;charset=UTF-8' });
+      if (navigator.sendBeacon) navigator.sendBeacon(url, body);
+    } catch (e) { }
 
     try {
       var k = 'wedoViews:' + slug;

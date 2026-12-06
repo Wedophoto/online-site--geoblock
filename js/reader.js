@@ -431,28 +431,17 @@
     } catch (e) { /* нет хранилищ — останется серверный кулдаун */ }
     /* локальный кэш бейджей (wedoViews:<slug>) НЕ трогаем:
        сервер — источник правды, карточки подтянут его число сами */
-    var depth = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length;
-    var api = '../'.repeat(depth) + 'api/api.php?action=view&slug=' + encodeURIComponent(slug);
-    /* Отправляем ДВУМЯ каналами — POST-beacon и GET. Серверный кулдаун
-       (IP + slug, 5 минут) отсекает дубликат, поэтому счёт не задваивается,
-       но доходит, даже если на хостинге один из способов запроса не проходит. */
+    /* API всегда на PHP-хостинге: читалки живут на GitHub Pages,
+       поэтому относительный путь ../api/api.php там не существует. */
+    var api = 'https://xn--b1aec1b.xn--p1ai/api/api.php?action=view&slug=' + encodeURIComponent(slug);
+    /* Два «простых» кросс-доменных канала (без preflight):
+       GET-пиксель (работает всегда) + sendBeacon с text/plain.
+       Серверный кулдаун (IP + slug, 5 минут) отсекает дубль. */
+    try { (new Image()).src = api + '&t=' + Date.now(); } catch (e) { }
     try {
       var payload = JSON.stringify({ action: 'view', slug: slug });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(api, new Blob([payload], { type: 'application/json' }));
-      } else if (window.fetch) {
-        fetch(api, {
-          method: 'POST', keepalive: true, body: payload, credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' }, cache: 'no-store'
-        }).catch(function () { });
-      }
-    } catch (e) { }
-    try {
-      if (window.fetch) {
-        fetch(api + '&t=' + Date.now(), { keepalive: true, credentials: 'same-origin', cache: 'no-store' })
-          .catch(function () { /* офлайн — счёт уйдёт при следующем открытии */ });
-      } else {
-        new Image().src = api + '&t=' + Date.now(); /* фолбэк: GET-пиксель */
+        navigator.sendBeacon(api, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
       }
     } catch (e) { }
   }

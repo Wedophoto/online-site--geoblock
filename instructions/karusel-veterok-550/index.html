@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Карусель &amp;amp;amp;amp;amp;amp;amp;quot;Ветерок&amp;amp;amp;amp;amp;amp;amp;quot; — инструкция · Каталог WEDO</title>
-<meta name="description" content="Пошаговая инструкция LEGO WeDo 2.0: Карусель &amp;amp;amp;amp;amp;amp;amp;quot;Ветерок&amp;amp;amp;amp;amp;amp;amp;quot;. 22 страниц. Работает онлайн.">
+<title>Карусель &amp;amp;amp;amp;amp;amp;amp;amp;quot;Ветерок&amp;amp;amp;amp;amp;amp;amp;amp;quot; — инструкция · Каталог WEDO</title>
+<meta name="description" content="Пошаговая инструкция LEGO WeDo 2.0: Карусель &amp;amp;amp;amp;amp;amp;amp;amp;quot;Ветерок&amp;amp;amp;amp;amp;amp;amp;amp;quot;. 22 страниц. Работает онлайн.">
 <link rel="icon" type="image/svg+xml" href="../../css/favicon.svg">
 <link rel="stylesheet" href="../../css/fonts.css">
 <link rel="stylesheet" href="../../css/reader.css">
@@ -13,7 +13,7 @@
 <header class="rd-bar">
   <a class="rd-back" href="../../index.html" title="На главную страницу">&#8592;<span class="rd-back-txt"> Назад</span></a>
   <div class="rd-meta">
-    <span class="rd-title">Карусель &amp;amp;amp;amp;amp;amp;amp;quot;Ветерок&amp;amp;amp;amp;amp;amp;amp;quot;</span>
+    <span class="rd-title">Карусель &amp;amp;amp;amp;amp;amp;amp;amp;quot;Ветерок&amp;amp;amp;amp;amp;amp;amp;amp;quot;</span>
     <span class="rd-sub">22 страниц</span>
   </div>
   <div class="rd-tools">
@@ -53,12 +53,14 @@
     if (!isNaN(t) && now - t < 300000) return;
     localStorage.setItem(doneKey, String(now));
   } catch (e) {}
-  var up = '../'.repeat(location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length);
-  var api = up + 'api/api.php?action=view&slug=' + encodeURIComponent(slug);
+  /* Инструкции живут на GitHub Pages, API — на PHP-хостинге:
+     путь абсолютный, каналы «простые» (GET-пиксель + beacon text/plain),
+     чтобы не было preflight и блокировок. */
+  var api = 'https://xn--b1aec1b.xn--p1ai/api/api.php?action=view&slug=' + encodeURIComponent(slug);
+  try { (new Image()).src = api + '&t=' + Date.now(); } catch (e) {}
   try {
-    var body = new Blob([JSON.stringify({ action: 'view', slug: slug })], { type: 'application/json' });
+    var body = new Blob([JSON.stringify({ action: 'view', slug: slug })], { type: 'text/plain;charset=UTF-8' });
     if (navigator.sendBeacon) { navigator.sendBeacon(api, body); }
-    else if (window.fetch) { fetch(api, { method: 'POST', keepalive: true, body: body, credentials: 'same-origin' }); }
   } catch (e) {}
   try {
     var k = 'wedoViews:' + slug;
