@@ -501,6 +501,15 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   }
   .quick-links::-webkit-scrollbar { display: none; }
   .quick-links .ql { width: 100%; justify-content: center; order: 0; }
+  /* «Приложение Wedo» и «Wedo инструкция» — ОДИН ряд, две равные кнопки (сжаты),
+     порядок порядка «Wedo…» не выезжает над «Приложение…» */
+  .quick-links #appBtn,
+  .quick-links #wbBtn { grid-column: auto; order: 6; flex: none; width: 100%; max-width: none; min-width: 0; }
+  .quick-links #appBtn { grid-column: auto; order: 6; }
+  .quick-links #wbBtn { order: 6; }
+  .quick-links #appBtn .ql-text,
+  .quick-links #wbBtn .ql-text { white-space: normal; font-size: 0.72rem; }
+  .quick-links #appBtn, .quick-links #wbBtn { padding: 7px 9px; }
   .quick-links .ql-apk { grid-column: 1 / -1; order: 1; }
   .quick-links .ql-music { order: 2; }
   .quick-links .ql-shorts { order: 3; }
