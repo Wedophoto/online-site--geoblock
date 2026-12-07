@@ -15,6 +15,9 @@
      Любая ошибка загрузки с базы → автоматический откат на локальные
      картинки (и наоборот работает без пересборки 507 страниц). */
   var INSTR_BASE = 'https://raw.githubusercontent.com/Wedophoto/online-site--geoblock/refs/heads/main/instructions/';
+  /* Версия сканов: меняется при обновлении любой инструкции, чтобы читатель
+     сразу брал новый скан с raw, не дожидаясь CDN-кеша (max-age у raw/Pages). */
+  var SCAN_VER = 'v20261207';
   var baseAttr = body.getAttribute('data-base');
   var useBase = (baseAttr === null) ? !!INSTR_BASE : (baseAttr !== '');
   var base = (baseAttr === null) ? INSTR_BASE : baseAttr;
@@ -98,7 +101,7 @@
     var name = s + '.' + ext;
     if (!useBase) return name;
     var b = (base || '').replace(/\/+$/, '') + '/';
-    return b + (folder ? folder + '/' : '') + name;
+    return b + (folder ? folder + '/' : '') + name + '?v=' + SCAN_VER;
   }
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
