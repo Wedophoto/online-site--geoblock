@@ -14,7 +14,7 @@
   'use strict';
 
   var INSTR_ASSETS_BASE = 'https://raw.githubusercontent.com/Wedophoto/online-site--geoblock/refs/heads/main/';
-var INSTR_PAGES_BASE  = ''; /* пусто: карточки ведут в локальную папку instructions рядом с сайтом; GitHub Pages не включён */
+  var INSTR_PAGES_BASE  = 'https://wedophoto.github.io/online-site--geoblock/'; /* GitHub Pages включён — страницы инструкций оттуда */
 
   window.INSTR_ASSETS_BASE = INSTR_ASSETS_BASE;
   window.INSTR_PAGES_BASE = INSTR_PAGES_BASE;
