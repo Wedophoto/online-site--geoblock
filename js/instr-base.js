@@ -25,7 +25,9 @@
 
   function instrAsset(path) {
     if (!INSTR_ASSETS_BASE) return path;
-    var p = String(path || '').replace(/^\.\.\//, '').replace(/^\//, '');
+    var p = String(path || '');
+    if (/^https?:\/\//i.test(p) || /^data:/.test(p)) return p;   /* абсолютный URL / data уже готов */
+    p = p.replace(/^\.\.\//, '').replace(/^\//, '');
     return join(INSTR_ASSETS_BASE, p);
   }
   function instrPage(slug) {

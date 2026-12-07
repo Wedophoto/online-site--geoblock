@@ -44,20 +44,20 @@
     var letter = '<span class="ph-letter">' + escHtml(firstLetter(item.n)) + '</span>';
     var img = '';
     if (item.i) {
-      var src = item.i, fb = '';
-      if (!/^https?:/i.test(item.i)) {
-        fb = item.i;                                        // исходный формат (jpg/png)
-        src = item.i.replace(/\.(jpe?g|png|gif)$/i, '') + '.webp'; // webp в приоритете
+      var src = String(item.i), fb = '';
+      if (!/^https?:/i.test(src)) {
+        fb = src;                                           // исходный формат (jpg/png)
+        src = src.replace(/\.(jpe?g|png|gif)$/i, '') + '.webp'; // webp в приоритете
       }
-      if (window.instrAsset) {                              // база картинок (GitHub raw и т.п.)
-        src = window.instrAsset(src);
-        if (fb) fb = window.instrAsset(fb);
+      if (window.instrAsset && !/^https?:/i.test(src)) {
+        src = window.instrAsset(src);                       // база картинок только для относительных путей
+        if (fb && !/^https?:/i.test(fb)) fb = window.instrAsset(fb);
       }
       var aSrc = escHtml(src).replace(/"/g, '&quot;');
       var aFb  = escHtml(fb).replace(/"/g, '&quot;');
       img = '<img src="' + aSrc + '" alt="" loading="lazy"' +
             (fb ? ' data-fb="' + aFb + '"'
-                + ' onerror="if(this.dataset.f){this.remove()}'
+                + ' onerror="if(this.dataset.f){this.remove()}'  // только если и webp, и jpg не загрузились
                 + 'else{this.dataset.f=1;this.src=this.dataset.fb}"'
                 : ' onerror="this.remove()"') + '>';
     }
