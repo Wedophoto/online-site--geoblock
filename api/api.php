@@ -36,8 +36,43 @@ header('Content-Type: application/json');
 // Пути
 $rootDir = dirname(__DIR__);
 $dataFile = $rootDir . '/data/database.json';
-$viewsFile = $rootDir . '/data/views.json';          // накопитель просмотров: {"views": {"<slug>": N}}
-$viewsCooldownFile = $rootDir . '/data/views_cooldown.json'; // кулдаун: ip:slug → timestamp
+
+/* ---- ХРАНИЛИЩЕ СЧЁТЧИКОВ ВНЕ КОРНЯ САЙТА ----
+   Причина: при полной заливке сайта файл data/views.json перезаписывается
+   старой локальной копией, и счётчики «начинаются с нуля». Поэтому накопитель
+   держим рядом с корнем сайта (../wedo-views/), куда заливка сайта не достаёт.
+   Если хостинг запрещает запись выше корня — автоматически откатываемся
+   в data/ (тогда эту папку надо исключать из заливки). */
+$viewsAltDir = dirname($rootDir) . '/wedo-views';
+$viewsFile = $rootDir . '/data/views.json';
+$viewsCooldownFile = $rootDir . '/data/views_cooldown.json';
+
+$altWritable = is_dir($viewsAltDir) ? is_writable($viewsAltDir) : is_writable(dirname($rootDir));
+if ($altWritable && !is_dir($viewsAltDir)) { @mkdir($viewsAltDir, 0775, true); }
+if (is_dir($viewsAltDir) && is_writable($viewsAltDir)) {
+  $altFile = $viewsAltDir . '/views.json';
+  /* Перенос накопителя в ../wedo-views/.
+     Импорт из data/views.json делаем, если:
+       - в ../wedo-views/ файла ещё нет, ИЛИ
+       - в залитом data/views.json СТРОГО больше ключей (например, дизайнерский
+         набор на 510 карточек против «нулевого» на 32) — то есть пришла
+         новая, более полная версия. Меньший/равный файл никогда не затирает
+         накопленное. */
+  $importFromData = false;
+  if (!file_exists($altFile) && file_exists($viewsFile)) {
+    $importFromData = true;
+  } elseif (file_exists($altFile) && file_exists($viewsFile)) {
+    $a = json_decode((string)@file_get_contents($viewsFile), true);
+    $b = json_decode((string)@file_get_contents($altFile), true);
+    $an = (is_array($a) && isset($a['views']) && is_array($a['views'])) ? count($a['views']) : 0;
+    $bn = (is_array($b) && isset($b['views']) && is_array($b['views'])) ? count($b['views']) : 0;
+    if ($an > $bn) { $importFromData = true; }
+  }
+  if ($importFromData && file_exists($viewsFile)) { @copy($viewsFile, $altFile); }
+  $viewsFile = $altFile;
+  $viewsCooldownFile = $viewsAltDir . '/views_cooldown.json';
+}
+
 $viewsCooldownSec = 1;                                 // 1 секунда: дедап beacon+GET одного открытия;
                                                        // повторное открытие через ≥1 с считается всегда
 $catalogFile = $rootDir . '/data/catalog.json';       // источник карточек каталога (правит админка)
@@ -539,7 +574,7 @@ try {
     exit;
   }
 
-  // --- ПРОСМОТР ИНСТРУКЦИИ: +1 в data/views.json (с кулдауном по IP+slug) ---
+  // --- ПРОСМОТР ИНСТРУКЦИИ: +1 в накопитель (кулдаун по IP+slug 1 с) ---
   if ($action === 'view') {
     $slug = strtolower(isset($input['slug']) ? (string)$input['slug'] : '');
     if (!viewsSlugValid($slug)) {

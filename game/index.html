@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffd21f">
+<meta name="description" content="ВЕДО.РФ — СОЗДАЙ СВОЙ МИР. Браузерная 3D-игра: беги, собирай детали конструктора и строй вселенную на глазах.">
+<title>ВЕДО.РФ — СОЗДАЙ СВОЙ МИР | 3D-игра</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="modulepreload" href="js/lib/three.module.js">
+<link rel="modulepreload" href="js/game/main.js">
+</head>
+<body>
+<!-- Заставка на время загрузки модулей (Three.js 1.25 МБ) -->
+<div id="boot">
+  <div class="boot-logo"><span>ВЕДО<em>.РФ</em></span></div>
+  <div class="boot-sub">СОЗДАЙ СВОЙ МИР</div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-tip">Собираем вселенную из деталей…</div>
+</div>
+
+<!-- Мягкая виньетка для глубины кадра -->
+<div id="vignette" aria-hidden="true"></div>
+
+<div id="game-wrap">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Скоростные линии на турбо -->
+  <div id="speed-lines" aria-hidden="true"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="chip" id="chip-score">
+        <span class="chip-ico">★</span><span id="hud-score">0</span>
+      </div>
+      <div class="chip" id="chip-dist">
+        <span class="chip-ico">⇢</span><span id="hud-dist">0 м</span>
+      </div>
+      <div class="chip chip-brick">
+        <span class="brick-dot"></span><span id="hud-parts">0</span>
+      </div>
+      <div id="hearts"></div>
+      <div class="chip chip-combo hidden" id="chip-combo"><span class="chip-ico">⚡</span><span id="hud-combo">×1</span></div>
+      <div class="chip dim">
+        <span class="chip-ico">⭑</span><span id="hud-best">0</span>
+      </div>
+      <button id="btn-pause" class="icon-btn" title="Пауза">II</button>
+    </div>
+    <div id="left-col">
+      <div id="powerups"></div>
+      <button id="ms-toggle" class="hidden">ЗАДАНИЯ</button>
+      <div id="missions"></div>
+    </div>
+    <div id="hunt-hud" class="hidden">
+      <div class="hunt-cap">⚠ ОХОТНИК — БЕРИ ЩИТ!</div>
+      <div class="hunt-bar"><i id="hunt-fill"></i></div>
+    </div>
+    <div id="hunt-alert" class="hidden">⚠ ОХОТНИК ЗА ТОБОЙ! БЕРИ ЩИТ!</div>
+    <div id="side-warn" class="hidden"><span class="sw-a" id="sw-arrow"></span><span class="sw-t" id="sw-text"></span></div>
+    <div id="combo-layer"></div>
+    <div id="theme-banner" class="hidden"></div>
+  </div>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="menu" class="screen">
+    <div class="menu-top">
+      <div class="logo">
+        <span class="logo-vedo">ВЕДО<em>.РФ</em></span>
+        <span class="logo-sub">СОЗДАЙ СВОЙ МИР</span>
+      </div>
+      <div class="menu-best" id="menu-best">Рекорд: 0 · Деталей собрано: 0</div>
+      <div class="lvl-pill" id="menu-level">
+        <span class="lvl-num" id="lvl-num">УР. 1</span>
+        <div class="lvl-bar"><i id="lvl-bar"></i></div>
+        <span class="lvl-xp" id="lvl-xp">0/150 XP</span>
+      </div>
+    </div>
+    <div class="menu-bottom">
+      <div class="perk-row">
+        <div class="perk-chip" id="perk-badges">★ Бейджи: 0/8</div>
+        <div class="perk-chip" id="perk-pet">Питомец: с 3-го уровня</div>
+      </div>
+      <div class="char-select">
+        <button id="char-prev" class="arrow-btn">‹</button>
+        <div class="char-info">
+          <div id="char-name">СТРОИТЕЛЬ</div>
+          <div class="char-dots" id="char-dots"></div>
+        </div>
+        <button id="char-next" class="arrow-btn">›</button>
+      </div>
+      <button id="btn-play" class="big-btn">ИГРАТЬ</button>
+      <div class="hint" id="hint-desktop">
+        <span>← →</span> полосы &nbsp;·&nbsp; <span>↑</span> прыжок &nbsp;·&nbsp; <span>↓</span> подкат под воротами
+      </div>
+      <div class="hint" id="hint-touch">
+        Кнопки на экране или свайпы: влево / вправо / вверх (прыжок) / вниз (подкат)
+      </div>
+      <div class="menu-row">
+        <button id="btn-music" class="mini-btn">♪ Музыка: вкл</button>
+        <button id="btn-sfx" class="mini-btn">Звук: вкл</button>
+        <button id="btn-fullscreen" class="mini-btn hidden">⛶ Во весь экран</button>
+      </div>
+      <div class="menu-row">
+        <button id="btn-daily" class="mini-btn daily-btn">📅 ЗАДАНИЯ ДНЯ <b id="daily-badge">0/3</b></button>
+        <button id="btn-shop" class="mini-btn shop-btn">🛒 МАГАЗИН <b id="menu-coins">0</b> 🪙</button>
+      </div>
+      <div class="footer">Образовательный проект по робототехнике · <b>ВЕДО.РФ</b> · WeDo 2.0</div>
+    </div>
+  </div>
+
+  <!-- ПАУЗА -->
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>ПАУЗА</h2>
+      <button id="btn-resume" class="big-btn">ПРОДОЛЖИТЬ</button>
+      <button id="btn-restart" class="mid-btn">НАЧАТЬ ЗАНОВО</button>
+      <button id="btn-menu" class="mid-btn ghost">В МЕНЮ</button>
+    </div>
+  </div>
+
+  <!-- ПРОИГРЫШ -->
+  <div id="gameover" class="screen hidden">
+    <div class="panel">
+      <div id="go-record" class="go-record hidden">НОВЫЙ РЕКОРД!</div>
+      <div id="go-levelup" class="go-levelup hidden">НОВЫЙ УРОВЕНЬ: 2!</div>
+      <h2>ЗАБЕГ ОКОНЧЕН</h2>
+      <div id="go-reason" class="go-reason hidden"></div>
+      <div class="go-stats">
+        <div class="go-stat"><span id="go-score">0</span><label>ОЧКИ</label></div>
+        <div class="go-stat"><span id="go-dist">0</span><label>МЕТРОВ</label></div>
+        <div class="go-stat"><span id="go-parts">0</span><label>ДЕТАЛЕЙ</label></div>
+      </div>
+      <div class="go-xp-line"><span id="go-xp">+0 ОПЫТА</span><div class="lvl-bar"><i id="go-xpbar"></i></div><span id="go-lvl">УР. 1</span></div>
+      <div id="go-top" class="go-top hidden">
+        <div class="go-top-title">ТОП-5 ЗАБЕГОВ</div>
+        <div id="go-top-list"></div>
+      </div>
+      <div id="go-best" class="go-best">Рекорд: 0</div>
+      <div id="go-coins" class="go-coins"></div>
+      <button id="btn-again" class="big-btn">ЕЩЁ РАЗ!</button>
+      <button id="btn-gomenu" class="mid-btn ghost">В МЕНЮ</button>
+    </div>
+  </div>
+
+  <!-- ЕЖЕДНЕВНЫЕ ИСПЫТАНИЯ -->
+  <div id="daily-panel" class="screen overlay hidden">
+    <div class="panel">
+      <h2>ЗАДАНИЯ ДНЯ</h2>
+      <div class="daily-sub">Обновление через <b id="daily-reset">—</b> · награда — детали для магазина</div>
+      <div id="daily-list"></div>
+      <button id="daily-close" class="mid-btn">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- МАГАЗИН СКИНОВ -->
+  <div id="shop-panel" class="screen overlay hidden">
+    <div class="panel wide">
+      <h2>МАГАЗИН СКИНОВ</h2>
+      <div class="shop-sub">Твои детали: <b id="shop-coins">0</b> 🪙 · детали копятся за каждый забег</div>
+      <div id="shop-grid" class="shop-grid"></div>
+      <button id="shop-close" class="mid-btn">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- Подсказка при первом запуске -->
+  <div id="swipe-hint" class="hidden">
+    <div class="swipe-demo">↑↑↓↓←→</div>
+    <div>Управляй свайпами!</div>
+  </div>
+
+  <!-- Попап бейджа (достижение получено) -->
+  <div id="badge-pop" class="hidden">
+    <div class="bp-ico">★</div>
+    <div>
+      <div class="bp-cap">БЕЙДЖ ПОЛУЧЕН</div>
+      <div class="bp-name" id="bp-name">—</div>
+      <div class="bp-desc" id="bp-desc"></div>
+    </div>
+  </div>
+  <!-- Экранные кнопки управления (Android/телефоны) -->
+  <div id="touch-ui" class="hidden">
+    <div class="tc tc-left">
+      <button class="tc-btn" id="tc-left" aria-label="Влево">◀</button>
+      <button class="tc-btn" id="tc-right" aria-label="Вправо">▶</button>
+    </div>
+    <div class="tc tc-right">
+      <button class="tc-btn tc-slide" id="tc-slide" aria-label="Подкат">▼</button>
+      <button class="tc-btn tc-jump" id="tc-jump" aria-label="Прыжок">▲</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/lib/three.module.js",
+    "three/addons/": "./js/lib/"
+  }
+}
+</script>
+<script type="module" src="js/game/main.js"></script>
+</body>
+</html>

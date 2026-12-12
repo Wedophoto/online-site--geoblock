@@ -1,0 +1,14 @@
+{
+  "name": "ВЕДО.РФ — СОЗДАЙ СВОЙ МИР",
+  "short_name": "ВЕДО.РФ",
+  "description": "Браузерная 3D-игра: беги, собирай детали конструктора и строй вселенную",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#101426",
+  "theme_color": "#ffd21f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

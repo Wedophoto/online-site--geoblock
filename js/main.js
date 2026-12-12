@@ -45,9 +45,12 @@
     var img = '';
     if (item.i) {
       var src = String(item.i), fb = '';
-      if (!/^https?:/i.test(src)) {
-        fb = src;                                           // исходный формат (jpg/png)
-        src = src.replace(/\.(jpe?g|png|gif)$/i, '') + '.webp'; // webp в приоритете
+      /* webp в приоритете: если путь заканчивается jpg/jpeg/png/gif — первичный src
+         тот же путь с .webp, а оригинал идёт в data-fb (работает и для абсолютных
+         raw-URL, и для относительных путей; webp реально лежит в репозитории, jpg — нет) */
+      if (/\.(jpe?g|png|gif)$/i.test(src)) {
+        fb = src;
+        src = src.replace(/\.(jpe?g|png|gif)$/i, '') + '.webp';
       }
       if (window.instrAsset && !/^https?:/i.test(src)) {
         src = window.instrAsset(src);                       // база картинок только для относительных путей
@@ -57,7 +60,7 @@
       var aFb  = escHtml(fb).replace(/"/g, '&quot;');
       img = '<img src="' + aSrc + '" alt="" loading="lazy"' +
             (fb ? ' data-fb="' + aFb + '"'
-                + ' onerror="if(this.dataset.f){this.remove()}'  // только если и webp, и jpg не загрузились
+                + ' onerror="if(this.dataset.f){this.remove()}'  /* webp и jpg оба не загрузились */
                 + 'else{this.dataset.f=1;this.src=this.dataset.fb}"'
                 : ' onerror="this.remove()"') + '>';
     }

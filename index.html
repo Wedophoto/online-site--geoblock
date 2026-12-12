@@ -327,6 +327,55 @@
     </div>
   </footer>
 
+  <!-- ============ СКРЫТЫЙ ЗАПУСК ИГРЫ (иконка внизу по центру, 3 клика) ============ -->
+  <div id="gameKey" role="presentation" aria-hidden="true" title="">
+    <svg viewBox="0 0 32 24" width="30" height="23" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="1.5" y="6.5" width="29" height="16" rx="3.2" fill="currentColor" opacity=".9"/>
+      <rect x="5.5" y="2.5" width="6.5" height="5.5" rx="1.4" fill="currentColor"/>
+      <rect x="13" y="2.5" width="6.5" height="5.5" rx="1.4" fill="currentColor"/>
+      <rect x="20.5" y="2.5" width="6.5" height="5.5" rx="1.4" fill="currentColor"/>
+      <rect x="6.5" y="11.5" width="7" height="3.2" rx="1" fill="#0a111d" opacity=".55"/>
+      <rect x="8.4" y="9.6" width="3.2" height="7" rx="1" fill="#0a111d" opacity=".55"/>
+      <circle cx="23" cy="12.3" r="1.7" fill="#0a111d" opacity=".55"/>
+      <circle cx="25.6" cy="15.4" r="1.7" fill="#0a111d" opacity=".55"/>
+    </svg>
+  </div>
+
+  <script>
+  /* Скрытая иконка-«кирпичик» внизу главной: три клика подряд (окно 900 мс) открывают игру.
+     Намеренно без подписи и без подсветки ссылки — не выглядит как кнопка. */
+  (function () {
+    'use strict';
+    var key = document.getElementById('gameKey');
+    if (!key) return;
+    var GAME_URL = 'game/index.html';
+    var hits = 0, last = 0;
+
+    function launch() {
+      hits = 0;
+      var w = null;
+      try { w = window.open(GAME_URL, '_blank'); } catch (e) { w = null; }
+      if (!w) { location.href = GAME_URL; }   /* если всплывающие окна заблокированы — в этой же вкладке */
+    }
+
+    key.addEventListener('click', function (e) {
+      e.preventDefault();
+      var now = Date.now();
+      if (now - last > 900) hits = 0;         /* слишком долгая пауза — начинаем счёт заново */
+      last = now;
+      hits++;
+      if (hits >= 3) { launch(); }
+    });
+
+    /* беззвучный дубль для клавиатуры (не мешает, если кто-то нажмёт случайно) */
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.altKey && (e.key === 'g' || e.key === 'G' || e.key === 'п' || e.key === 'П')) {
+        e.preventDefault(); launch();
+      }
+    });
+  })();
+  </script>
+
   <!-- ============ ОКНО «WEDO ИНСТРУКЦИЯ» ============ -->
   <div class="app-modal" id="wbModal" hidden>
     <div class="app-modal-back" data-close></div>
@@ -622,8 +671,6 @@
   <script src="js/instr-views.js"></script>
   <script src="js/instr-base.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/drive-map.js"></script>
-  <script src="js/cards-live.js"></script>
   <script src="js/app-modal.js"></script>
   <script src="js/watermark.js"></script>
   <script src="js/ads.js"></script>
