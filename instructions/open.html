@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Открываем инструкцию…</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: #070b14; color: #98a4bd;
+    font-family: "Onest", "Segoe UI", system-ui, sans-serif;
+  }
+  .box { text-align: center; padding: 24px; max-width: 560px; }
+  .spin {
+    width: 34px; height: 34px; margin: 0 auto 14px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: #8b5cf6; border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  p { font-size: 14px; line-height: 1.55; margin: 0; }
+  .err { color: #fca5a5; }
+  a { color: #22d3ee; }
+  code { color: #e9edf8; background: rgba(255,255,255,.07); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="spin" id="spin"></div>
+  <p id="msg">Открываем инструкцию…</p>
+</div>
+
+<script>
+/* База API каталога (PHP-хостинг), куда пишется счётчик открытия.
+   Инструкции живут на GitHub Pages, поэтому путь АБСОЛЮТНЫЙ;
+   пустая строка = ../api/api.php рядом с сайтом (старый режим). */
+window.__apiBase = 'https://xn--b1aec1b.xn--p1ai/api/api.php';
+
+/* База сканов инструкций (GitHub raw). Сканы грузятся оттуда,
+   читалка остаётся локальной страницей сайта. */
+window.__instrBase = 'https://raw.githubusercontent.com/Wedophoto/online-site--geoblock/refs/heads/main/instructions/';
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var apiBase = (window.__apiBase || '').replace(/\/+$/, '') || '../api/api.php';
+
+  var params = new URLSearchParams(location.search);
+  var slugRaw = params.get('slug') || '';
+  var slug = slugRaw.toLowerCase();
+  var msg = document.getElementById('msg');
+  var spin = document.getElementById('spin');
+
+  function enc(s) { return encodeURIComponent(s); }
+
+  if (!slugRaw) {
+    spin.style.display = 'none';
+    msg.className = 'err';
+    msg.textContent = 'Инструкция не выбрана. Вернитесь в каталог.';
+    return;
+  }
+
+  function showHint() {
+    spin.style.display = 'none';
+    msg.className = 'err';
+    msg.innerHTML = 'Не нашли инструкцию «' + slugRaw + '».<br>' +
+      'Положите в папку <code>instructions</code> папку <code>' + slugRaw + '</code> ' +
+      'с файлами <code>001.webp</code> … или файл <code>' + slugRaw + '.pdf</code>.<br>' +
+      '<a href="./index.html">← В каталог</a>';
+  }
+
+  /* Счётчик живёт в читалке (js/reader.js, вызывается через 3 с после
+     показа страницы). Здесь только маршрутизация: карточки → читалка.
+     Когда читалки нет (PDF-сканы на GitHub) — тогда счётчик срабатывает
+     здесь же, тоже после присутствия страницы минимум 3 секунды. */
+  (function () {
+    var slug = slugRaw.toLowerCase();
+    window.__viewTodo = { slug: slug, api: apiBase + '?action=view&slug=' + enc(slugRaw) };
+  })();
+
+  /* 1. Папка со страницами есть (в репозитории/GitHub) и локальная читалка */
+  var base = (window.__instrBase || '').replace(/\/+$/, '') + '/';
+  var scanUrl = base + enc(slugRaw) + '/001.webp';
+
+  function openFirstScan() { location.replace(scanUrl + (location.hash || '')); }
+
+  /* Идём в читалку (листание страниц). На первый скан с GitHub откатываемся
+     ТОЛЬКО при явном 404 на страницу читалки: раньше любой сетевой сбой
+     отправлял на одиночную картинку, и листание «пропадало». */
+  function openReader() {
+    var readerUrl = enc(slugRaw) + '/index.html?slug=' + enc(slugRaw) + (location.hash || '');
+    if (!window.fetch) { location.replace(readerUrl); return; }
+
+    var done = false;
+    function go() { if (done) return; done = true; location.replace(readerUrl); }
+    function fallback() {
+      if (done) return;
+      done = true;
+      /* читалки нет (PDF-сканы): счёт идёт прямо отсюда после 3 секунд
+         присутствия на странице — затем первый скан с GitHub. */
+      setTimeout(function () {
+        var v = window.__viewTodo;
+        if (v) {
+          try { (new Image()).src = v.api + '&t=' + Date.now(); } catch (e) { }
+          try {
+            var body = new Blob([JSON.stringify({ action: 'view', slug: slugRaw })], { type: 'text/plain;charset=UTF-8' });
+            if (navigator.sendBeacon) navigator.sendBeacon(v.api, body);
+          } catch (e) { }
+        }
+        openFirstScan();
+      }, 3000);
+    }
+
+    setTimeout(go, 1200);   /* не заставляем ждать: через 1.2 с всё равно открываем читалку */
+    fetch(enc(slugRaw) + '/index.html', { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) { if (r && r.status === 404) fallback(); else go(); })
+      .catch(go);
+  }
+
+  var probe = new Image();
+
+  probe.onload = function () { openReader(); };
+
+  probe.onerror = function () {
+    msg.textContent = 'Открываем PDF…';
+    location.replace(enc(slugRaw) + '.pdf');
+  };
+
+  probe.src = scanUrl;
+})();
+</script>
+</body>
+</html>
