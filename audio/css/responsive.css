@@ -1,0 +1,286 @@
+/* ============================================
+   АДАПТИВНАЯ ВЕРСТКА
+   ============================================ */
+
+/* Планшеты и небольшие экраны */
+@media (max-width: 1200px) {
+  .container {
+    padding: 12px;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .featured-books {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .models-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Кнопки приложений в шапке - перестраиваем */
+  .apps-block {
+    position: static;
+    width: 100%;
+    margin-top: 15px;
+    order: 4;
+  }
+
+  .apps-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .apps-btn {
+    flex: 1;
+    max-width: 120px;
+  }
+
+  .apps-download-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Часы скрываем на планшетах */
+  .lego-clock {
+    display: none;
+  }
+
+  /* QR-код скрываем */
+  .qr-code-container {
+    display: none;
+  }
+
+  /* Шапка перестраивается в колонку */
+  .header {
+    padding: 20px 15px;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .header-content {
+    text-align: center;
+    width: 100%;
+    order: 2;
+  }
+
+  #logo {
+    margin: 0;
+    order: 1;
+  }
+
+  .shorts-block {
+    position: static;
+    width: 100%;
+    margin-top: 10px;
+    order: 3;
+  }
+
+  .shorts-title {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .shorts-buttons {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .shorts-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 12px 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+    width: 100%;
+  }
+
+  .main-layout {
+    padding: 0;
+  }
+
+  .main-title {
+    font-size: 1.2rem;
+  }
+
+  .section {
+    padding: 25px 20px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .category-card {
+    padding: 16px;
+    padding-left: 6px;
+    min-height: 90px;
+  }
+
+  .category-name {
+    font-size: 0.9rem;
+  }
+
+  body {
+    padding: 10px;
+  }
+
+  .header {
+    padding: 12px 15px;
+    min-height: 130px;
+  }
+
+  #logo {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+  }
+
+  .models-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .model-image {
+    height: 140px;
+  }
+
+  .search-box {
+    padding: 5px 10px;
+  }
+
+  .search-box input {
+    font-size: 0.9rem;
+  }
+
+  /* Скрываем робота на мобильных */
+  .robot-container {
+    display: none !important;
+  }
+
+  /* Меню сайта */
+  .site-menu {
+    margin-bottom: 10px;
+  }
+
+  .menu-list {
+    gap: 12px;
+  }
+
+  .menu-link span {
+    display: none;
+  }
+
+  .menu-link i {
+    font-size: 1.3rem;
+  }
+
+  .menu-link {
+    padding: 8px 12px;
+  }
+
+  /* Футер */
+  .footer-links {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .footer-link {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+}
+
+/* Очень маленькие экраны (телефоны) */
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 1.1rem;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding: 20px 15px;
+    margin-bottom: 25px;
+  }
+
+  body {
+    padding: 10px;
+  }
+
+  .models-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-description {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    -webkit-line-clamp: 3;
+  }
+
+  .search-box input {
+    font-size: 0.9rem;
+  }
+
+  .menu-list {
+    gap: 8px;
+  }
+
+  .menu-link {
+    padding: 6px 10px;
+  }
+
+  .menu-link i {
+    font-size: 1.1rem;
+  }
+
+  /* Модальные окна на телефонах */
+  .modal-card-img-wrapper {
+    height: 200px;
+  }
+
+  .modal-card-body {
+    padding: 16px;
+  }
+
+  .modal-card-title {
+    font-size: 1.2rem;
+  }
+
+  /* Пагинация */
+  .pagination button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}

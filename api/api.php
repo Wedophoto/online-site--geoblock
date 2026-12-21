@@ -1,9 +1,11 @@
 <?php
 /* Пути действий, которые публичны для cross-origin (счётчик просмотров со страниц инструкций на GitHub Pages) */
   $isPublicView = isset($_GET['action']) && in_array($_GET['action'], ['view', 'getViews'], true);
-  if (!$isPublicView) {
-    require __DIR__ . '/../geo-block.php'; // гео-блокировка: доступ по паролю (см. ИНСТРУКЦИЯ)
-  } else {
+  require __DIR__ . '/../geo-block.php'; // гео-блокировка: доступ по паролю (см. ИНСТРУКЦИЯ)
+  /* Два действия счётчика geo-block.php пропускает сам (и ставит маркер
+     версии X-GeoBlock-Version); здесь им нужны только CORS-заголовки,
+     чтобы браузер не ругался на маячки со страниц GitHub Pages. */
+  if ($isPublicView) {
     header('Access-Control-Allow-Origin: *');
     header('Access-Control-Allow-Methods: GET, POST');
   }
@@ -27,54 +29,43 @@ ini_set('display_errors', 0);
 ini_set('log_errors', 1);
 ini_set('error_log', __DIR__ . '/php_errors.log');
 
-// Лог
-$debugLog = __DIR__ . '/debug_log.txt';
-file_put_contents($debugLog, "--- " . date('H:i:s') . " ---\n", FILE_APPEND);
-
 header('Content-Type: application/json');
 
 // Пути
 $rootDir = dirname(__DIR__);
 $dataFile = $rootDir . '/data/database.json';
 
-/* ---- ХРАНИЛИЩЕ СЧЁТЧИКОВ ВНЕ КОРНЯ САЙТА ----
-   Причина: при полной заливке сайта файл data/views.json перезаписывается
-   старой локальной копией, и счётчики «начинаются с нуля». Поэтому накопитель
-   держим рядом с корнем сайта (../wedo-views/), куда заливка сайта не достаёт.
-   Если хостинг запрещает запись выше корня — автоматически откатываемся
-   в data/ (тогда эту папку надо исключать из заливки). */
+/* ---- СЧЁТЧИК ПРОСМОТРОВ (v2, пересобран «с нуля») ----
+   ХРАНИЛИЩЕ. Канонический накопитель лежит ВНЕ корня сайта
+   (../wedo-views/views.json), куда заливка сайта не достаёт: полная
+   заливка физически не может затереть накопленные просмотры. Если
+   хостинг не даёт писать выше корня — работаем прямо с
+   data/views.json. Формат файла прежний: {"views": {"slug": число}}.
+   ПЕРЕНОС И САМОВОССТАНОВЛЕНИЕ. При каждом обращении счётчик читает
+   ОБА файла — канонический и «заливаемую» копию data/views.json —
+   и по каждому slug берёт набольшее значение (merge-max), а при
+   записи сохраняет объединённое в канонический. Поэтому имеющееся
+   количество просмотров переносится автоматически и не теряется,
+   даже если один из файлов случайно перезаписать старой копией. */
 $viewsAltDir = dirname($rootDir) . '/wedo-views';
-$viewsFile = $rootDir . '/data/views.json';
-$viewsCooldownFile = $rootDir . '/data/views_cooldown.json';
-
-$altWritable = is_dir($viewsAltDir) ? is_writable($viewsAltDir) : is_writable(dirname($rootDir));
-if ($altWritable && !is_dir($viewsAltDir)) { @mkdir($viewsAltDir, 0775, true); }
-if (is_dir($viewsAltDir) && is_writable($viewsAltDir)) {
-  $altFile = $viewsAltDir . '/views.json';
-  /* Перенос накопителя в ../wedo-views/.
-     Импорт из data/views.json делаем, если:
-       - в ../wedo-views/ файла ещё нет, ИЛИ
-       - в залитом data/views.json СТРОГО больше ключей (например, дизайнерский
-         набор на 510 карточек против «нулевого» на 32) — то есть пришла
-         новая, более полная версия. Меньший/равный файл никогда не затирает
-         накопленное. */
-  $importFromData = false;
-  if (!file_exists($altFile) && file_exists($viewsFile)) {
-    $importFromData = true;
-  } elseif (file_exists($altFile) && file_exists($viewsFile)) {
-    $a = json_decode((string)@file_get_contents($viewsFile), true);
-    $b = json_decode((string)@file_get_contents($altFile), true);
-    $an = (is_array($a) && isset($a['views']) && is_array($a['views'])) ? count($a['views']) : 0;
-    $bn = (is_array($b) && isset($b['views']) && is_array($b['views'])) ? count($b['views']) : 0;
-    if ($an > $bn) { $importFromData = true; }
-  }
-  if ($importFromData && file_exists($viewsFile)) { @copy($viewsFile, $altFile); }
-  $viewsFile = $altFile;
+$viewsDataFile = $rootDir . '/data/views.json';        // «заливаемая» копия (источник переноса)
+$viewsWritable = is_dir($viewsAltDir) ? is_writable($viewsAltDir) : is_writable(dirname($rootDir));
+if ($viewsWritable && !is_dir($viewsAltDir)) { @mkdir($viewsAltDir, 0775, true); }
+if ($viewsWritable && is_dir($viewsAltDir)) {
+  $viewsFile = $viewsAltDir . '/views.json';
   $viewsCooldownFile = $viewsAltDir . '/views_cooldown.json';
+} else {
+  $viewsFile = $viewsDataFile;
+  $viewsCooldownFile = $rootDir . '/data/views_cooldown.json';
 }
 
-$viewsCooldownSec = 1;                                 // 1 секунда: дедап beacon+GET одного открытия;
-                                                       // повторное открытие через ≥1 с считается всегда
+/* Окно дедупликации одного открытия: 15 секунд на пару «IP + slug».
+   Одно открытие может прийти двумя маячками — с сайта в момент клика
+   по кнопке «Инструкция» (js/instr-views.js) и с самой читалки через
+   3 секунды присутствия (js/reader.js, её страницы живут на GitHub
+   Pages). Оба склеиваются в один просмотр; открытие позже окна —
+   честный новый счёт. */
+$viewsDedupeSec = 15;
 $catalogFile = $rootDir . '/data/catalog.json';       // источник карточек каталога (правит админка)
 $blogDir = $rootDir . '/blog/';
 $templateFile = $rootDir . '/templates/post_template.html';
@@ -122,13 +113,22 @@ function saveDB($file, $data)
 
 /* --- ПРОСМОТРЫ ИНСТРУКЦИЙ (серверный накопитель) --- */
 
-function loadViews($file)
+function loadViews($file, $legacyFile = null)
 {
-  if (!file_exists($file))
-    return [];
-  $content = file_get_contents($file);
-  $data = json_decode($content, true);
-  return (is_array($data) && isset($data['views']) && is_array($data['views'])) ? $data['views'] : [];
+  /* по каждому slug берём набольшее из двух файлов (merge-max):
+     перенесённые просмотры не теряются, даже если один из файлов
+     перезаписан старой копией */
+  $out = [];
+  foreach (array($file, $legacyFile) as $f) {
+    if (!$f || !file_exists($f)) continue;
+    $data = json_decode((string)@file_get_contents($f), true);
+    if (!is_array($data) || !isset($data['views']) || !is_array($data['views'])) continue;
+    foreach ($data['views'] as $s => $n) {
+      $n = (int)$n;
+      if ($n > (isset($out[$s]) ? $out[$s] : 0)) $out[$s] = $n;
+    }
+  }
+  return $out;
 }
 
 function saveViews($file, $map)
@@ -140,6 +140,13 @@ function saveViews($file, $map)
     flock($fp, LOCK_UN);
   }
   fclose($fp);
+  /* зеркальная копия в data/ (если это не тот же файл): страховка на
+     случай отката/потери канонического файла — merge-max при чтении
+     восстановит числа из зеркала */
+  global $viewsDataFile;
+  if (!empty($viewsDataFile) && realpath($viewsDataFile) !== realpath($file)) {
+    @file_put_contents($viewsDataFile, json_encode(['views' => $map], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+  }
 }
 
 function viewsSlugValid($slug)
@@ -147,10 +154,23 @@ function viewsSlugValid($slug)
   return is_string($slug) && $slug !== '' && preg_match('/^[a-z0-9][a-z0-9-]{0,99}$/', $slug) === 1;
 }
 
+function viewsClientIp()
+{
+  /* реальный IP посетителя: за прокси хостинга REMOTE_ADDR — адрес
+     самого прокси, и все посетители делили бы один ключ кулдауна */
+  $xff = isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? (string)$_SERVER['HTTP_X_FORWARDED_FOR'] : '';
+  foreach (explode(',', $xff) as $p) {
+    $p = trim($p);
+    if ($p && filter_var($p, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+      return $p;
+    }
+  }
+  return isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '0';
+}
+
 function viewsCooldownKey($slug)
 {
-  $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '0';
-  return md5($ip . '|' . $slug);
+  return md5(viewsClientIp() . '|' . $slug);
 }
 
 function viewsCooldownRemaining($file, $key, $windowSec)
@@ -167,15 +187,20 @@ function viewsCooldownRemaining($file, $key, $windowSec)
 
 function viewsCooldownTouch($file, $key)
 {
+  $data = [];
   if (file_exists($file)) {
-    $data = json_decode(file_get_contents($file), true);
+    $data = json_decode((string)@file_get_contents($file), true);
     if (!is_array($data))
       $data = [];
-  } else {
-    $data = [];
   }
-  $data[$key] = time();
-  file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+  $now = time();
+  $data[$key] = $now;
+  /* файл держим маленьким: метки старше 10 минут выбрасываем */
+  foreach ($data as $k => $t) {
+    if (!is_int($t) || ($now - $t) > 600)
+      unset($data[$k]);
+  }
+  @file_put_contents($file, json_encode($data), LOCK_EX);
 }
 
 /* --- АДМИНКА: авторизация (cookie-сессия, sha256 как в geo-block) --- */
@@ -552,8 +577,6 @@ try {
 
   $action = $input['action'] ?? '';
 
-  file_put_contents($debugLog, "Action: " . $action . "\n", FILE_APPEND);
-
   if (empty($action)) {
     throw new Exception("Action is empty");
   }
@@ -582,15 +605,15 @@ try {
       echo json_encode(['success' => false, 'message' => 'Bad slug']);
       exit;
     }
-    $map = loadViews($viewsFile);
+    $map = loadViews($viewsFile, $viewsDataFile);
     $n = isset($map[$slug]) ? (int)$map[$slug] : 0;
     $cdKey = viewsCooldownKey($slug);
-    if (viewsCooldownRemaining($viewsCooldownFile, $cdKey, $viewsCooldownSec) > 0) {
+    if (viewsCooldownRemaining($viewsCooldownFile, $cdKey, $viewsDedupeSec) > 0) {
       echo json_encode(['success' => true, 'slug' => $slug, 'views' => $n, 'cooldown' => true]);
       exit;
     }
     $map[$slug] = $n + 1;
-    saveViews($viewsFile, $map);
+    saveViews($viewsFile, $map);  // сохраняется и merge-max: перенос просмотров завершается сам
     viewsCooldownTouch($viewsCooldownFile, $cdKey);
     echo json_encode(['success' => true, 'slug' => $slug, 'views' => $n + 1]);
     exit;
@@ -607,7 +630,20 @@ try {
       if ($s !== '' && viewsSlugValid($s))
         $want[$s] = true;
     }
-    $map = loadViews($viewsFile);
+    $map = loadViews($viewsFile, $viewsDataFile);
+    /* перенос/самовосстановление прямо при чтении: если канонический
+       файл не содержит какие-то из объединённых значений (первая
+       миграция или откат файла) — записываем объединённое */
+    if ($viewsFile !== $viewsDataFile) {
+      $cur = json_decode((string)@file_get_contents($viewsFile), true);
+      $curMap = (is_array($cur) && isset($cur['views']) && is_array($cur['views'])) ? $cur['views'] : [];
+      foreach ($map as $s => $n) {
+        if (!isset($curMap[$s]) || (int)$curMap[$s] !== (int)$n) {
+          saveViews($viewsFile, $map);
+          break;
+        }
+      }
+    }
     $out = [];
     foreach (array_keys($want) as $s)
       $out[$s] = isset($map[$s]) ? (int)$map[$s] : 0;
@@ -919,7 +955,5 @@ try {
 
 } catch (Exception $e) {
   http_response_code(500);
-  $msg = $e->getMessage();
-  file_put_contents($debugLog, "Error: " . $msg . "\n", FILE_APPEND);
-  echo json_encode(['success' => false, 'message' => $msg]);
+  echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }

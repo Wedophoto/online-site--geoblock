@@ -12,6 +12,7 @@ def build_html(title, pages, category=""):
                      ("страницы" if count in (2, 3, 4) else "страниц"))
     if category:
         sub += " · " + str(category)
+    pct = 100 if count <= 1 else max(1, int(100.0 / count + 0.5))
     return """<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -47,6 +48,7 @@ def build_html(title, pages, category=""):
 </main>
 <footer class="rd-foot">
   <span class="rd-num"><b id="rdCur">1</b> / <span id="rdTotal">{count}</span></span>
+  <span class="rd-done" id="rdDone" title="Пройдено инструкции" aria-label="Пройдено {pct}%"><span class="rd-done-label">Пройдено: </span><b id="rdDonePct">{pct}%</b></span>
   <div class="rd-progress"><i id="rdBar"></i></div>
   <span class="rd-hint">&#8592; &#8594; страницы &nbsp;·&nbsp; + / &#8722; масштаб &nbsp;·&nbsp; 0 сброс</span>
 </footer>
@@ -77,4 +79,4 @@ def build_html(title, pages, category=""):
 </script>
 </body>
 </html>
-""".format(title=safe, count=count, sub=sub)
+""".format(title=safe, count=count, sub=sub, pct=pct)

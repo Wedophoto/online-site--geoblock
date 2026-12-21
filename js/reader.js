@@ -47,6 +47,8 @@
 
   var footEl = document.querySelector('footer.rd-foot');
   var jumpWrap = null, jumpInput = null;
+  var doneEl = document.getElementById('rdDone');
+  var donePctEl = document.getElementById('rdDonePct');
   if (footEl) {
     jumpWrap = document.createElement('span');
     jumpWrap.className = 'rd-jump';
@@ -75,6 +77,28 @@
     jumpWrap.appendChild(btn);
     footEl.appendChild(jumpWrap);
     jumpInput = inp;
+  }
+  /* Процент пройденной инструкции. Если в старой читалке ещё нет
+     готовой разметки — добавляем её сами, чтобы показатель появился
+     во всех инструкциях без пересборки страниц. */
+  if (footEl && !doneEl) {
+    doneEl = document.createElement('span');
+    doneEl.className = 'rd-done';
+    doneEl.id = 'rdDone';
+    doneEl.title = 'Пройдено инструкции';
+    var doneLabel = document.createElement('span');
+    doneLabel.className = 'rd-done-label';
+    doneLabel.textContent = 'Пройдено: ';
+    donePctEl = document.createElement('b');
+    donePctEl.id = 'rdDonePct';
+    donePctEl.textContent = '0%';
+    doneEl.appendChild(doneLabel);
+    doneEl.appendChild(donePctEl);
+    var numEl = footEl.querySelector('.rd-num');
+    if (numEl) footEl.insertBefore(doneEl, numEl.nextSibling);
+    else footEl.insertBefore(doneEl, footEl.firstChild);
+  } else if (doneEl && !donePctEl) {
+    donePctEl = doneEl.querySelector('b');
   }
   function doJump() {
     if (!jumpInput) return;
@@ -142,10 +166,16 @@
   function resetZoom() { scale = 1; tx = 0; ty = 0; apply(); }
 
   function updateChrome() {
+    var percent = Math.round((index + 1) / total * 100);
     curEl.textContent = index + 1;
     syncJump();
     totalEl.textContent = total;
     barEl.style.width = ((index + 1) / total * 100).toFixed(2) + '%';
+    if (donePctEl) donePctEl.textContent = percent + '%';
+    if (doneEl) {
+      doneEl.setAttribute('aria-label', 'Пройдено ' + percent + '%');
+      doneEl.title = 'Пройдено инструкции: ' + percent + '%';
+    }
     prevBtn.disabled = index <= 0;
     nextBtn.disabled = index >= total - 1;
     img.alt = 'Страница ' + (index + 1);
@@ -416,10 +446,16 @@
   function countView() {
     var slug = viewSlug();
     if (!slug || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(slug)) return;
-    /* Кулдаунов-полуметок на клиенте больше НЕТ: счёт обязан прибавляться
-       при каждом открытии (одни и те же браузер/компьютер/телефон — тоже).
-       Защита от накрутки — серверная: кулдаун IP+slug 1 с (гасит дубль
-       двух каналов одного открытия, повторное открытие через ≥1 с — всегда +1). */
+    /* один маячок на открытие страницы: guard в sessionStorage не даёт
+       послать повтор при перерисовке/возврате на страницу. Строка
+       wedoViewsDone: — диагностический маркер check_update.html.
+       Дубль основного канала всё равно склеил бы сервер и его окно
+       дедупликации 15 с (IP + slug). */
+    try {
+      var done = 'wedoViewsDone:' + slug;
+      if (sessionStorage.getItem(done)) return;
+      sessionStorage.setItem(done, '1');
+    } catch (e) { /* нет доступа к sessionStorage — просто шлём */ }
     /* локальный кэш бейджей (wedoViews:<slug>) НЕ трогаем:
        сервер — источник правды, карточки подтянут его число сами */
     /* API всегда на PHP-хостинге: читалки живут на GitHub Pages,

@@ -748,10 +748,10 @@ h1.hero-title .hero-link:hover { opacity: 0.85; }
   .iv-row .model-title { min-width: 0; flex: 1 1 auto; }
 }
 
-/* ============ СКРЫТЫЙ ВХОД В ИГРУ (иконка-кирпичик внизу по центру) ============ */
+/* ============ ИКОНКА-ВХОД В ИГРУ (кирпичик под полем поиска, по центру) ============ */
 #gameKey{
-  position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%);
-  z-index: 4; color: #8b93ad; opacity: .22;
+  width: fit-content; margin: 10px auto 0;
+  color: #8b93ad; opacity: .22;
   cursor: default; line-height: 0; padding: 6px 10px;
   border-radius: 10px; transition: opacity .25s ease, color .25s ease;
   user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;

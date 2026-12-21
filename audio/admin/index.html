@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка — каталог · Каталог WEDO</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  :root { --bg:#0b1220; --panel:#101a2c; --card:#162136; --line:#223048; --accent:#8b5cf6; --accent2:#22d3ee; --txt:#d7def7; --muted:#8a96b3; --danger:#f87171; --ok:#34d399; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--txt); font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+
+  /* экран входа */
+  #login { position:fixed; inset:0; background:#08101c; display:flex; align-items:center; justify-content:center; z-index:50; }
+  #login.hidden { display:none; }
+  .login-box { width:340px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .login-box h1 { font-size:20px; margin:0 0 4px; color:#fff; }
+  .login-box p { color:var(--muted); margin:0 0 20px; font-size:14px; }
+  .login-box input { width:100%; padding:12px 13px; margin:8px 0; border:1px solid var(--line); border-radius:10px; background:#0c1626; color:var(--txt); font-size:15px; outline:none; }
+  .login-box input:focus { border-color:var(--accent); }
+  .login-box button { width:100%; padding:13px; margin-top:6px; border:none; border-radius:10px; background:var(--accent); color:#fff; font-size:15px; font-weight:600; cursor:pointer; }
+  .login-box button:hover { filter:brightness(1.12); }
+  .login-err { color:var(--danger); font-size:13px; margin-top:12px; min-height:18px; }
+
+  /* каркас */
+  #app { display:none; height:100vh; display:flex; flex-direction:column; }
+  #top { display:flex; align-items:center; gap:16px; padding:12px 22px; background:var(--panel); border-bottom:1px solid var(--line); flex:none; }
+  #top h1 { font-size:18px; margin:0; color:#fff; font-weight:600; }
+  .spacer { flex:1; }
+  .top-btn { background:transparent; border:1px solid var(--line); color:var(--txt); padding:8px 14px; border-radius:9px; cursor:pointer; font-size:14px; }
+  .top-btn:hover { border-color:var(--accent); color:#fff; }
+  #statusbar { padding:8px 22px; font-size:12px; color:var(--muted); background:#09111e; border-bottom:1px solid var(--line); flex:none; }
+
+  #layout { display:flex; flex:1; min-height:0; }
+  #side { width:268px; flex:none; background:var(--panel); border-right:1px solid var(--line); overflow-y:auto; padding:10px 8px; }
+  #side .rub { display:block; width:100%; text-align:left; padding:9px 12px; margin:2px 0; border:none; border-radius:9px; background:transparent; color:var(--txt); font-size:14px; cursor:pointer; border:1px solid transparent; }
+  #side .rub:hover { background:#18233a; }
+  #side .rub.active { background:#1d2b46; border-color:var(--accent); color:#fff; }
+  #side .rub .cnt { float:right; color:var(--muted); font-size:12px; }
+  #side .rub-head { padding:6px 12px 4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+
+  #main { flex:1; overflow-y:auto; padding:18px 24px; }
+  #rub-title { font-size:20px; color:#fff; margin:0 0 4px; }
+  #rub-sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  #cardFilter { width:100%; max-width:420px; padding:10px 12px; margin:0 0 18px; border:1px solid var(--line); border-radius:10px; background:#0c1626; color:var(--txt); font-size:14px; outline:none; }
+  #cardFilter:focus { border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .card-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+  .card-head .num { color:var(--muted); font-size:12px; font-family:ui-monospace,monospace; }
+  .card-head h3 { font-size:16px; margin:0; color:#fff; }
+  .card-preview { max-width:220px; margin:8px 0; border-radius:10px; border:1px solid var(--line); display:block; }
+  .field { margin:10px 0; }
+  .field label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; }
+  .field input[type=text], .field select, .field textarea { width:100%; max-width:520px; padding:9px 11px; border:1px solid var(--line); border-radius:9px; background:#0c1626; color:var(--txt); font-size:14px; outline:none; font-family:inherit; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); }
+  .field textarea { resize:vertical; min-height:54px; }
+  .card-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .btn { padding:9px 16px; border-radius:9px; border:none; font-size:14px; font-weight:600; cursor:pointer; }
+  .btn-save { background:var(--accent); color:#fff; }
+  .btn-save:hover { filter:brightness(1.12); }
+  .btn-cancel { background:transparent; color:var(--txt); border:1px solid var(--line); }
+  .btn-cancel:hover { border-color:var(--accent2); color:#fff; }
+  .btn-file { background:transparent; color:var(--accent2); border:1px dashed var(--line); padding:7px 12px; font-size:13px; cursor:pointer; }
+  .btn-file:hover { border-color:var(--accent2); }
+  .file-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .st-ok { color:var(--ok); font-size:12px; margin-left:8px; }
+  .st-err { color:var(--danger); font-size:12px; margin-left:8px; }
+  .loading { color:var(--muted); font-size:13px; padding:30px; text-align:center; }
+  .empty { color:var(--muted); font-size:14px; padding:30px; text-align:center; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-box">
+    <h1>Каталог WEDO — админка</h1>
+    <p>Вход только для редактора сайта.</p>
+    <input id="loginName" type="text" placeholder="Логин" autocomplete="username">
+    <input id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password">
+    <button id="loginBtn">Войти</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="top">
+    <h1>Каталог — правка карточек</h1>
+    <div class="spacer"></div>
+    <button class="top-btn" id="logoutBtn">Выход</button>
+  </div>
+  <div id="statusbar"></div>
+  <div id="layout">
+    <nav id="side"></nav>
+    <main id="main">
+      <p class="loading">Загрузка каталога…</p>
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
