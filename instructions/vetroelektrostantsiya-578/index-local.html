@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ветроэлектростанция — инструкция (локальный просмотр)</title>
+<meta name="description" content="Локальный просмотр пакета «Ветроэлектростанция»: 53 страницы. Для размещения в каталоге используйте index.html.">
+<style>
+  :root { --accent:#3a7bd5; --bar:#ffffff; --stage:#e8edf4; --text:#243447; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; height:100%; }
+  body { font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif; color:var(--text);
+         display:flex; flex-direction:column; background:var(--stage); }
+  .rd-bar { display:flex; align-items:center; gap:14px; padding:8px 14px; background:var(--bar);
+            border-bottom:1px solid #dfe5ee; flex:0 0 auto; }
+  .rd-back { color:var(--accent); text-decoration:none; font-size:15px; cursor:default; opacity:.55; }
+  .rd-meta { display:flex; flex-direction:column; flex:1; min-width:0; }
+  .rd-title { font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rd-sub { font-size:12px; color:#7b8794; }
+  .rd-tools { display:flex; align-items:center; gap:6px; }
+  .rd-btn { width:32px; height:32px; border:1px solid #d5dce6; background:#fff; border-radius:8px;
+            font-size:17px; line-height:1; color:var(--text); cursor:pointer; }
+  .rd-btn:hover { background:#f2f6fb; }
+  .rd-pct { min-width:52px; height:32px; border:1px solid #d5dce6; background:#fff; border-radius:8px;
+            font-size:13px; color:var(--text); cursor:pointer; }
+  .rd-stage { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; padding:10px; gap:8px; }
+  .rd-viewport { flex:1; align-self:stretch; display:flex; align-items:center; justify-content:center;
+                 overflow:auto; min-width:0; }
+  .rd-img { max-width:100%; max-height:100%; border-radius:8px; box-shadow:0 2px 14px rgba(20,40,80,.18);
+            user-select:none; -webkit-user-drag:none; }
+  .rd-img.zoomed { max-width:none; max-height:none; }
+  .rd-arrow { flex:0 0 auto; width:40px; height:56px; border:none; border-radius:10px; background:#fff;
+              color:#41506b; font-size:26px; cursor:pointer; box-shadow:0 1px 6px rgba(20,40,80,.14); }
+  .rd-arrow:hover { color:var(--accent); }
+  .rd-arrow[disabled] { opacity:.3; cursor:default; }
+  .rd-spin { position:absolute; font-size:14px; color:#5a6a82; }
+  .rd-viewport { position:relative; }
+  .rd-foot { display:flex; align-items:center; gap:14px; padding:8px 14px; background:var(--bar);
+             border-top:1px solid #dfe5ee; flex:0 0 auto; font-size:13px; }
+  .rd-num b { font-size:14px; }
+  .rd-progress { flex:1; height:6px; border-radius:3px; background:#e2e8f0; overflow:hidden; }
+  .rd-progress i { display:block; height:100%; width:0; background:var(--accent); border-radius:3px; }
+  .rd-hint { color:#8b96a5; }
+  @media (max-width:640px) {
+    .rd-sub, .rd-hint, .rd-back-txt { display:none; }
+    .rd-arrow { width:32px; height:46px; font-size:22px; }
+    .rd-stage { padding:6px; gap:5px; }
+  }
+</style>
+</head>
+<body class="reader">
+<header class="rd-bar">
+  <a class="rd-back" title="Ссылка «Назад» работает в составе каталога">&#8592;<span class="rd-back-txt"> Назад</span></a>
+  <div class="rd-meta">
+    <span class="rd-title">Ветроэлектростанция</span>
+    <span class="rd-sub">53 страницы · локальный просмотр</span>
+  </div>
+  <div class="rd-tools">
+    <button class="rd-btn" id="rdOut" type="button" aria-label="Уменьшить масштаб" title="Уменьшить">&#8722;</button>
+    <button class="rd-pct" id="rdPct" type="button" title="Сбросить масштаб">100%</button>
+    <button class="rd-btn" id="rdIn" type="button" aria-label="Увеличить масштаб" title="Увеличить">+</button>
+    <button class="rd-btn rd-fit" id="rdFit" type="button" aria-label="По размеру экрана" title="По размеру экрана">&#9974;</button>
+  </div>
+</header>
+<main class="rd-stage" id="rdStage">
+  <button class="rd-arrow prev" id="rdPrev" type="button" aria-label="Предыдущая страница">&#8249;</button>
+  <div class="rd-viewport" id="rdViewport">
+    <img class="rd-img" id="rdImg" alt="Страница 1" draggable="false">
+    <div class="rd-spin" id="rdSpin" hidden>Загрузка…</div>
+  </div>
+  <button class="rd-arrow next" id="rdNext" type="button" aria-label="Следующая страница">&#8250;</button>
+</main>
+<footer class="rd-foot">
+  <span class="rd-num"><b id="rdCur">1</b> / <span id="rdTotal">53</span></span>
+  <div class="rd-progress"><i id="rdBar"></i></div>
+  <span class="rd-hint">&#8592; &#8594; страницы &nbsp;·&nbsp; + / &#8722; масштаб &nbsp;·&nbsp; 0 сброс</span>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var PAGES = 53, cur = 1, scale = 0; /* 0 = по размеру экрана */
+  var img = document.getElementById('rdImg'),
+      vp  = document.getElementById('rdViewport'),
+      spin = document.getElementById('rdSpin'),
+      curEl = document.getElementById('rdCur'), bar = document.getElementById('rdBar'),
+      prev = document.getElementById('rdPrev'), next = document.getElementById('rdNext'),
+      pct = document.getElementById('rdPct');
+  var cache = {};
+
+  function src(n) { var s = '000' + n; return s.slice(-3) + '.webp'; }
+  function preload(n) {
+    if (n >= 1 && n <= PAGES && !cache[n]) { cache[n] = new Image(); cache[n].src = src(n); }
+  }
+  function apply() {
+    if (scale === 0) {
+      img.classList.remove('zoomed');
+      img.style.width = ''; img.style.height = '';
+    } else {
+      img.classList.add('zoomed');
+      img.style.width = Math.round(img.naturalWidth * scale) + 'px';
+      img.style.height = 'auto';
+    }
+    curEl.textContent = cur;
+    bar.style.width = (cur / PAGES * 100) + '%';
+    prev.disabled = (cur === 1);
+    next.disabled = (cur === PAGES);
+    var label = scale === 0 ? '100%' : Math.round(scale * 100) + '%';
+    pct.textContent = label; pct.title = 'Сбросить масштаб';
+  }
+  function go(n) {
+    if (n < 1 || n > PAGES) return;
+    cur = n;
+    spin.hidden = false;
+    var probe = cache[cur] || (cache[cur] = new Image());
+    probe.onload = function () { img.src = probe.src; spin.hidden = true; apply(); };
+    probe.onerror = function () { spin.hidden = true; };
+    probe.src = src(cur);
+    preload(cur - 1); preload(cur + 1);
+    vp.scrollLeft = 0; vp.scrollTop = 0;
+  }
+  function fitScale() {
+    var r = vp.getBoundingClientRect(), nw = img.naturalWidth || 973, nh = img.naturalHeight || 615;
+    var s = Math.min((r.width - 8) / nw, (r.height - 8) / nh);
+    return s > 0 ? s : 1;
+  }
+  function zoomStep(dir) {
+    if (scale === 0) scale = fitScale();
+    scale = Math.min(4, Math.max(0.25, scale * (dir > 0 ? 1.25 : 0.8)));
+    apply();
+  }
+  document.getElementById('rdIn').onclick = function () { zoomStep(1); };
+  document.getElementById('rdOut').onclick = function () { zoomStep(-1); };
+  document.getElementById('rdFit').onclick = function () { scale = 0; apply(); };
+  pct.onclick = function () { scale = 0; apply(); };
+  prev.onclick = function () { go(cur - 1); };
+  next.onclick = function () { go(cur + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(cur - 1); }
+    else if (e.key === 'ArrowRight') { go(cur + 1); }
+    else if (e.key === '+' || e.key === '=') { zoomStep(1); }
+    else if (e.key === '-') { zoomStep(-1); }
+    else if (e.key === '0') { scale = 0; apply(); }
+  });
+  window.addEventListener('resize', function () { if (scale !== 0) apply(); });
+  document.getElementById('rdTotal').textContent = PAGES;
+  go(1);
+})();
+</script>
+</body>
+</html>
